@@ -25,7 +25,8 @@ SECRET_KEY = 'django-insecure-mxlw%ewpv1wsy^f5bvn88c0t&%=^yp*ssqoc*@4-enaa#2rmfq
 DEBUG = True
 
 ALLOWED_HOSTS = []
-
+SERVER_MODE = 'local'
+FAKE_SMS = True
 # Application definition
 
 INSTALLED_APPS = [

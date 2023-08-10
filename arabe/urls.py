@@ -15,6 +15,6 @@ schema_view = get_schema_view(
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # path('api/article/', include('article.urls', namespace='article')),
+    path('api/auth/', include('account.urls', namespace='account')),
     re_path(r'^swagger/$', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
 ]

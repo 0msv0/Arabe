@@ -34,4 +34,44 @@ DEFAULT_CONFIGS = [
         'public': True,
         'editable': True
     },
+    # limitation
+    {
+        'namespace': 'rate_limit',
+        'key': 'login_limit',
+        'value': {
+            'count': 5,
+            'per_min': 5,
+            'ban_min': 5,
+        },
+        'data_type': 'object',
+        'description': 'محدودیت درخواست ورود اشتباه به سامانه',
+        'public': False,
+        'editable': True
+    },
+    {
+        'namespace': 'rate_limit',
+        'key': 'register_limit',
+        'value': {
+            'count': 5,
+            'per_min': 5,
+            'ban_min': 5,
+        },
+        'data_type': 'object',
+        'description': 'محدودیت درخواست ثبت نام اشتباه در سامانه',
+        'public': False,
+        'editable': True
+    },
+    {
+        'namespace': 'rate_limit',
+        'key': 'otp_limit',
+        'value': {
+            'count': 3,
+            'per_min': 15,
+            'ban_min': 60,
+        },
+        'data_type': 'object',
+        'description': 'محدودیت درخواست کد یکبار مصرف',
+        'public': False,
+        'editable': True
+    },
 ]

@@ -2,6 +2,8 @@ from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 
 from upload_file.models import UploadFile
+from common.common import CoreFunctions as cf
+from django.conf import settings
 
 
 class MyUserManager(BaseUserManager):
@@ -30,3 +32,27 @@ class User(AbstractBaseUser):
     USERNAME_FIELD = 'phone'
 
     settings = models.JSONField(default=dict, blank=True)
+
+    def get_avatar(self):
+        if self.avatar:
+            return cf.get_absolute_url(self.avatar.file.url)
+        return cf.get_absolute_url(f'{settings.STATIC_URL}base/img/default-user-avatar.png')
+
+    def set_avatar(self, pk: str):
+        upload_file = UploadFile.objects.filter(pk=pk)
+        if upload_file:
+            self.avatar = upload_file.first()
+            self.save()
+            return True
+        return False
+
+    def get_full_name(self):
+        if self.first_name and self.last_name:
+            full_name = self.first_name + ' ' + self.last_name
+        elif self.first_name:
+            full_name = self.first_name
+        elif self.last_name:
+            full_name = self.last_name
+        else:
+            full_name = 'کاربر سایت'
+        return full_name
