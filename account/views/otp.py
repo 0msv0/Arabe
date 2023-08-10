@@ -95,7 +95,6 @@ class OTP(RateLimit):
             self.send_otp()
             return self.get_custom_response()
         except Exception as e:
-            raise
             # self.log_error(identifier='err8405', msg=str(e), stack_info=True)
             self._message = "درخواست شما با مشکلی رو به رو شده است."
             self._status_code = 400
