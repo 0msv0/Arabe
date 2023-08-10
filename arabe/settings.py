@@ -40,6 +40,8 @@ INSTALLED_APPS = [
     'rest_framework_swagger',
     'log.apps.LogConfig',
     'account.apps.AccountConfig',
+    'config.apps.ConfigConfig',
+    'upload_file.apps.UploadFileConfig'
 ]
 
 MIDDLEWARE = [
