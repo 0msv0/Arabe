@@ -90,18 +90,14 @@ class Register(RateLimit):
             if settings.SERVER_MODE == "cloud" and self.check_task_limit():
                 return self.get_custom_response()
 
-            if settings.SERVER_MODE == "cloud" and self._user_task_count:
-                if not self.check_captcha():
-                    return self.get_custom_response()
-
             self._phone = self.get_param('phone')
             if not self.phone_validate():
                 return self.get_custom_response()
 
-            if not check_password(self.get_param('password')):
-                self._data = "رمز وارد شده معتبر نیست."
-                self._status_code = 400
-                return self.get_custom_response()
+            # if not check_password(self.get_param('password')):
+            #     self._data = "رمز وارد شده معتبر نیست."
+            #     self._status_code = 400
+            #     return self.get_custom_response()
 
             if not self.check_otp():
                 return self.get_custom_response()
@@ -114,6 +110,7 @@ class Register(RateLimit):
             # self.log_info(identifier='info8700', msg=f'register user {self._phone}')
             return self.get_custom_response()
         except Exception as e:
+            raise
             # self.log_error(identifier='err8709', msg=str(e), stack_info=True)
             self._data = "درخواست شما با مشکلی رو به رو شده است."
             self._status_code = 400

@@ -42,7 +42,7 @@ class CustomJSONField(serializers.JSONField):
 
 
 class StandardSerializer(serializers.Serializer):
-    VID = CustomIntegerField(required=False, code='00001')
+    # VID = CustomIntegerField(required=False, code='00001')
 
     def validate(self, data):
         data = super().validate(data)

@@ -2,7 +2,7 @@ from drf_yasg.utils import swagger_auto_schema
 
 from common.common import CoreFunctions
 from config.utils import get_config_value
-from core.views.standard_api import StandardAPI, check_permission, login_required
+from core.standard_api import StandardApi, login_required
 from upload_file.models import UploadFile
 from upload_file.serializers.upload_file import UploadFileGetParam
 from upload_file.utils import (file_uploader, file_validator)

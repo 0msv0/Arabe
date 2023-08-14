@@ -30,6 +30,7 @@ class User(AbstractBaseUser):
     is_active = models.BooleanField(default=True)
     wallet = models.BigIntegerField(default=0)
     USERNAME_FIELD = 'phone'
+    objects = MyUserManager()
 
     settings = models.JSONField(default=dict, blank=True)
 
