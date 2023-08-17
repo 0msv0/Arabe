@@ -30,6 +30,8 @@ ALLOWED_HOSTS = []
 SERVER_MODE = 'local'
 FAKE_SMS = True
 PASSWORD_LENGTH = 5
+HOST_NAME = '127.0.0.1:8000'
+SSL_ENABLED = False
 # Application definition
 
 INSTALLED_APPS = [
