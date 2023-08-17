@@ -3,7 +3,7 @@ from drf_yasg.utils import swagger_auto_schema
 
 from account.models import User
 from account.serializer import BaseUserSerializer, UserSerializer, GetUserListParam
-from core.decorators import is_admin
+from core.decorators import is_admin, validate_data
 from core.standard_api import StandardApi
 from django.db.models import Value as V, Q, F
 
@@ -16,6 +16,7 @@ class UserInfo(StandardApi):
                    400: 'درخواست شما با مشکلی رو به رو شده است.'}
     )
     @is_admin
+    @validate_data(GetUserListParam)
     def get(self, request, **kwargs):
         """
         مشاهده و جستجو در لیست کاربران

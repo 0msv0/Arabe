@@ -2,7 +2,8 @@ from rest_framework import serializers
 
 from article.models import Article
 from common.common import CoreFunctions as cf
-from core.standard_serializer import CustomCharField, CustomBooleanField, CustomJSONField, CustomIntegerField
+from core.standard_serializer import CustomCharField, CustomBooleanField, CustomJSONField, CustomIntegerField, \
+    StandardSerializer
 
 
 class ArticleSerializer(serializers.ModelSerializer):
@@ -28,14 +29,14 @@ class ArticleSerializer(serializers.ModelSerializer):
         fields = ["uuid", "created_at", "updated_at", "title", "text", "banner", "is_active", "visits"]
 
 
-class PostArticleSerializer(serializers.Serializer):
+class PostArticleSerializer(StandardSerializer):
     title = CustomCharField(required=True)
     text = CustomCharField(required=True)
     banner = CustomIntegerField(required=False)
     is_active = CustomBooleanField(required=True)
 
 
-class UpdateArticleSerializer(serializers.Serializer):
+class UpdateArticleSerializer(StandardSerializer):
     uuid = CustomCharField(required=True)
     title = CustomCharField(required=False)
     text = CustomCharField(required=False)
@@ -43,17 +44,17 @@ class UpdateArticleSerializer(serializers.Serializer):
     is_active = CustomBooleanField(required=False)
 
 
-class GetArticleParam(serializers.Serializer):
+class GetArticleParam(StandardSerializer):
     uuid = CustomCharField(required=True)
 
 
-class DeleteArticleParam(serializers.Serializer):
+class DeleteArticleParam(StandardSerializer):
     uuid = CustomCharField(required=True)
 
 
-class GetArticleListParam(serializers.Serializer):
+class GetArticleListParam(StandardSerializer):
     active = CustomBooleanField(required=False)
 
 
-class GetArticleSearchParam(serializers.Serializer):
+class GetArticleSearchParam(StandardSerializer):
     search = CustomCharField(required=False)

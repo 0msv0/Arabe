@@ -2,10 +2,10 @@ from django.db.models import Q
 from drf_yasg.utils import swagger_auto_schema
 
 from article.serializer import *
-from article.utils import create_article, update_article
+from article.utils import create_article, update_article, set_latest_article
 from common.common import CoreFunctions as cf
 from core.standard_api import StandardApi
-from core.decorators import is_admin
+from core.decorators import is_admin, validate_data
 
 
 class ArticleApi(StandardApi):
@@ -16,6 +16,7 @@ class ArticleApi(StandardApi):
                    400: 'درخواست شما با مشکلی رو به رو شده است.',
                    404: 'خبر مورد نظر یافت نشد.'},
     )
+    @validate_data(GetArticleParam)
     def get(self, request):
         """
         مشاهده خبر
@@ -24,12 +25,15 @@ class ArticleApi(StandardApi):
         """
         try:
             try:
+                print(self.get_param('uuid'))
                 article = Article.objects.get(uuid=self.get_param('uuid'))
             except Exception as e:
                 return self.response_404(message='خبر مورد نظر یافت نشد.',
                                          error={'code': 'err2001', 'msg': 'article not found'})
             article.visits += 1
             article.save()
+
+            set_latest_article(self.get_user(), article)
             # self.log_info(identifier='info2000', msg='get article')
             return self.response_200(query_set=article, serializer=ArticleSerializer)
         except Exception as e:
@@ -45,6 +49,7 @@ class ArticleApi(StandardApi):
                         'در ساختن خبر مشکلی به وجود آمده است.'}
     )
     @is_admin
+    @validate_data(PostArticleSerializer)
     def post(self, request):
         """
         ساخت خبر جدید
@@ -71,6 +76,7 @@ class ArticleApi(StandardApi):
                    404: 'خبر مورد نظر یافت نشد.'}
     )
     @is_admin
+    @validate_data(DeleteArticleParam)
     def delete(self, request):
         """
         حذف خبر
@@ -101,12 +107,12 @@ class ArticleApi(StandardApi):
                    404: 'خبر مورد نظر یافت نشد.'}
     )
     @is_admin
+    @validate_data(UpdateArticleSerializer)
     def put(self, request):
         """
         بروزرسانی خبر
         
         Update article fields
-        Enter '[]' to clear key_words
         """
         try:
             data = Article.objects.filter(uuid=self.get_param('uuid'))
@@ -134,6 +140,7 @@ class ActiveArticleList(StandardApi):
         responses={200: ArticleSerializer,
                    400: 'درخواست شما با مشکلی رو به رو شده است.'}
     )
+    @validate_data(GetArticleSearchParam)
     def get(self, request):
         """
         مشاهده اخبار فعال
@@ -163,6 +170,7 @@ class ArticleList(StandardApi):
                    404: 'خبر مورد نظر یافت نشد.'}
     )
     @is_admin
+    @validate_data(GetArticleListParam)
     def get(self, request):
         """
         مشاهده اخبار

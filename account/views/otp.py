@@ -11,6 +11,9 @@ from account.utils import is_valid_phone
 from common.common import CoreFunctions
 from common.consts import RedisKeys
 from common.ratelimit import RateLimit
+from core.decorators import validate_data
+
+
 # from notification.utils import send_panel_sms
 
 
@@ -66,6 +69,7 @@ class OTP(RateLimit):
                    400: 'شماره تلفن همراه نامعتبر است.,\n'
                         'درخواست شما با مشکلی رو به رو شده است.'}
     )
+    @validate_data(OTPParam)
     def post(self, request):
         """
         ارسال کد یکبار مصرف

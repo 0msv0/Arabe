@@ -10,6 +10,7 @@ from account.models import User
 from account.serializer import LoginGetParam
 from common.consts import RedisKeys
 from common.ratelimit import RateLimit
+from core.decorators import validate_data
 from core.standard_api import StandardApi
 
 
@@ -95,6 +96,7 @@ class Login(RateLimit):
         request_body=LoginGetParam(),
         tags=["authentication"],
     )
+    @validate_data(LoginGetParam)
     def post(self, request):
         """
         ورود به سایت

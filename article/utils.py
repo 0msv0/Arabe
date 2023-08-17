@@ -1,6 +1,8 @@
 # import logging
 from article.models import Article
 from cacheops import invalidate_obj
+
+
 # logger = logging.getLogger(__name__)
 
 
@@ -34,3 +36,13 @@ def update_article(data, user, params):
     except Exception as e:
         # logger.error(msg=str(e), stack_info=True)
         return False, 'درخواست شما با مشکلی رو به رو شده است.', {'err': 'err2033', 'msg': 'unknown error'}
+
+
+def set_latest_article(user, article):
+    if user is not None:
+        latest_articles = user.settings.get('latest_articles', [])
+        if article.pk not in latest_articles:
+            latest_articles = latest_articles[1:] + [article.pk] if len(latest_articles) >= 3 else latest_articles + [
+                article.pk]
+            user.settings['latest_articles'] = latest_articles
+            user.save()

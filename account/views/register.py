@@ -8,6 +8,7 @@ from account.serializer import RegisterGetParam, User
 from account.utils import is_valid_phone, check_password
 from common.consts import RedisKeys
 from common.ratelimit import RateLimit
+from core.decorators import validate_data
 
 
 class Register(RateLimit):
@@ -74,6 +75,7 @@ class Register(RateLimit):
                         'مشکلی در ساخت کاربر به وجود آمده است.,\n'
                         'درخواست شما با مشکلی رو به رو شده است.'}
     )
+    @validate_data(RegisterGetParam)
     def post(self, request):
         """
         ثبت نام در سایت
