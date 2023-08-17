@@ -82,7 +82,6 @@ class User(AbstractBaseUser):
         """
         try:
             user = self.request.user
-            print(user)
             user_pk = self.get_param('VID', None)
             if user_pk:
                 if user and user.is_authenticated and user.is_admin:

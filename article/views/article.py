@@ -170,7 +170,6 @@ class ArticleList(StandardApi):
         Get article list
         """
         try:
-            print(self.get_user())
             data = Article.objects.all().order_by('-created_at')
 
             active_param = cf.get_boolean(self.get_param('active'))
