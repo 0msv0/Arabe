@@ -3,6 +3,7 @@ from time import time
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from account.models import User
 from core.standard_response import Response400, Response401, Response403, Response404, Response200
 
 
@@ -53,3 +54,11 @@ class StandardApi(APIView):
                             **kwargs) -> Response:
         return Response200(standard_api=self, data=data, message=message, paginate_object=paginate_object,
                            **kwargs).build_response()
+
+    def get_user(self):
+        return User.get_user(self)
+
+    def is_user_authenticated(self):
+        if self.get_user() is not None:
+            return True
+        return False

@@ -39,14 +39,16 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
     'rest_framework',
-    'rest_framework_simplejwt',
     'drf_yasg',
     'rest_framework_swagger',
+
     'log.apps.LogConfig',
     'account.apps.AccountConfig',
     'config.apps.ConfigConfig',
-    'upload_file.apps.UploadFileConfig'
+    'upload_file.apps.UploadFileConfig',
+    'article.apps.ArticleConfig'
 ]
 
 MIDDLEWARE = [
@@ -91,22 +93,11 @@ CACHES = {
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
-    )
+        'rest_framework.authentication.SessionAuthentication',
+    ),
 }
-SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(days=1),
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=30),
-    # this is False by default, for performance (less database transaction)
-    'UPDATE_LAST_LOGIN': False,
-
-    'ALGORITHM': 'HS256',
-    'SIGNING_KEY': SECRET_KEY,
-
-    'AUTH_HEADER_TYPES': ('Bearer',),
-}
-
-# Database
+AUTH_USER_MODEL = "account.User"
+# DatabaseAUTH_USER_MODEL = os.environ['AUTH_USER_MODEL']
 # https://docs.djangoproject.com/en/4.0/ref/settings/#databases
 
 os.environ.setdefault('DATABASE_HOST', '127.0.0.1')
@@ -173,3 +164,12 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+CACHEOPS_REDIS = 'redis://127.0.0.1:6379'
+CACHEOPS_DEFAULTS = {
+    'timeout': 15 * 60
+}
+CACHEOPS = {
+    'account.*': {'ops': 'all'},
+    'article.*': {'ops': 'all'},
+}

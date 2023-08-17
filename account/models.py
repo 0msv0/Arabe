@@ -18,6 +18,12 @@ class MyUserManager(BaseUserManager):
         user.save(using=self._db)
         return user
 
+    def create_superuser(self, phone, password):
+        user = self.create_user(phone, password)
+        user.is_admin = True
+        user.save(using=self._db)
+        return user
+
 
 class User(AbstractBaseUser):
     email = models.EmailField(max_length=255, unique=True, null=True, blank=True)
@@ -33,6 +39,16 @@ class User(AbstractBaseUser):
     objects = MyUserManager()
 
     settings = models.JSONField(default=dict, blank=True)
+
+    def has_perm(self, perm, obj=None):
+        return True
+
+    def has_module_perms(self, app_label):
+        return True
+
+    @property
+    def is_staff(self):
+        return self.is_admin
 
     def get_avatar(self):
         if self.avatar:
@@ -57,3 +73,23 @@ class User(AbstractBaseUser):
         else:
             full_name = 'کاربر سایت'
         return full_name
+
+    @staticmethod
+    def get_user(self):
+        """
+        return the user, whose information should be born in APIs.
+        return None if the user was not found or any error happened.
+        """
+        try:
+            user = self.request.user
+            print(user)
+            user_pk = self.get_param('VID', None)
+            if user_pk:
+                if user and user.is_authenticated and user.is_admin:
+                    user = User.objects.filter(pk=user_pk)
+                    if user.exists():
+                        return user.first()
+                return None
+            return user
+        except Exception as e:
+            return None

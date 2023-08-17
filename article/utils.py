@@ -1,0 +1,36 @@
+# import logging
+from article.models import Article
+from cacheops import invalidate_obj
+# logger = logging.getLogger(__name__)
+
+
+def create_article(user, params):
+    try:
+        article = Article.objects.create(
+            title=params.get('title'),
+            created_by=user.pk,
+            updated_by=user.pk,
+            text=params.get('text'),
+            banner=params.get('banner'),
+            is_active=params.get('is_active', False),
+        )
+        return True, article, None
+    except Exception as e:
+        # logger.error(msg=str(e), stack_info=True)
+        return False, 'در ساختن خبر مشکلی به وجود آمده است.', {'err': 'err2012', 'msg': 'unknown error'}
+
+
+def update_article(data, user, params):
+    fields = ["title", "text", "banner", "is_active"]
+    try:
+        update_fields = {}
+        for key in params.keys():
+            if key in fields and params[key] != "":
+                update_fields[key] = params.get(key)
+        update_fields['updated_by'] = user.pk
+        data.update(**update_fields)
+        invalidate_obj(data.first())
+        return True, None, None
+    except Exception as e:
+        # logger.error(msg=str(e), stack_info=True)
+        return False, 'درخواست شما با مشکلی رو به رو شده است.', {'err': 'err2033', 'msg': 'unknown error'}

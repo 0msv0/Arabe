@@ -25,3 +25,17 @@ def login_required(func):
         return func(self, *args, **kwargs)
 
     return wrapper
+
+
+def is_admin(func):
+    @functools.wraps(func)
+    def wrapper(self, *args, **kwargs):
+        print('q3424342')
+        user = self.get_user()
+        print('sdfsffsfsfsf')
+        print(user)
+        if self.is_user_authenticated() and not user.is_admin:
+            return func(self, *args, **kwargs)
+        return self.response_403(message='permission denied')
+
+    return wrapper

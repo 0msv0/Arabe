@@ -1,34 +1,27 @@
 import hashlib
 
 from django.conf import settings
-from django.contrib.auth import authenticate
 from django.core.cache import cache
 from django.utils.crypto import get_random_string
 from drf_yasg.utils import swagger_auto_schema
-from rest_framework_simplejwt.tokens import RefreshToken
+from django.contrib.auth import authenticate, login, logout
 
 from account.models import User
 from account.serializer import LoginGetParam
 from common.consts import RedisKeys
 from common.ratelimit import RateLimit
+from core.standard_api import StandardApi
+
+
 # from notification.utils import send_system_notification
 
 
-class JWTAuthentication(RateLimit):
+class Login(RateLimit):
     def __init__(self, **kwargs: any):
         super().__init__(**kwargs)
         self._phone = None
         self._password = None
         self._method = None
-
-    def set_token(self, user):
-        token = RefreshToken.for_user(user)
-        self._data = {
-            "refresh": str(token),
-            "access": str(token.access_token),
-        }
-        # self.log_info(identifier='info8300', msg='create jwt token')
-        self._status_code = 200
 
     def otp_login(self) -> bool:
         otp = cache.get(RedisKeys.OTP(self._phone))
@@ -52,7 +45,8 @@ class JWTAuthentication(RateLimit):
                     user.settings['otp_register'] = True
                 self.add_login_counter(user)
                 user.save()
-                self.set_token(user)
+                login(self._request, user)
+                self._status_code = 200
                 return True
             else:
                 self._message = "کد اعتبار سنجی اشتباه وارد شده است."
@@ -65,14 +59,15 @@ class JWTAuthentication(RateLimit):
         self.add_task_count()
         return False
 
-    def normal_login(self) -> bool:
-        user = User.objects.get(phone=self._phone)
-        if user and user.check_password(self._password):
+    def normal_login(self,request) -> bool:
+        user = authenticate(username=self._phone,password=self._password)
+        if user:
+            login(request, user)
+            self._status_code = 200
             self.add_login_counter(user)
             user.save()
 
             cache.delete(RedisKeys.LOGIN_COUNT(self._ip))
-            self.set_token(user)
             return True
         self.add_task_count()
         self._message = "کاربری با این شماره و رمز یافت نشد."
@@ -102,9 +97,9 @@ class JWTAuthentication(RateLimit):
     )
     def post(self, request):
         """
-        دریافت توکن
+        ورود به سایت
 
-        get jwt token
+        login
         """
         try:
             self._request = request
@@ -119,19 +114,12 @@ class JWTAuthentication(RateLimit):
             self._phone = self.get_param("phone")
             self._password = self.get_param("password")
             self._method = self.get_param("method", 'normal')
-            print(self._phone,self._password,self._method)
 
             if self._method == 'otp':
                 self.otp_login()
                 return self.get_custom_response()
             elif self._method == 'normal':
-                self.normal_login()
-                return self.get_custom_response()
-            else:
-                self.add_task_count()
-                self._data = {"details": "invalid method"}
-                self._status_code = 401
-                # self.log_error(identifier='err8307', msg='invalid method')
+                self.normal_login(request)
                 return self.get_custom_response()
         except Exception as e:
             print(e)
@@ -139,3 +127,18 @@ class JWTAuthentication(RateLimit):
             self._message = "درخواست شما با مشکلی رو به رو شده است."
             self._status_code = 401
             return self.get_custom_response()
+
+
+class Logout(StandardApi):
+    @swagger_auto_schema(
+        request_body=LoginGetParam(),
+        tags=["authentication"],
+    )
+    def post(self, request):
+        """
+        خروج به سایت
+
+        logout
+        """
+        logout(request)
+        return self.response_200_custom(message='درخواست شما با موفقیت انجام شد.')

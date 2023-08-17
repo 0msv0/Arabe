@@ -6,6 +6,10 @@ class RedisKeys:
         return 'unread_notification_' + str(var)
 
     @staticmethod
+    def ARTICLE_VISIT(var):
+        return 'article_visits:' + str(var)
+
+    @staticmethod
     def OTP(var):
         return 'otp_code_' + str(var)
 
