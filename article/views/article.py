@@ -162,7 +162,7 @@ class ArticleList(StandardApi):
         responses={200: ArticleSerializer,
                    404: 'خبر مورد نظر یافت نشد.'}
     )
-    # @is_admin
+    @is_admin
     def get(self, request):
         """
         مشاهده اخبار

@@ -131,7 +131,6 @@ class Login(RateLimit):
 
 class Logout(StandardApi):
     @swagger_auto_schema(
-        request_body=LoginGetParam(),
         tags=["authentication"],
     )
     def post(self, request):

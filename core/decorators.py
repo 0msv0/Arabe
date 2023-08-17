@@ -30,9 +30,10 @@ def login_required(func):
 def is_admin(func):
     @functools.wraps(func)
     def wrapper(self, *args, **kwargs):
-        user = self.get_user()
-        if self.is_user_authenticated() and not user.is_admin:
-            return func(self, *args, **kwargs)
-        return self.response_403(message='permission denied')
+        if self.is_user_authenticated():
+            if self.get_user().is_admin:
+                return func(self, *args, **kwargs)
+            return self.response_403(message='permission denied')
+        return self.response_401(message='unauthorized')
 
     return wrapper
