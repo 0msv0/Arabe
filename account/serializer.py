@@ -16,9 +16,14 @@ class BaseUserSerializer(serializers.ModelSerializer):
 
 
 class UserSerializer(BaseUserSerializer):
+    user_services = serializers.SerializerMethodField('get_user_services')
+
+    def get_user_services(self, obj):
+        return obj.settings.get('services')
+
     class Meta:
         model = User
-        fields = ['pk', 'phone', 'first_name', 'last_name', 'avatar', 'wallet', 'is_admin', 'location']
+        fields = ['pk', 'phone', 'first_name', 'last_name', 'avatar', 'wallet', 'is_admin', 'location', 'user_services']
 
 
 class RegisterGetParam(StandardSerializer):

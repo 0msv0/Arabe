@@ -30,31 +30,31 @@ class ArticleSerializer(serializers.ModelSerializer):
 
 
 class PostArticleSerializer(StandardSerializer):
-    title = CustomCharField(required=True)
-    text = CustomCharField(required=True)
-    banner = CustomIntegerField(required=False)
-    is_active = CustomBooleanField(required=True)
+    title = CustomCharField(required=True, code='2000')
+    text = CustomCharField(required=True, code='2001')
+    banner = CustomIntegerField(required=False, code='2002')
+    is_active = CustomBooleanField(required=True, code='2003')
 
 
 class UpdateArticleSerializer(StandardSerializer):
-    uuid = CustomCharField(required=True)
-    title = CustomCharField(required=False)
-    text = CustomCharField(required=False)
-    banner = CustomIntegerField(required=False)
-    is_active = CustomBooleanField(required=False)
+    uuid = CustomCharField(required=True, code='2010')
+    title = CustomCharField(required=False, code='2011')
+    text = CustomCharField(required=False, code='2012')
+    banner = CustomIntegerField(required=False, code='2013')
+    is_active = CustomBooleanField(required=False, code='2014')
 
 
 class GetArticleParam(StandardSerializer):
-    uuid = CustomCharField(required=True)
+    uuid = CustomCharField(required=True, code='2020')
 
 
 class DeleteArticleParam(StandardSerializer):
-    uuid = CustomCharField(required=True)
+    uuid = CustomCharField(required=True, code='2030')
 
 
 class GetArticleListParam(StandardSerializer):
-    active = CustomBooleanField(required=False)
+    active = CustomBooleanField(required=False, code='2040')
 
 
 class GetArticleSearchParam(StandardSerializer):
-    search = CustomCharField(required=False)
+    search = CustomCharField(required=False, code='2050')

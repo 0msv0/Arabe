@@ -17,6 +17,7 @@ urlpatterns = [
     path('api/v1/auth/', include('account.urls', namespace='account')),
     path('api/v1/article/', include('article.urls', namespace='article')),
     path('api/v1/car/', include('car.urls', namespace='car')),
+    path('api/v1/service/', include('service.urls', namespace='service')),
 
     re_path(r'^swagger/$', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
 ]

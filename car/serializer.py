@@ -11,4 +11,4 @@ class CarSerializer(serializers.ModelSerializer):
 
 
 class PostCarSerializer(StandardSerializer):
-    mileage = CustomIntegerField(required=True)
+    mileage = CustomIntegerField(required=True, code='3000')

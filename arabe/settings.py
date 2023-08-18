@@ -51,7 +51,8 @@ INSTALLED_APPS = [
     'config.apps.ConfigConfig',
     'upload_file.apps.UploadFileConfig',
     'article.apps.ArticleConfig',
-    'car.apps.CarConfig'
+    'car.apps.CarConfig',
+    'service.apps.ServiceConfig',
 ]
 
 MIDDLEWARE = [

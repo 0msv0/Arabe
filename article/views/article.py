@@ -2,7 +2,7 @@ from django.db.models import Q
 from drf_yasg.utils import swagger_auto_schema
 
 from article.serializer import *
-from article.serializer import ArticleSerializer
+from article.serializer import ArticleSerializer, PostArticleSerializer
 from article.utils import create_article, update_article, set_latest_article
 from common.common import CoreFunctions as cf
 from core.standard_api import StandardApi
