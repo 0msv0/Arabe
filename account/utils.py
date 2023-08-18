@@ -1,6 +1,8 @@
 import re
 from django.conf import settings
 
+from car.models import Car
+
 
 def is_valid_phone(phone: str):
     return re.match(r'^09[0-9]{9}$', phone)
@@ -31,3 +33,26 @@ def check_password(password):
     if password_strength < 70:
         return False
     return True
+
+
+def edit_profile(user, params):
+    if params.get('first_name'):
+        user.first_name = params.get('first_name')
+    if params.get('last_name'):
+        user.last_name = params.get('last_name')
+    if params.get('location'):
+        user.location = params.get('location')
+    if params.get('avatar'):
+        user.avatar =params.get('avatar')
+    user.save()
+
+    try:
+        car = Car.objects.get(user=user)
+    except:
+        car = Car.objects.create(user=user)
+
+    if params.get('tag'):
+        car.tag = params.get('tag')
+    if params.get('model'):
+        car.model = params.get('model')
+    car.save()

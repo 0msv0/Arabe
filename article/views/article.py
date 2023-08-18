@@ -2,6 +2,7 @@ from django.db.models import Q
 from drf_yasg.utils import swagger_auto_schema
 
 from article.serializer import *
+from article.serializer import ArticleSerializer
 from article.utils import create_article, update_article, set_latest_article
 from common.common import CoreFunctions as cf
 from core.standard_api import StandardApi
@@ -14,12 +15,12 @@ class ArticleApi(StandardApi):
         tags=["article"],
         responses={200: ArticleSerializer,
                    400: 'درخواست شما با مشکلی رو به رو شده است.',
-                   404: 'خبر مورد نظر یافت نشد.'},
+                   404: 'آموزش مورد نظر یافت نشد.'},
     )
     @validate_data(GetArticleParam)
     def get(self, request):
         """
-        مشاهده خبر
+        مشاهده آموزش
 
         get article with article id or article url
         """
@@ -28,7 +29,7 @@ class ArticleApi(StandardApi):
                 print(self.get_param('uuid'))
                 article = Article.objects.get(uuid=self.get_param('uuid'))
             except Exception as e:
-                return self.response_404(message='خبر مورد نظر یافت نشد.',
+                return self.response_404(message='آموزش مورد نظر یافت نشد.',
                                          error={'code': 'err2001', 'msg': 'article not found'})
             article.visits += 1
             article.save()
@@ -44,15 +45,15 @@ class ArticleApi(StandardApi):
         request_body=PostArticleSerializer(),
         tags=["article"],
         responses={200: 'درخواست شما با موفقیت انجام شد.',
-                   400: 'آدرس خبر تکراری است.,\n'
+                   400: 'آدرس آموزش تکراری است.,\n'
                         'کلمات کلیدی باید به صورت لیست باشد.,\n'
-                        'در ساختن خبر مشکلی به وجود آمده است.'}
+                        'در ساختن آموزش مشکلی به وجود آمده است.'}
     )
     @is_admin
     @validate_data(PostArticleSerializer)
     def post(self, request):
         """
-        ساخت خبر جدید
+        ساخت آموزش جدید
 
         Create new article
         """
@@ -73,13 +74,13 @@ class ArticleApi(StandardApi):
         tags=["article"],
         responses={200: 'درخواست شما با موفقیت انجام شد.',
                    400: 'درخواست شما با مشکلی رو به رو شده است.',
-                   404: 'خبر مورد نظر یافت نشد.'}
+                   404: 'آموزش مورد نظر یافت نشد.'}
     )
     @is_admin
     @validate_data(DeleteArticleParam)
     def delete(self, request):
         """
-        حذف خبر
+        حذف آموزش
         
         Delete article with article id
         """
@@ -87,7 +88,7 @@ class ArticleApi(StandardApi):
             try:
                 data = Article.objects.get(uuid=self.get_param('uuid'))
             except:
-                return self.response_404(message='خبر مورد نظر یافت نشد.',
+                return self.response_404(message='آموزش مورد نظر یافت نشد.',
                                          error={'code': 'err2020', 'msg': 'article not found'})
 
             data.delete()
@@ -101,23 +102,23 @@ class ArticleApi(StandardApi):
         request_body=UpdateArticleSerializer(),
         tags=["article"],
         responses={200: ArticleSerializer,
-                   400: 'آدرس خبر تکراری است.,\n'
+                   400: 'آدرس آموزش تکراری است.,\n'
                         'کلمات کلیدی باید به صورت لیست باشد.,\n'
-                        'در ساختن خبر مشکلی به وجود آمده است.',
-                   404: 'خبر مورد نظر یافت نشد.'}
+                        'در ساختن آموزش مشکلی به وجود آمده است.',
+                   404: 'آموزش مورد نظر یافت نشد.'}
     )
     @is_admin
     @validate_data(UpdateArticleSerializer)
     def put(self, request):
         """
-        بروزرسانی خبر
+        بروزرسانی آموزش
         
         Update article fields
         """
         try:
             data = Article.objects.filter(uuid=self.get_param('uuid'))
             if not data:
-                return self.response_404(message='خبر مورد نظر یافت نشد.',
+                return self.response_404(message='آموزش مورد نظر یافت نشد.',
                                          error={'code': 'err2030', 'msg': 'article not found'})
 
             status, message, err = update_article(data, self.get_user(), self.get_params())
@@ -143,7 +144,7 @@ class ActiveArticleList(StandardApi):
     @validate_data(GetArticleSearchParam)
     def get(self, request):
         """
-        مشاهده اخبار فعال
+        مشاهده لیست آموزش فعال
 
         get active articles
         """
@@ -167,13 +168,13 @@ class ArticleList(StandardApi):
         query_serializer=GetArticleListParam(),
         tags=["article"],
         responses={200: ArticleSerializer,
-                   404: 'خبر مورد نظر یافت نشد.'}
+                   404: 'آموزش مورد نظر یافت نشد.'}
     )
     @is_admin
     @validate_data(GetArticleListParam)
     def get(self, request):
         """
-        مشاهده اخبار
+        مشاهده لیست آموزش
 
         Get article list
         """

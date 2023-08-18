@@ -34,6 +34,7 @@ class User(AbstractBaseUser):
     avatar = models.ForeignKey(UploadFile, null=True, blank=True, on_delete=models.PROTECT, related_name='user_avatar')
     is_admin = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
+    location = models.CharField(max_length=500, null=True, blank=True)
     wallet = models.BigIntegerField(default=0)
     USERNAME_FIELD = 'phone'
     objects = MyUserManager()
