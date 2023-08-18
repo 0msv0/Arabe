@@ -41,8 +41,15 @@ class CustomJSONField(serializers.JSONField):
         self.code = code
 
 
+class CustomListField(serializers.JSONField):
+    def __init__(self, *, binary=False, required=True, code=None, type='[str]', **kwargs):
+        super().__init__(binary=binary, required=required, **kwargs)
+        self.type = type
+        self.code = code
+
+
 class StandardSerializer(serializers.Serializer):
-    VID = CustomIntegerField(required=False, code='00001')
+    # VID = CustomIntegerField(required=False, code='00001')
 
     def validate(self, data):
         data = super().validate(data)

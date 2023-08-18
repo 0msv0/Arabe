@@ -1,25 +1,39 @@
-from django.contrib.auth.models import User
+import uuid
+
+from django.conf import settings
+from django.core.cache import cache
 from django.db import models
 
-from core.standard_model import StandardModel
+from common.common import CoreFunctions as cf
+from common.consts import RedisKeys
+from upload_file.models import UploadFile
 
 
-class Article(StandardModel):
-    user = models.ForeignKey(
-        User, related_name='article', on_delete=models.CASCADE, null=True)
-    title = models.CharField(max_length=128)
-    slug = models.SlugField(blank=True)
-    content = models.TextField(default='', blank=True)
-    MODE = (
-        ('published', 'published'),
-        ('unpublished', 'unpublished')
-    )
-    mode = models.CharField(choices=MODE, max_length=12, null=True, blank=True)
-    posted_on = models.DateTimeField(auto_now_add=True)
-    updated_on = models.DateTimeField(auto_now=True)
+class Article(models.Model):
+    uuid = models.UUIDField(unique=True, default=uuid.uuid4, editable=False, db_index=True)
+    title = models.CharField(max_length=255)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    text = models.TextField()
+    banner = models.BigIntegerField(null=True, blank=True)
+    is_active = models.BooleanField(default=True)
+    visits = models.IntegerField(default=0, null=True, blank=True)
 
-    class Meta(object):
-        ordering = ['-posted_on', 'title']
+    def get_banner(self):
+        if self.banner is not None:
+            banner = UploadFile.objects.filter(pk=self.banner)
+            if banner:
+                return cf.get_absolute_url(banner.first().file.url)
 
-    def __str__(self):
-        return self.title
+        url = f'{settings.STATIC_URL}base/img/default-news.gif'
+        return cf.get_absolute_url(url)
+
+    def get_visits(self):
+        try:
+            visits = cache.get(RedisKeys.ARTICLE_VISIT(self.id))
+            if visits is None:
+                cache.set(RedisKeys.ARTICLE_VISIT(self.id), self.visits, 300)
+                visits = self.visits
+            return visits
+        except:
+            return self.visits

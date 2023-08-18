@@ -2,29 +2,59 @@ from rest_framework import serializers
 
 from article.models import Article
 from common.common import CoreFunctions as cf
-from core.standard_serializer import CustomCharField, StandardSerializer, CustomBooleanField, CustomIntegerField
+from core.standard_serializer import CustomCharField, CustomBooleanField, CustomJSONField, CustomIntegerField, \
+    StandardSerializer
 
 
 class ArticleSerializer(serializers.ModelSerializer):
-    posted_on = serializers.SerializerMethodField("get_posted_on")
-    updated_on = serializers.SerializerMethodField("get_updated_on")
+    created_at = serializers.SerializerMethodField("get_created_at")
+    updated_at = serializers.SerializerMethodField("get_updated_at")
+    banner = serializers.SerializerMethodField("get_banner")
+    visits = serializers.SerializerMethodField("get_visits")
 
-    def get_posted_on(self, obj):
-        return cf.get_timestamp(obj.posted_on)
+    def get_created_at(self, obj):
+        return cf.get_timestamp(obj.created_at)
 
-    def get_updated_on(self, obj):
-        return cf.get_timestamp(obj.updated_on)
+    def get_updated_at(self, obj):
+        return cf.get_timestamp(obj.updated_at)
+
+    def get_banner(self, obj):
+        return obj.get_banner()
+
+    def get_visits(self, obj):
+        return obj.get_visits()
 
     class Meta:
         model = Article
-        fields = ["title", "slug", "content", "posted_on", "updated_on"]
+        fields = ["uuid", "created_at", "updated_at", "title", "text", "banner", "is_active", "visits"]
 
 
 class PostArticleSerializer(StandardSerializer):
-    title = CustomBooleanField(required=False, code='1000')
-    slug = CustomCharField(required=False, code='1001')
-    content = CustomIntegerField(required=False, code='1002')
+    title = CustomCharField(required=True, code='2000')
+    text = CustomCharField(required=True, code='2001')
+    banner = CustomIntegerField(required=False, code='2002')
+    is_active = CustomBooleanField(required=True, code='2003')
 
 
-class GetArticleSerializer(StandardSerializer):
-    pk = CustomIntegerField(code='1010')
+class UpdateArticleSerializer(StandardSerializer):
+    uuid = CustomCharField(required=True, code='2010')
+    title = CustomCharField(required=False, code='2011')
+    text = CustomCharField(required=False, code='2012')
+    banner = CustomIntegerField(required=False, code='2013')
+    is_active = CustomBooleanField(required=False, code='2014')
+
+
+class GetArticleParam(StandardSerializer):
+    uuid = CustomCharField(required=True, code='2020')
+
+
+class DeleteArticleParam(StandardSerializer):
+    uuid = CustomCharField(required=True, code='2030')
+
+
+class GetArticleListParam(StandardSerializer):
+    active = CustomBooleanField(required=False, code='2040')
+
+
+class GetArticleSearchParam(StandardSerializer):
+    search = CustomCharField(required=False, code='2050')
