@@ -3,7 +3,7 @@ from rest_framework import serializers
 from article.models import Article
 from common.common import CoreFunctions as cf
 from core.standard_serializer import CustomCharField, CustomBooleanField, CustomJSONField, CustomIntegerField, \
-    StandardSerializer
+    StandardSerializer, ListSerializer
 
 
 class ArticleSerializer(serializers.ModelSerializer):
@@ -52,9 +52,9 @@ class DeleteArticleParam(StandardSerializer):
     uuid = CustomCharField(required=True, code='2030')
 
 
-class GetArticleListParam(StandardSerializer):
+class GetArticleListParam(ListSerializer):
     active = CustomBooleanField(required=False, code='2040')
 
 
-class GetArticleSearchParam(StandardSerializer):
+class GetArticleSearchParam(ListSerializer):
     search = CustomCharField(required=False, code='2050')

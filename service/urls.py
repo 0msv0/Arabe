@@ -1,10 +1,11 @@
 from django.urls import path
 
-from .views import service
+from .views import service, service_type
 
 app_name = 'service'
 
 urlpatterns = [
-    path('user-services/', service.UserServices.as_view(), name='user_services'),
-    path('all-services/', service.AllServices.as_view(), name='all_services'),
+    path('', service.ServiceApi.as_view(), name='service'),
+    path('user-service-types/', service_type.UserServices.as_view(), name='user_service_types'),
+    path('service-type/', service_type.ServiceTypes.as_view(), name='service_type'),
 ]

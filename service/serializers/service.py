@@ -1,0 +1,59 @@
+from rest_framework import serializers
+
+from core.standard_serializer import StandardSerializer, CustomListField, CustomCharField, CustomIntegerField, \
+    CustomBooleanField
+from service.models import Service
+from common.common import CoreFunctions as cf
+from service.serializers.service_type import ServiceTypeSerializer
+
+
+class ServiceSerializer(serializers.ModelSerializer):
+    type = ServiceTypeSerializer()
+    reminder_date = serializers.SerializerMethodField("get_reminder_date")
+    registration_date = serializers.SerializerMethodField("get_registration_date")
+    created_at = serializers.SerializerMethodField("get_created_at")
+    updated_at = serializers.SerializerMethodField("get_updated_at")
+
+    def get_reminder_date(self, obj):
+        return cf.get_timestamp(obj.reminder_date)
+
+    def get_registration_date(self, obj):
+        return cf.get_timestamp(obj.registration_date)
+
+    def get_created_at(self, obj):
+        return cf.get_timestamp(obj.created_at)
+
+    def get_updated_at(self, obj):
+        return cf.get_timestamp(obj.updated_at)
+
+    class Meta:
+        model = Service
+        fields = ["uuid", "title", "type", "description", "send_sms", "registration_date", "reminder_date",
+                  "last_mileage", "created_at", "updated_at"]
+
+
+class PostServiceParam(StandardSerializer):
+    title = CustomCharField(required=True, code='6000')
+    type_id = CustomIntegerField(required=True, code='6001')
+
+    description = CustomCharField(required=False, code='6002')
+    send_sms = CustomBooleanField(required=False, code='6003', default=False)
+    registration_date = CustomIntegerField(required=True, code='6004')
+    reminder_date = CustomIntegerField(required=False, code='6005')
+    last_mileage = CustomIntegerField(required=False, code='6006')
+
+
+class GetServiceParam(StandardSerializer):
+    uuid = CustomCharField(required=True, code='6010')
+
+
+class PutServiceParam(StandardSerializer):
+    uuid = CustomCharField(required=True, code='6020')
+
+    title = CustomCharField(required=False, code='6021')
+    type_id = CustomIntegerField(required=False, code='6022')
+    description = CustomCharField(required=False, code='6023')
+    send_sms = CustomBooleanField(required=False, code='6024')
+    registration_date = CustomIntegerField(required=False, code='6025')
+    reminder_date = CustomIntegerField(required=False, code='6026')
+    last_mileage = CustomIntegerField(required=False, code='6027')
