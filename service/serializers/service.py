@@ -28,7 +28,7 @@ class ServiceSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Service
-        fields = ["uuid", "title", "type", "description", "send_sms", "registration_date", "reminder_date",
+        fields = ["uuid", "title", "type", "description", "send_sms", "registration_date", "reminder_date", "price",
                   "last_mileage", "created_at", "updated_at"]
 
 
@@ -41,6 +41,7 @@ class PostServiceParam(StandardSerializer):
     registration_date = CustomIntegerField(required=True, code='6004')
     reminder_date = CustomIntegerField(required=False, code='6005')
     last_mileage = CustomIntegerField(required=False, code='6006')
+    price = CustomIntegerField(required=False, code='6007')
 
 
 class GetServiceParam(StandardSerializer):
@@ -57,3 +58,4 @@ class PutServiceParam(StandardSerializer):
     registration_date = CustomIntegerField(required=False, code='6025')
     reminder_date = CustomIntegerField(required=False, code='6026')
     last_mileage = CustomIntegerField(required=False, code='6027')
+    price = CustomIntegerField(required=False, code='6028')

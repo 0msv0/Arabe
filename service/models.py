@@ -13,6 +13,7 @@ class Service(models.Model):
     send_sms = models.BooleanField(default=False)
     registration_date = models.DateField()
     reminder_date = models.DateField(null=True, blank=True)
+    price = models.BigIntegerField()
 
     last_mileage = models.IntegerField()
     reminder_mileage = models.IntegerField(null=True, blank=True)
