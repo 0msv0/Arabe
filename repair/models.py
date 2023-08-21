@@ -11,6 +11,7 @@ class Repair(models.Model):
     description = models.TextField()
     registration_date = models.DateField()
     price = models.BigIntegerField()
+    last_mileage = models.IntegerField()
 
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='rep0air_user')
 
