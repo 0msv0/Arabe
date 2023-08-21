@@ -3,7 +3,8 @@ from drf_yasg.utils import swagger_auto_schema
 from core.decorators import validate_data, login_required
 from core.standard_api import StandardApi
 from service.models import ServiceType, Service
-from service.serializers.service import PostServiceParam, ServiceSerializer, GetServiceParam, PutServiceParam
+from service.serializers.service import PostServiceParam, ServiceSerializer, GetServiceParam, PutServiceParam, \
+    GetServiceListParam
 from service.utils import create_service, edit_service
 
 
@@ -114,3 +115,26 @@ class ServiceApi(StandardApi):
         except Exception as e:
             # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
             return self.response_404(message='سرویس موردنظر یاقت نشد.')
+
+
+class ServiceListApi(StandardApi):
+    @swagger_auto_schema(
+        query_serializer=GetServiceListParam(),
+        tags=["service"],
+        responses={200: ServiceSerializer,
+                   400: 'درخواست شما با مشکلی رو به رو شده است.'},
+    )
+    @login_required
+    @validate_data(GetServiceListParam)
+    def get(self, request):
+        """
+        مشاهده لیست سرویس
+
+        get service list
+        """
+        try:
+            service_list = Service.objects.filter(user=self.get_user())
+            return self.response_200(query_set=service_list, serializer=ServiceSerializer, paginate=True, sort=True)
+        except Exception as e:
+            # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')

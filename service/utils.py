@@ -11,6 +11,7 @@ def create_service(params, user, service_type):
         registration_date=cf.get_date(params.get('registration_date')),
         reminder_date=cf.get_date(params.get('reminder_date')),
         last_mileage=params.get('last_mileage'),
+        reminder_mileage=params.get('reminder_mileage'),
         price=params.get('price'),
         user=user
     )
@@ -35,6 +36,8 @@ def edit_service(service, params):
         service.reminder_date = cf.get_date(params.get('reminder_date'))
     if params.get('last_mileage'):
         service.last_mileage = params.get('last_mileage')
+    if params.get('reminder_mileage'):
+        service.last_mileage = params.get('reminder_mileage')
     if params.get('price'):
         service.price = params.get('price')
     service.save()

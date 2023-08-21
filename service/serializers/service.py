@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from core.standard_serializer import StandardSerializer, CustomListField, CustomCharField, CustomIntegerField, \
-    CustomBooleanField
+    CustomBooleanField, ListSerializer
 from service.models import Service
 from common.common import CoreFunctions as cf
 from service.serializers.service_type import ServiceTypeSerializer
@@ -29,7 +29,7 @@ class ServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Service
         fields = ["uuid", "title", "type", "description", "send_sms", "registration_date", "reminder_date", "price",
-                  "last_mileage", "created_at", "updated_at"]
+                  "last_mileage", "reminder_mileage", "created_at", "updated_at"]
 
 
 class PostServiceParam(StandardSerializer):
@@ -41,7 +41,8 @@ class PostServiceParam(StandardSerializer):
     registration_date = CustomIntegerField(required=True, code='6004')
     reminder_date = CustomIntegerField(required=False, code='6005')
     last_mileage = CustomIntegerField(required=False, code='6006')
-    price = CustomIntegerField(required=False, code='6007')
+    reminder_mileage = CustomIntegerField(required=False, code='6007')
+    price = CustomIntegerField(required=False, code='6008')
 
 
 class GetServiceParam(StandardSerializer):
@@ -58,4 +59,9 @@ class PutServiceParam(StandardSerializer):
     registration_date = CustomIntegerField(required=False, code='6025')
     reminder_date = CustomIntegerField(required=False, code='6026')
     last_mileage = CustomIntegerField(required=False, code='6027')
-    price = CustomIntegerField(required=False, code='6028')
+    reminder_mileage = CustomIntegerField(required=False, code='6028')
+    price = CustomIntegerField(required=False, code='6029')
+
+
+class GetServiceListParam(ListSerializer):
+    pass
