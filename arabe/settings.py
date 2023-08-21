@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     'car.apps.CarConfig',
     'service.apps.ServiceConfig',
     'repair.apps.RepairConfig',
+    'fuel.apps.FuelConfig',
 ]
 
 MIDDLEWARE = [

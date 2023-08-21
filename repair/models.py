@@ -13,7 +13,7 @@ class Repair(models.Model):
     price = models.BigIntegerField()
     last_mileage = models.IntegerField()
 
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='rep0air_user')
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='repair_user')
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

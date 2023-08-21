@@ -114,7 +114,7 @@ class RepairApi(StandardApi):
 class RepairListApi(StandardApi):
     @swagger_auto_schema(
         query_serializer=GetRepairListParam(),
-        tags=["service"],
+        tags=["repair"],
         responses={200: RepairSerializer,
                    400: 'درخواست شما با مشکلی رو به رو شده است.'},
     )

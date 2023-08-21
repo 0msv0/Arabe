@@ -3,7 +3,7 @@ from rest_framework import serializers
 from common.common import CoreFunctions as cf
 from core.standard_serializer import StandardSerializer, CustomCharField, CustomIntegerField, \
     ListSerializer
-from service.models import Service
+from repair.models import Repair
 
 
 class RepairSerializer(serializers.ModelSerializer):
@@ -24,7 +24,7 @@ class RepairSerializer(serializers.ModelSerializer):
         return cf.get_timestamp(obj.updated_at)
 
     class Meta:
-        model = Service
+        model = Repair
         fields = ["uuid", "title", "description", "registration_date", "price",
                   "last_mileage", "created_at", "updated_at"]
 
