@@ -26,7 +26,6 @@ class ArticleApi(StandardApi):
         """
         try:
             try:
-                print(self.get_param('uuid'))
                 article = Article.objects.get(uuid=self.get_param('uuid'))
             except Exception as e:
                 return self.response_404(message='آموزش مورد نظر یافت نشد.',

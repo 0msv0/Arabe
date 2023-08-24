@@ -137,7 +137,7 @@ class Logout(StandardApi):
     )
     def post(self, request):
         """
-        خروج به سایت
+        خروج از سایت
 
         logout
         """

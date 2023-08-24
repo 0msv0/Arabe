@@ -2,7 +2,7 @@ from rest_framework import serializers
 
 from article.models import Article
 from common.common import CoreFunctions as cf
-from core.standard_serializer import CustomCharField, CustomBooleanField, CustomJSONField, CustomIntegerField, \
+from core.standard_serializer import CustomCharField, CustomBooleanField, CustomIntegerField, \
     StandardSerializer, ListSerializer
 
 
