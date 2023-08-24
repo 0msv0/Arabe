@@ -9,7 +9,7 @@ from payment.models import Transaction
 
 class Gateway(StandardApi):
     def callback_redirect(self, status: str = 'NOK', transaction_uuid: str = None):
-        url = settings.APP_URL
+        url = settings.HOST_NAME
         transaction = ''
         if transaction_uuid is not None:
             transaction = f'&transaction_uuid={transaction_uuid}'

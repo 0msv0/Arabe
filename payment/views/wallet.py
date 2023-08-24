@@ -33,6 +33,7 @@ class ChargeWalletGateway(StandardApi):
                 return fake_charge_wallet(request, amount)
             return go_to_gateway_view(request, amount)
         except Exception as e:
+            print(e)
             # self.log_error(identifier='err4310', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
 

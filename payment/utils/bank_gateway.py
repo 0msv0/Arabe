@@ -36,7 +36,7 @@ def go_to_gateway_view(request, price):
 
 
 def callback_redirect(status: str = 'NOK', transaction_uuid: str = None):
-    url = settings.APP_URL
+    url = settings.HOST_NAME
     transaction = ''
     if transaction_uuid is not None:
         transaction = f'&transaction_uuid={transaction_uuid}'
