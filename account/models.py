@@ -75,6 +75,20 @@ class User(AbstractBaseUser):
             full_name = 'کاربر سایت'
         return full_name
 
+    def deduction(self, price: int):
+        if price < 0:
+            return False
+
+        if int(self.wallet) >= price:
+            self.wallet -= price
+            self.save()
+            return True
+        return False
+
+    def addition(self, price: int):
+        self.wallet += price
+        self.save()
+
     @staticmethod
     def get_user(self):
         """

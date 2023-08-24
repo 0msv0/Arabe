@@ -6,7 +6,7 @@ from django.core.cache import cache
 from drf_yasg.utils import swagger_auto_schema
 
 from account.models import User
-from account.serializer import OTPParam
+from account.serializers import OTPParam
 from account.utils import is_valid_phone
 from common.common import CoreFunctions
 from common.consts import RedisKeys

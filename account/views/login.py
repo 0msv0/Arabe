@@ -7,7 +7,7 @@ from drf_yasg.utils import swagger_auto_schema
 from django.contrib.auth import authenticate, login, logout
 
 from account.models import User
-from account.serializer import LoginGetParam
+from account.serializers import LoginGetParam
 from common.consts import RedisKeys
 from common.ratelimit import RateLimit
 from core.decorators import validate_data

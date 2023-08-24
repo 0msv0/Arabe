@@ -2,7 +2,7 @@ from django.db.models.functions import Concat
 from drf_yasg.utils import swagger_auto_schema
 
 from account.models import User
-from account.serializer import BaseUserSerializer, UserSerializer, GetUserListParam
+from account.serializers import BaseUserSerializer, UserSerializer, GetUserListParam
 from core.decorators import is_admin, validate_data
 from core.standard_api import StandardApi
 from django.db.models import Value as V, Q, F

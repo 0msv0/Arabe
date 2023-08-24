@@ -1,6 +1,6 @@
 from drf_yasg.utils import swagger_auto_schema
 
-from account.serializer import UserSerializer, PostProfileParam
+from account.serializers import UserSerializer, PostProfileParam
 from account.utils import edit_profile
 from car.models import Car
 from car.serializer import CarSerializer

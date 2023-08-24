@@ -55,6 +55,9 @@ INSTALLED_APPS = [
     'service.apps.ServiceConfig',
     'repair.apps.RepairConfig',
     'fuel.apps.FuelConfig',
+    'payment.apps.PaymentConfig',
+    'dgbankgateways.apps.DgbankgatewaysConfig',
+
 ]
 
 MIDDLEWARE = [

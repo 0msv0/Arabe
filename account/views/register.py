@@ -4,7 +4,7 @@ from django.conf import settings
 from django.core.cache import cache
 from drf_yasg.utils import swagger_auto_schema
 
-from account.serializer import RegisterGetParam, User
+from account.serializers import RegisterGetParam, User
 from account.utils import is_valid_phone, check_password
 from common.consts import RedisKeys
 from common.ratelimit import RateLimit
