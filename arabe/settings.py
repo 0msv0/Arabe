@@ -32,6 +32,10 @@ FAKE_SMS = True
 PASSWORD_LENGTH = 5
 HOST_NAME = '127.0.0.1:8000'
 SSL_ENABLED = False
+MILEAGE_REMINDER = 5000
+DATE_REMINDER = 2
+SMS_PRICE = 500
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -57,6 +61,7 @@ INSTALLED_APPS = [
     'fuel.apps.FuelConfig',
     'payment.apps.PaymentConfig',
     'dgbankgateways.apps.DgbankgatewaysConfig',
+    'notification.apps.NotificationConfig'
 
 ]
 

@@ -1,0 +1,105 @@
+import threading
+
+from django.conf import settings
+
+from notification.models import Notification
+from common.common import CoreFunctions as cf
+from kavenegar import *
+
+
+def set_text_variables(service):
+    text = ("سلام "
+            f"{service.user.get_full_name()} "
+            f"گرامی \n"
+            f"موعد سرویس شما فرا رسیده است. \n")
+
+    if service.title:
+        text += (f"نام سرویس: "
+                 f"{service.title}\n")
+
+    text += (f"نوع سرویس: "
+             f"{service.type.translate}\n")
+
+    text += (f"تاریخ سرویس: "
+             f"{cf.get_persian_date(service.registration_date)}\n")
+
+    if service.reminder_date:
+        text += (f"تاریخ بادآوری سرویس: "
+                 f"{cf.get_persian_date(service.reminder_date)}\n")
+
+    if service.reminder_mileage:
+        text += (f"کیلومتر یادآوری سرویس: "
+                 f"{service.reminder_mileage}")
+
+    return text
+
+
+def set_html_text_variables(service):
+    text = ("<p>"
+            "سلام "
+            f"{service.user.get_full_name()} "
+            "گرامی"
+            "</p>"
+            "<p>"
+            "موعد سرویس شما فرا رسیده است."
+            "</p>")
+
+    if service.title:
+        text += ("<p>"
+                 "نام سرویس: "
+                 f"{service.title}</p>")
+
+    text += ("<p>"
+             "نوع سرویس: "
+             f"{service.type.translate}</p>")
+
+    text += ("<p>"
+             "تاریخ سرویس: "
+             f"{cf.get_persian_date(service.registration_date)}</p>")
+
+    if service.reminder_date:
+        text += ("<p>"
+                 "تاریخ بادآوری سرویس: "
+                 f"{cf.get_persian_date(service.reminder_date)}</p>")
+
+    if service.reminder_mileage:
+        text += ("<p>"
+                 "کیلومتر یادآوری سرویس: "
+                 f"{service.reminder_mileage}</p>")
+
+    return text
+
+
+def send_notification(service):
+    notif = Notification.objects.create(
+        service=service,
+        text=set_text_variables(service),
+        receiver=service.user,
+        send_sms=service.send_sms,
+    )
+    notif.settings['html_text'] = set_html_text_variables(service)
+    notif.save()
+
+    service.sent_notif = True
+    service.save()
+
+    if service.send_sms is True:
+        if service.user.wallet > settings.SMS_PRICE:
+            # TODO: Send SMS
+            pass
+            service.user.deduction(settings.SMS_PRICE)
+
+#
+# def call_panel_sms_api(receiver: dict, message: str = None):
+#     api = KavenegarAPI("4E6F484F5A63747455576C612F4667665843634E70556E7630683336514B2F4465594B6864514D6D4843453D")
+#
+#     params = {
+#         'sender': '90002131',
+#         'receptor': ",".join(receiver),
+#         'message': message + '\nلغو=11'
+#     }
+#     try:
+#         response = api.sms_send(params)
+#         # log_info(msg=response)
+#     except Exception as e:
+#         pass

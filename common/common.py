@@ -1,6 +1,8 @@
 import json
+import time
 from datetime import datetime
 
+import jdatetime
 from django.conf import settings
 from django.utils import timezone
 
@@ -86,6 +88,11 @@ class CoreFunctions:
             return temp_list
         except:
             return default
+
+    @staticmethod
+    def get_persian_date(data):
+        _date = jdatetime.datetime.fromtimestamp(time.mktime(data.timetuple()))
+        return str(_date.strftime("%Y/%m/%d"))
 
 
 class CheckType:
