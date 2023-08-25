@@ -17,7 +17,7 @@ def set_text_variables(service):
         text += (f"نام سرویس: "
                  f"{service.title}\n")
 
-    text += (f"نوع سرویس: "
+    text += (f"دسته بندی سرویس: "
              f"{service.type.translate}\n")
 
     text += (f"تاریخ سرویس: "
@@ -50,7 +50,7 @@ def set_html_text_variables(service):
                  f"{service.title}</p>")
 
     text += ("<p>"
-             "نوع سرویس: "
+             "دسته بندی سرویس: "
              f"{service.type.translate}</p>")
 
     text += ("<p>"
