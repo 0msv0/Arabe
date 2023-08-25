@@ -27,7 +27,7 @@ class Service(models.Model):
 
 
 class ServiceType(models.Model):
-    name = models.CharField(max_length=50)
+    name = models.CharField(max_length=50, unique=True)
     translate = models.CharField(max_length=100)
 
     created_at = models.DateTimeField(auto_now_add=True)

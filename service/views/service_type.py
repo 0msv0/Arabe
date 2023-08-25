@@ -1,3 +1,4 @@
+from django.db.models import Q
 from drf_yasg.utils import swagger_auto_schema
 
 from core.decorators import validate_data, is_admin, login_required
@@ -23,7 +24,7 @@ class ServiceTypes(StandardApi):
         get service types
         """
         try:
-            service_types = ServiceType.objects.all()
+            service_types = ServiceType.objects.filter(~Q(name='other'))
             return self.response_200(query_set=service_types, serializer=ServiceTypeSerializer, paginate=True,
                                      sort=True, message='درخواست شما با موفقیت انجام شد.')
         except Exception as e:
@@ -94,6 +95,8 @@ class ServiceTypes(StandardApi):
         """
         try:
             service_type = ServiceType.objects.get(id=self.get_param('id'))
+            if service_type == 'other':
+                return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
             service_type.delete()
             return self.response_200(query_set=service_type, serializer=ServiceTypeSerializer,
                                      message='درخواست شما با موفقیت انجام شد.')
@@ -129,5 +132,32 @@ class UserServices(StandardApi):
             user.save()
             return self.response_200_custom(message='درخواست شما با موفقیت انجام شد.')
         except Exception as e:
+            # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+
+    @swagger_auto_schema(
+        query_serializer=GetServiceTypeListParam(),
+        tags=["service type"],
+        responses={200: ServiceTypeSerializer,
+                   400: 'درخواست شما با مشکلی رو به رو شده است.'},
+    )
+    @login_required
+    @validate_data(GetServiceTypeListParam)
+    def get(self, request):
+        """
+        مشاهده انواع سرویس کاربر
+
+        get user service types
+        """
+        try:
+            service_types = ServiceType.objects.all()
+            service_id = self.get_user().settings.get('services')
+
+            if service_id is not None:
+                service_types = service_types.filter(Q(id__in=service_id) | Q(name='other'))
+            return self.response_200(query_set=service_types, serializer=ServiceTypeSerializer, paginate=True,
+                                     sort=True, message='درخواست شما با موفقیت انجام شد.')
+        except Exception as e:
+            print(e)
             # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
