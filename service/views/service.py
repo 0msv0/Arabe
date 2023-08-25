@@ -1,5 +1,6 @@
 from drf_yasg.utils import swagger_auto_schema
 
+from car.models import Car
 from core.decorators import validate_data, login_required
 from core.standard_api import StandardApi
 from service.models import ServiceType, Service
@@ -33,7 +34,6 @@ class ServiceApi(StandardApi):
             service = create_service(self.get_params(), self.get_user(), service_type)
             return self.response_200(query_set=service, serializer=ServiceSerializer)
         except Exception as e:
-            print(e)
             # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
 
@@ -82,11 +82,14 @@ class ServiceApi(StandardApi):
             if service.user != self.get_user():
                 return self.response_403(message='شما دسترسی ویرایش این سرویس را ندارید.')
 
-            service = edit_service(service, self.get_params())
+            service, top_service = edit_service(service, self.get_params())
             if not service:
                 return self.response_404(message='نوع سرویس موردنظر یافت نشد.')
 
-            return self.response_200(query_set=service, serializer=ServiceSerializer)
+            data = ServiceSerializer(service).data
+            if top_service:
+                data['force_enter_mileage'] = True
+            return self.response_200_custom(data=data)
         except Exception as e:
             # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
@@ -111,8 +114,14 @@ class ServiceApi(StandardApi):
             if service.user != self.get_user():
                 return self.response_403(message='شما دسترسی حذف این سرویس را ندارید.')
 
+            car = Car.objects.get(user=service.user)
+            top_service = car.check_mileage_type(type='service', type_id=service.pk)
+
             service.delete()
-            return self.response_200(query_set=service, serializer=ServiceSerializer)
+            data = ServiceSerializer(service).data
+            if top_service:
+                data['force_enter_mileage'] = True
+            return self.response_200_custom(data=data)
         except Exception as e:
             # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
             return self.response_404(message='سرویس موردنظر یاقت نشد.')

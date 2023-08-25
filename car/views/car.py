@@ -21,12 +21,11 @@ class CarApi(StandardApi):
         set car mileage
         """
         try:
-            try:
-                car = Car.objects.get(user=self.get_user())
-            except:
-                car = Car.objects.create(user=self.get_user())
+            car = Car.objects.get(user=self.get_user())
             car.mileage = self.get_param('mileage')
             car.save()
+            car.update_mileage(self.get_param('mileage'), 'manual')
+
             # self.log_info(identifier='info2050', msg='get article list')
             return self.response_200_custom(message='درخواست شما با موفقیت انجام شد.')
         except Exception as e:

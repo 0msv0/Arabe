@@ -1,5 +1,6 @@
 from drf_yasg.utils import swagger_auto_schema
 
+from car.models import Car
 from core.decorators import validate_data, login_required
 from core.standard_api import StandardApi
 from fuel.models import Fuel
@@ -45,10 +46,10 @@ class FuelApi(StandardApi):
         get fuel
         """
         try:
-            repair = Fuel.objects.get(uuid=self.get_param('uuid'))
-            if repair.user != self.get_user():
+            fuel = Fuel.objects.get(uuid=self.get_param('uuid'))
+            if fuel.user != self.get_user():
                 return self.response_403(message='شما دسترسی مشاهده این اظلاعات سوخت را ندارید.')
-            return self.response_200(query_set=repair, serializer=FuelSerializer)
+            return self.response_200(query_set=fuel, serializer=FuelSerializer)
         except Exception as e:
             # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
             return self.response_404(message='اظلاعات سوخت موردنظر یاقت نشد.')
@@ -58,8 +59,7 @@ class FuelApi(StandardApi):
         tags=["fuel"],
         responses={200: FuelSerializer,
                    400: 'درخواست شما با مشکلی رو به رو شده است.',
-                   403: 'شما دسترسی ویرایش این اظلاعات سوخت را ندارید.',
-                   404: 'اظلاعات سوخت موردنظر یاقت نشد.'},
+                   403: 'شما دسترسی ویرایش این اظلاعات سوخت را ندارید.'}
     )
     @login_required
     @validate_data(PutFuelParam)
@@ -70,15 +70,16 @@ class FuelApi(StandardApi):
         edit fuel
         """
         try:
-            repair = Fuel.objects.get(uuid=self.get_param('uuid'))
-            if repair.user != self.get_user():
+            fuel = Fuel.objects.get(uuid=self.get_param('uuid'))
+            if fuel.user != self.get_user():
                 return self.response_403(message='شما دسترسی ویرایش این اظلاعات سوخت را ندارید.')
 
-            repair = edit_fuel(repair, self.get_params())
-            if not repair:
-                return self.response_404(message='نوع اظلاعات سوخت موردنظر یافت نشد.')
+            fuel, top_service = edit_fuel(fuel, self.get_params())
 
-            return self.response_200(query_set=repair, serializer=FuelSerializer)
+            data = FuelSerializer(fuel).data
+            if top_service:
+                data['force_enter_mileage'] = True
+            return self.response_200_custom(data=data)
         except Exception as e:
             # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
@@ -99,12 +100,18 @@ class FuelApi(StandardApi):
         delete fuel
         """
         try:
-            repair = Fuel.objects.get(uuid=self.get_param('uuid'))
-            if repair.user != self.get_user():
+            fuel = Fuel.objects.get(uuid=self.get_param('uuid'))
+            if fuel.user != self.get_user():
                 return self.response_403(message='شما دسترسی حذف این اظلاعات سوخت را ندارید.')
 
-            repair.delete()
-            return self.response_200(query_set=repair, serializer=FuelSerializer)
+            car = Car.objects.get(user=fuel.user)
+            top_service = car.check_mileage_type(type='fuel', type_id=fuel.pk)
+
+            fuel.delete()
+            data = FuelSerializer(fuel).data
+            if top_service:
+                data['force_enter_mileage'] = True
+            return self.response_200_custom(data=data)
         except Exception as e:
             # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
             return self.response_404(message='اظلاعات سوخت موردنظر یاقت نشد.')
@@ -126,8 +133,8 @@ class FuelListApi(StandardApi):
         get fuel list
         """
         try:
-            service_list = Fuel.objects.filter(user=self.get_user())
-            return self.response_200(query_set=service_list, serializer=FuelSerializer, paginate=True, sort=True)
+            fuel_list = Fuel.objects.filter(user=self.get_user())
+            return self.response_200(query_set=fuel_list, serializer=FuelSerializer, paginate=True, sort=True)
         except Exception as e:
             # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')

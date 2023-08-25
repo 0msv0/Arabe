@@ -21,7 +21,10 @@ class CoreFunctions:
 
     @staticmethod
     def get_timestamp(date: datetime) -> datetime.timestamp:
-        return int(date.timestamp() * 1000)
+        try:
+            return int(date.timestamp() * 1000)
+        except:
+            return time.mktime(date.timetuple()) * 1000
 
     @staticmethod
     def get_date(timestamp: int) -> datetime:
