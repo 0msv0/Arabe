@@ -11,6 +11,7 @@ class Service(models.Model):
 
     description = models.TextField()
     send_sms = models.BooleanField(default=False)
+    sent_notif = models.BooleanField(default=False, db_index=True)
     registration_date = models.DateField()
     reminder_date = models.DateField(null=True, blank=True)
     price = models.BigIntegerField()
