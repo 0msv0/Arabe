@@ -11,11 +11,10 @@ class RepairSerializer(serializers.ModelSerializer):
     created_at = serializers.SerializerMethodField("get_created_at")
     updated_at = serializers.SerializerMethodField("get_updated_at")
 
-    def get_reminder_date(self, obj):
-        return cf.get_timestamp(obj.reminder_date)
-
     def get_registration_date(self, obj):
-        return cf.get_timestamp(obj.registration_date)
+        if obj.registration_date:
+            return cf.get_timestamp(obj.registration_date)
+        return None
 
     def get_created_at(self, obj):
         return cf.get_timestamp(obj.created_at)

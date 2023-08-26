@@ -1,5 +1,6 @@
 from drf_yasg.utils import swagger_auto_schema
 
+from car.models import Car
 from core.decorators import validate_data, login_required
 from core.standard_api import StandardApi
 from service.models import ServiceType, Service
@@ -28,13 +29,14 @@ class ServiceApi(StandardApi):
             try:
                 service_type = ServiceType.objects.get(id=self.get_param('type_id'))
             except:
-                return self.response_404(message='نوع سرویس موردنظر یافت نشد.')
+                return self.response_404(message='نوع سرویس موردنظر یافت نشد.',
+                                         error={'code': 'err8000', 'msg': 'service type not found'})
 
             service = create_service(self.get_params(), self.get_user(), service_type)
+            self.log_info(identifier='info8000', msg='create service')
             return self.response_200(query_set=service, serializer=ServiceSerializer)
         except Exception as e:
-            print(e)
-            # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
+            self.log_error(identifier='err8001', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
 
     @swagger_auto_schema(
@@ -55,10 +57,12 @@ class ServiceApi(StandardApi):
         try:
             service = Service.objects.get(uuid=self.get_param('uuid'))
             if service.user != self.get_user():
-                return self.response_403(message='شما دسترسی مشاهده این سرویس را ندارید.')
+                return self.response_403(message='شما دسترسی مشاهده این سرویس را ندارید.',
+                                         error={'code': 'err8010', 'msg': 'permission denied'})
+            self.log_info(identifier='info8010', msg='get service')
             return self.response_200(query_set=service, serializer=ServiceSerializer)
         except Exception as e:
-            # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
+            self.log_error(identifier='err8011', msg=str(e), stack_info=True)
             return self.response_404(message='سرویس موردنظر یاقت نشد.')
 
     @swagger_auto_schema(
@@ -80,15 +84,21 @@ class ServiceApi(StandardApi):
         try:
             service = Service.objects.get(uuid=self.get_param('uuid'))
             if service.user != self.get_user():
-                return self.response_403(message='شما دسترسی ویرایش این سرویس را ندارید.')
+                return self.response_403(message='شما دسترسی ویرایش این سرویس را ندارید.',
+                                         error={'code': 'err8020', 'msg': 'permission denied'})
 
-            service = edit_service(service, self.get_params())
+            service, top_service = edit_service(service, self.get_params())
             if not service:
-                return self.response_404(message='نوع سرویس موردنظر یافت نشد.')
+                return self.response_404(message='نوع سرویس موردنظر یافت نشد.',
+                                         error={'code': 'err8021', 'msg': 'service type not found'})
 
-            return self.response_200(query_set=service, serializer=ServiceSerializer)
+            data = ServiceSerializer(service).data
+            if top_service:
+                data['force_enter_mileage'] = True
+            self.log_info(identifier='info8020', msg='edit service')
+            return self.response_200_custom(data=data)
         except Exception as e:
-            # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
+            self.log_error(identifier='err8022', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
 
     @swagger_auto_schema(
@@ -109,12 +119,20 @@ class ServiceApi(StandardApi):
         try:
             service = Service.objects.get(uuid=self.get_param('uuid'))
             if service.user != self.get_user():
-                return self.response_403(message='شما دسترسی حذف این سرویس را ندارید.')
+                return self.response_403(message='شما دسترسی حذف این سرویس را ندارید.',
+                                         error={'code': 'err8030', 'msg': 'permission denied'})
+
+            car = Car.objects.get(user=service.user)
+            top_service = car.check_mileage_type(type='service', type_id=service.pk)
 
             service.delete()
-            return self.response_200(query_set=service, serializer=ServiceSerializer)
+            data = ServiceSerializer(service).data
+            if top_service:
+                data['force_enter_mileage'] = True
+            self.log_info(identifier='info8030', msg='delete service')
+            return self.response_200_custom(data=data)
         except Exception as e:
-            # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
+            self.log_error(identifier='err8031', msg=str(e), stack_info=True)
             return self.response_404(message='سرویس موردنظر یاقت نشد.')
 
 
@@ -135,7 +153,8 @@ class ServiceListApi(StandardApi):
         """
         try:
             service_list = Service.objects.filter(user=self.get_user())
+            self.log_info(identifier='info8040', msg='get service list')
             return self.response_200(query_set=service_list, serializer=ServiceSerializer, paginate=True, sort=True)
         except Exception as e:
-            # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
+            self.log_error(identifier='err8040', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')

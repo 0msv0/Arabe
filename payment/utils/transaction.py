@@ -1,4 +1,4 @@
-# import logging
+import logging
 from datetime import timedelta
 
 from account.models import User
@@ -8,7 +8,7 @@ from django.utils import timezone
 from common.common import CoreFunctions
 from payment.models import Transaction
 
-# logger = logging.getLogger(__name__)
+logger = logging.getLogger(__name__)
 
 
 def filter_transaction_list(params, user=None):
@@ -38,7 +38,7 @@ def get_admin_transaction_list(params):
         try:
             user = User.objects.get(uuid=params.get('user_uuid'))
         except Exception as e:
-            # logger.error(msg=str(e), stack_info=True)
+            logger.error(msg=str(e), stack_info=True)
             return False, None
     else:
         user = None

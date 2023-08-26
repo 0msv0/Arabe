@@ -30,22 +30,22 @@ class AdminPaymentHistory(StandardApi):
                     transaction_list = Transaction.objects.get(uuid=transaction_uuid)
                 except:
                     return self.response_404(message='پرداخت موردنظر یافت نشد.',
-                                             error={'code': 'err4230',
+                                             error={'code': 'err6100',
                                                     'msg': f'transaction not found - {transaction_uuid}'})
 
-                # self.log_info(identifier='info4230', msg='get admin transaction list')
+                self.log_info(identifier='info6100', msg='get admin transaction list')
                 return self.response_200(query_set=transaction_list, serializer=TransactionSerializer)
 
             else:
                 status, transaction_list = get_admin_transaction_list(self.get_params())
                 if not status:
                     return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.',
-                                             error={'code': 'err4231', 'msg': 'unknown err in get admin list'})
-                # self.log_info(identifier='info4231', msg='get admin transaction')
+                                             error={'code': 'err6101', 'msg': 'unknown err in get admin list'})
+                self.log_info(identifier='info6101', msg='get admin transaction')
                 return self.response_200(query_set=transaction_list, serializer=TransactionSerializer, paginate=True,
                                          sort=True)
         except Exception as e:
-            # self.log_error(identifier='err4232', msg=str(e), stack_info=True)
+            self.log_error(identifier='err6102', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
 
 
@@ -69,18 +69,18 @@ class PaymentHistoryList(StandardApi):
                     transaction_list = Transaction.objects.get(uuid=self.get_param('transaction_uuid'))
                 except:
                     return self.response_404(message='پرداخت موردنظر یافت نشد.',
-                                             error={'code': 'err4240', 'msg': 'transaction not found'})
+                                             error={'code': 'err6110', 'msg': 'transaction not found'})
 
-                # self.log_info(identifier='info4240', msg='get admin transaction list')
+                self.log_info(identifier='info6110', msg='get admin transaction list')
                 return self.response_200(query_set=transaction_list, serializer=TransactionSerializer)
             else:
                 transaction_list = filter_transaction_list(params=self.get_params(), user=self.get_user())
 
-                # self.log_info(identifier='info4241', msg='get transaction list')
+                self.log_info(identifier='info6111', msg='get transaction list')
                 return self.response_200(query_set=transaction_list, serializer=TransactionSerializer, paginate=True,
                                          sort=True)
         except Exception as e:
-            # self.log_error(identifier='err4241', msg=str(e), stack_info=True)
+            self.log_error(identifier='err6111', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
 
 # class GetTransactionExcel(StandardApi):

@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, AnonymousUser
 
+from car.models import Car
 from upload_file.models import UploadFile
 from common.common import CoreFunctions as cf
 from django.conf import settings
@@ -16,6 +17,7 @@ class MyUserManager(BaseUserManager):
         user.first_name = first_name
         user.last_name = last_name
         user.save(using=self._db)
+        Car.objects.create(user=user)
         return user
 
     def create_superuser(self, phone, password):

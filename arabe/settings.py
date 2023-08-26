@@ -61,7 +61,7 @@ INSTALLED_APPS = [
     'fuel.apps.FuelConfig',
     'payment.apps.PaymentConfig',
     'dgbankgateways.apps.DgbankgatewaysConfig',
-    'notification.apps.NotificationConfig'
+    'notification.apps.NotificationConfig',
 
 ]
 
@@ -73,6 +73,9 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'log.middleware.django_log.LogRequestMiddleware',
+    'log.middleware.enable_db_access_log.EnableDBAccessLogMiddleware',  # try to keep this as last middleware...
+
 ]
 
 ROOT_URLCONF = 'arabe.urls'
@@ -139,6 +142,68 @@ DATABASES = {
         }
     }
 }
+DATABASE_ROUTERS = ['log.router.LogRouter', ]
+
+# log config
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'verbose': {
+            'format': '{asctime} {levelname} {name} {message}',
+            'style': '{',
+        },
+        'simple': {
+            'format': '{message}',
+            'style': '{',
+        },
+    },
+    'handlers': {
+        'console': {
+            'level': 'INFO',
+            'class': 'logging.StreamHandler',
+            'formatter': 'simple'
+        },
+        'log_db': {
+            'level': 'INFO',
+            'class': 'log.handlers.app_log_handler.AppLogDBHandler',
+            'model': 'log.models.Log',
+            'formatter': 'simple',
+        },
+        'django_request_log_db': {
+            'level': 'INFO',
+            'class': 'log.handlers.django_log_handler.DjangoLogDBHandler',
+            'model': 'log.models.DjangoRequestLog',
+            'formatter': 'simple',
+        },
+        'django_db_access_log_cache': {
+            'level': 'DEBUG',
+            'class': 'log.handlers.db_access_log_handler.DBAccessLogDBHandler',
+            'model': 'log.models.DjangoDBAccessLog',
+            'formatter': 'simple',
+        },
+    },
+    'loggers': {
+        '': {
+            'handlers': ['log_db'],
+            'level': 'INFO',
+            'propagate': False
+        },
+        'django': {
+            'handlers': ['console'],
+            'propagate': False,
+        },
+        'custom_django': {
+            'handlers': ['django_request_log_db'],
+            'propagate': False,
+        },
+        'django.db.backends': {
+            'level': 'DEBUG',
+            'handlers': ['console', 'django_db_access_log_cache'],
+            'propagate': False
+        }
+    }
+}
 
 # Password validation
 # https://docs.djangoproject.com/en/4.0/ref/settings/#auth-password-validators
@@ -186,4 +251,11 @@ CACHEOPS_DEFAULTS = {
 CACHEOPS = {
     'account.*': {'ops': 'all'},
     'article.*': {'ops': 'all'},
+    'car.*': {'ops': 'all'},
+    'service.*': {'ops': 'all'},
+    'repair.*': {'ops': 'all'},
+    'fuel.*': {'ops': 'all'},
+    'payment.*': {'ops': 'all'},
+    'notification.*': {'ops': 'all'},
+    'upload_file.*': {'ops': 'all'},
 }

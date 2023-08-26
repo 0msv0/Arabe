@@ -51,4 +51,8 @@ services = [
         'name': 'washer_fluid',
         'translate': 'مایع تمیزکننده شیشه جلو'
     },
+    {
+        'name': 'other',
+        'translate': 'سایر'
+    },
 ]

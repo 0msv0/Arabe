@@ -23,10 +23,11 @@ class NotificationListApi(StandardApi):
         """
         try:
             notifications = Notification.objects.filter(receiver=self.get_user())
+            self.log_info(identifier='info5000', msg='get notification list')
             return self.response_200(query_set=notifications, serializer=NotificationSerializer, sort=True,
                                      paginate=True)
         except Exception as e:
-            # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
+            self.log_error(identifier='err5000', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
 
 
@@ -49,8 +50,10 @@ class NotificationApi(StandardApi):
         try:
             notification = Notification.objects.get(uuid=self.get_param('uuid'))
             if notification.receiver != self.get_user():
-                return self.response_403(message='شما دسترسی مشاهده این نوتیفیکیشن را ندارید.')
+                return self.response_403(message='شما دسترسی مشاهده این نوتیفیکیشن را ندارید.',
+                                         error={'code': 'err5010', 'msg': 'permission denied'})
+            self.log_info(identifier='info5010', msg='get notification')
             return self.response_200(query_set=notification, serializer=NotificationSerializer)
         except Exception as e:
-            # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
+            self.log_error(identifier='err5011', msg=str(e), stack_info=True)
             return self.response_404(message='نوتیفیکیشن مورد نظر یافت نشد.')

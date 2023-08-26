@@ -27,11 +27,11 @@ class Register(RateLimit):
             else:
                 self._data = "کد اعتبار سنجی اشتباه وارد شده است."
                 self._status_code = 400
-                # self.log_warning(identifier='err8707', msg='wrong otp')
+                self.log_warning(identifier='err1300', msg='wrong otp')
         else:
             self._data = "کد اعتبار سنجی منقضی شده است."
             self._status_code = 400
-            # self.log_warning(identifier='err8708', msg='expired otp')
+            self.log_warning(identifier='err1301', msg='expired otp')
         self.add_task_count()
         return False
 
@@ -45,13 +45,13 @@ class Register(RateLimit):
         if not is_valid_phone(self._phone):
             self._data = "شماره وارد شده معتبر نیست."
             self._status_code = 400
-            # self.log_warning(identifier='err8700', msg='invalid number')
+            self.log_warning(identifier='err1302', msg='invalid number')
             self.add_task_count()
             return False
         if User.objects.filter(phone=self._phone).exists():
             self._data = "شماره وارد شده تکراری است."
             self._status_code = 400
-            # self.log_warning(identifier='err8701', msg='number exists')
+            self.log_warning(identifier='err1303', msg='number exists')
             self.add_task_count()
             return False
         return True
@@ -61,7 +61,7 @@ class Register(RateLimit):
         if not self._user:
             self._data = "مشکلی در ساخت کاربر به وجود آمده است."
             self._status_code = 400
-            # self.log_warning(identifier='err8703', msg='create user field')
+            self.log_warning(identifier='err1304', msg='create user field')
             return False
         return True
 
@@ -96,10 +96,10 @@ class Register(RateLimit):
             if not self.phone_validate():
                 return self.get_custom_response()
 
-            # if not check_password(self.get_param('password')):
-            #     self._data = "رمز وارد شده معتبر نیست."
-            #     self._status_code = 400
-            #     return self.get_custom_response()
+            if not check_password(self.get_param('password')):
+                self._data = "رمز وارد شده معتبر نیست."
+                self._status_code = 400
+                return self.get_custom_response()
 
             if not self.check_otp():
                 return self.get_custom_response()
@@ -107,13 +107,11 @@ class Register(RateLimit):
             if not self.create_user():
                 return self.get_custom_response()
 
-            # send_system_notification(type='register', receiver=[self._user])
             self._status_code = 200
-            # self.log_info(identifier='info8700', msg=f'register user {self._phone}')
+            self.log_info(identifier='info1305', msg=f'register user {self._phone}')
             return self.get_custom_response()
         except Exception as e:
-            raise
-            # self.log_error(identifier='err8709', msg=str(e), stack_info=True)
+            self.log_error(identifier='err1306', msg=str(e), stack_info=True)
             self._data = "درخواست شما با مشکلی رو به رو شده است."
             self._status_code = 400
             return self.get_custom_response()

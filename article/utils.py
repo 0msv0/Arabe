@@ -1,9 +1,8 @@
-# import logging
+import logging
 from article.models import Article
 from cacheops import invalidate_obj
 
-
-# logger = logging.getLogger(__name__)
+logger = logging.getLogger(__name__)
 
 
 def create_article(user, params):
@@ -18,7 +17,7 @@ def create_article(user, params):
         )
         return True, article, None
     except Exception as e:
-        # logger.error(msg=str(e), stack_info=True)
+        logger.error(msg=str(e), stack_info=True)
         return False, 'در ساختن خبر مشکلی به وجود آمده است.', {'err': 'err2012', 'msg': 'unknown error'}
 
 
@@ -34,7 +33,7 @@ def update_article(data, user, params):
         invalidate_obj(data.first())
         return True, None, None
     except Exception as e:
-        # logger.error(msg=str(e), stack_info=True)
+        logger.error(msg=str(e), stack_info=True)
         return False, 'درخواست شما با مشکلی رو به رو شده است.', {'err': 'err2033', 'msg': 'unknown error'}
 
 

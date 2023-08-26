@@ -1,9 +1,10 @@
+from car.models import Car
 from repair.models import Repair
 from common.common import CoreFunctions as cf
 
 
 def create_repair(params, user):
-    return Repair.objects.create(
+    repair = Repair.objects.create(
         title=params.get('title'),
         description=params.get('description'),
         registration_date=cf.get_date(params.get('registration_date')),
@@ -11,18 +12,25 @@ def create_repair(params, user):
         price=params.get('price'),
         user=user
     )
+    Car.objects.get(user=user).update_mileage(params.get('last_mileage'), type='repair', type_id=repair.pk)
+    return repair
 
 
 def edit_repair(repair, params):
-    if params.get('title'):
+    top_service = False
+    if params.get('title') is not None:
         repair.title = params.get('title')
-    if params.get('description'):
+    if params.get('description') is not None:
         repair.description = params.get('description')
-    if params.get('registration_date'):
+    if params.get('registration_date') is not None:
         repair.registration_date = cf.get_date(params.get('registration_date'))
-    if params.get('last_mileage'):
+    if params.get('last_mileage') is not None:
         repair.last_mileage = params.get('last_mileage')
-    if params.get('price'):
+        car = Car.objects.get(user=repair.user)
+        update_mileage = car.update_mileage(params.get('last_mileage'), 'repair', repair.pk)
+        if not update_mileage:
+            top_service = car.check_mileage_type(type='repair', type_id=repair.pk)
+    if params.get('price') is not None:
         repair.price = params.get('price')
     repair.save()
-    return repair
+    return repair, top_service

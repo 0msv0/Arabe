@@ -74,4 +74,13 @@ DEFAULT_CONFIGS = [
         'public': False,
         'editable': True
     },
+    {
+        'namespace': 'log',
+        'key': 'save_cache_log_to_db_interval',
+        'value': 15 * 60,  # 15 minutes
+        'data_type': 'number',
+        'description': 'بازه زمانی برای ذخیره لاگ در دیتابیس',
+        'public': False,
+        'editable': True
+    },
 ]

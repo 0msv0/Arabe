@@ -5,7 +5,6 @@ from threading import Thread
 from django.core.cache import cache
 from django.db import connections
 
-from alarm.utils import check_system_alarm
 from config.utils import get_config_value
 from log.jobs import save_cached_logs_to_DB
 
@@ -15,9 +14,6 @@ class EnableDBAccessLogMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-
-        Thread(target=check_system_alarm).start()
-
         # with probability 1 / 5
         if randint(1, 10) < 3:
             # first save db-access logs from cache if it's interval has arrived

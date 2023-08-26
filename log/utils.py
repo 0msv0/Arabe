@@ -1,15 +1,3 @@
-# import inspect
-
-# def get_caller_module_name():
-#     # TODO: this should be a function in standard api ............. or change stack index > 3
-#     "get name of the module, which called custom log"
-#     frame = inspect.stack()[1]
-#     module = inspect.getmodule(frame[0])
-#     # filename = module.__file__
-#     print('caller module: ', module.__name__)
-#     return module.__name__
-
-
 def get_extra_fields(request, identifier, namespace):
     extra = {
         "identifier": identifier,

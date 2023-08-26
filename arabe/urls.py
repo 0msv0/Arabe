@@ -21,6 +21,8 @@ urlpatterns = [
     path('api/v1/repair/', include('repair.urls', namespace='repair')),
     path('api/v1/fuel/', include('fuel.urls', namespace='fuel')),
     path('api/v1/payment/', include('payment.urls', namespace='payment')),
+    path('api/v1/notification/', include('notification.urls', namespace='notification')),
+    path('api/v1/upload-file/', include('upload_file.urls', namespace='upload_file')),
 
     re_path(r'^swagger/$', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
 ]
