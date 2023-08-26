@@ -31,7 +31,7 @@ class OTP(RateLimit):
         if User.objects.filter(phone=self._phone).exists():
             self._message = "شماره وارد شده در سامانه ثبت شده است."
             self._status_code = 400
-            # self.log_warning(identifier='err8404', msg='number exist')
+            self.log_warning(identifier='err1100', msg='number exist')
             self.add_task_count()
             return False
         return True
@@ -40,7 +40,7 @@ class OTP(RateLimit):
         if cache.get(RedisKeys.OTP(self._phone)):
             self._message = "رمز عبور یکبار مصرف برای شما از قبل ارسال شده است."
             self._status_code = 200
-            # self.log_info(identifier='info8400', msg=f'get duplicate otp for {self._phone}')
+            self.log_info(identifier='info1100', msg=f'get duplicate otp for {self._phone}')
             self.add_task_count()
             return True
         return False
@@ -52,14 +52,14 @@ class OTP(RateLimit):
         self.add_task_count()
 
         if settings.FAKE_SMS:
-            # self.log_info(identifier='info8401', msg=f'send fake otp for {self._phone}')
+            self.log_info(identifier='info1101', msg=f'send fake otp for {self._phone}')
             self._data = otp
             self._message = "رمز عبور یکبار مصرف برای شما ارسال شد."
             self._status_code = 200
         else:
             self._message = "رمز عبور یکبار مصرف برای شما ارسال شد."
             # send_panel_sms(method="otp", receiver={self._phone: "-1"}, tokens={"token": otp})
-            # self.log_info(identifier='info8402', msg=f'send otp for {self._phone}')
+            self.log_info(identifier='info1102', msg=f'send otp for {self._phone}')
             self._status_code = 200
 
     @swagger_auto_schema(
@@ -99,7 +99,7 @@ class OTP(RateLimit):
             self.send_otp()
             return self.get_custom_response()
         except Exception as e:
-            # self.log_error(identifier='err8405', msg=str(e), stack_info=True)
+            self.log_error(identifier='err1105', msg=str(e), stack_info=True)
             self._message = "درخواست شما با مشکلی رو به رو شده است."
             self._status_code = 400
             return self.get_custom_response()

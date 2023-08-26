@@ -17,7 +17,7 @@ def create_fuel(params, user):
 
 def edit_fuel(fuel, params):
     top_service = False
-    print(params)
+
     if params.get('description'):
         fuel.description = params.get('description')
     if params.get('registration_date'):

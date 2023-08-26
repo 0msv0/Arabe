@@ -2,13 +2,14 @@ from drf_yasg.utils import swagger_auto_schema
 
 from common.common import CoreFunctions
 from config.utils import get_config_value
-from core.standard_api import StandardApi, login_required
+from core.decorators import login_required, is_admin
+from core.standard_api import StandardApi
 from upload_file.models import UploadFile
 from upload_file.serializers.upload_file import UploadFileGetParam
 from upload_file.utils import (file_uploader, file_validator)
 
 
-class FileUpload(StandardAPI):
+class FileUpload(StandardApi):
     @swagger_auto_schema(auto_schema=None)
     @login_required
     def post(self, request):
@@ -49,14 +50,14 @@ class FileUpload(StandardAPI):
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
 
 
-class GetFile(StandardAPI):
+class GetFile(StandardApi):
     @swagger_auto_schema(
         query_serializer=UploadFileGetParam(),
         tags=["upload file"],
         responses={200: 'درخواست شما با موفقیت انجام شد.',
                    404: 'فایل موردنظر یافت نشد.'},
     )
-    @check_permission
+    @is_admin
     def get(self, request):
         """
         دریافت لینک فایل

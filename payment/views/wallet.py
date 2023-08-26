@@ -26,15 +26,16 @@ class ChargeWalletGateway(StandardApi):
         """
         try:
             amount = int(self.get_param('amount'))
-            # self.log_info(identifier='info4310', msg='go to gateway',
-            #               additional_data={'user_phone': self.get_user().phone})
 
             if settings.SERVER_MODE == 'local':
+                self.log_info(identifier='info6200', msg='fake charge',
+                              additional_data={'user_phone': self.get_user().phone})
                 return fake_charge_wallet(request, amount)
+            self.log_info(identifier='info6201', msg='go to gateway',
+                          additional_data={'user_phone': self.get_user().phone})
             return go_to_gateway_view(request, amount)
         except Exception as e:
-            print(e)
-            # self.log_error(identifier='err4310', msg=str(e), stack_info=True)
+            self.log_error(identifier='err6200', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
 
 
@@ -52,8 +53,8 @@ class WalletApi(StandardApi):
         get wallet inventory
         """
         try:
-            # self.log_info(identifier='info4320', msg='get wallet inventory')
+            self.log_info(identifier='info6210', msg='get wallet inventory')
             return self.response_200_custom(data=self.get_user().wallet)
         except Exception as e:
-            # self.log_error(identifier='err4320', msg=str(e), stack_info=True)
+            self.log_error(identifier='err6210', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')

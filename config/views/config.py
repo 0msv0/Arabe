@@ -11,10 +11,11 @@ from config.serializers.config import (ConfigSerializer,
 from config.utils import (delete_config_from_cache, get_config,
                           get_configs_list, set_config_to_cache,
                           validate_value)
-from core.views.standard_api import (StandardAPI, check_permission, check_required_params)
+from core.decorators import is_admin
+from core.standard_api import StandardApi
 
 
-class SystemConfig(StandardAPI):
+class SystemConfig(StandardApi):
     @swagger_auto_schema(
         query_serializer=SystemConfigGetParams(),
         tags=["config"],
@@ -25,7 +26,6 @@ class SystemConfig(StandardAPI):
                    403: 'شما دسترسی لازم را ندارید.',
                    404: 'پیکربندی موردنظر یافت نشد.'}
     )
-    @check_required_params('type:str', 'namespace:str')
     def get(self, request):
         """
         مشاهده پیکربندی
@@ -81,8 +81,7 @@ class SystemConfig(StandardAPI):
                    400: 'مقدار پیکربندی با نوع آن یکسان نیست.,\n'
                         'درخواست شما با مشکلی رو به رو شده است.'}
     )
-    @check_permission
-    @check_required_params('namespace:str', 'value:str')
+    @is_admin
     def post(self, request):
         """
         بروزرسانی و اضافه کردن پیکربندی
@@ -144,8 +143,7 @@ class SystemConfig(StandardAPI):
                    400: 'درخواست شما با مشکلی رو به رو شده است.',
                    404: 'پیکربندی موردنظر یافت نشد.'}
     )
-    @check_permission
-    @check_required_params('namespace:str', 'key:str')
+    @is_admin
     def delete(self, request):
         """
         حذف پیکربندی
@@ -170,12 +168,12 @@ class SystemConfig(StandardAPI):
             return self.response_400(message="درخواست شما با مشکلی رو به رو شده است.")
 
 
-class ClearConfigCache(StandardAPI):
+class ClearConfigCache(StandardApi):
     @swagger_auto_schema(
         tags=["config"],
         responses={200: 'درخواست شما با موفقیت انجام شد.'}
     )
-    @check_permission
+    @is_admin
     def post(self, request):
         """
         حذف حافظه پنهان پیکربندی ها

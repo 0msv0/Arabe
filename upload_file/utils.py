@@ -8,10 +8,10 @@ from django.db.models import Q
 from django.utils import timezone
 from django.utils.crypto import get_random_string
 
-from accounts.models import User
+from account.models import User
 from common.common import CoreFunctions
 from config.utils import get_config_value
-from upload_file.models import FileAccess, UploadFile
+from upload_file.models import UploadFile
 
 
 def log_debug(msg: str):
@@ -115,20 +115,3 @@ def convert_to_m3u8(file: UploadFile):
     return False
 
 
-def user_has_media_access(user: User, file: UploadFile):
-    # check if user has access to a particular file
-    q = FileAccess.objects.filter(Q(user=user) & Q(file=file) & \
-                                  (Q(expiration__gte=timezone.now()) | Q(expiration__isnull=True)))
-    if q.exists():
-        return True
-    else:
-        log_error(msg="err16110")
-        return False
-
-
-def set_media_access(user, file, expiration=None):
-    try:
-        FileAccess.objects.create(user=user, file=file, expiration=expiration)
-        return True
-    except:
-        return False

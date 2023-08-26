@@ -27,6 +27,7 @@ class AppLogDBHandler(Handler, object):
                 model = self.get_model(self.model_name)
             except:
                 from log.models import Log as model
+
             dict_log = self.get_log_entry_structured_data(record=record)
             # print(dict_log)
             log_entry = model(**dict_log)

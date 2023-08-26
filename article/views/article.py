@@ -29,15 +29,15 @@ class ArticleApi(StandardApi):
                 article = Article.objects.get(uuid=self.get_param('uuid'))
             except Exception as e:
                 return self.response_404(message='آموزش مورد نظر یافت نشد.',
-                                         error={'code': 'err2001', 'msg': 'article not found'})
+                                         error={'code': 'err2000', 'msg': 'article not found'})
             article.visits += 1
             article.save()
 
             set_latest_article(self.get_user(), article)
-            # self.log_info(identifier='info2000', msg='get article')
+            self.log_info(identifier='info2000', msg='get article')
             return self.response_200(query_set=article, serializer=ArticleSerializer)
         except Exception as e:
-            # self.log_error(identifier='err2002', msg=str(e), stack_info=True)
+            self.log_error(identifier='err2001', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
 
     @swagger_auto_schema(
@@ -59,13 +59,13 @@ class ArticleApi(StandardApi):
         try:
             status, data, err = create_article(self.get_user(), self.get_params())
             if status:
-                # self.log_info(identifier='info2010', msg='create article')
+                self.log_info(identifier='info2010', msg='create article')
                 return self.response_200(query_set=data, serializer=ArticleSerializer,
                                          message='درخواست شما با موفقیت انجام شد.')
             return self.response_400(message=data, error=err)
 
         except Exception as e:
-            # self.log_error(identifier='err2013', msg=str(e), stack_info=True)
+            self.log_error(identifier='err2010', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
 
     @swagger_auto_schema(
@@ -91,10 +91,10 @@ class ArticleApi(StandardApi):
                                          error={'code': 'err2020', 'msg': 'article not found'})
 
             data.delete()
-            # self.log_info(identifier='info2020', msg='delete article')
+            self.log_info(identifier='info2020', msg='delete article')
             return self.response_200_custom(message='درخواست شما با موفقیت انجام شد.')
         except Exception as e:
-            # self.log_error(identifier='err2021', msg=str(e), stack_info=True)
+            self.log_error(identifier='err2021', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
 
     @swagger_auto_schema(
@@ -123,13 +123,13 @@ class ArticleApi(StandardApi):
             status, message, err = update_article(data, self.get_user(), self.get_params())
 
             if status:
-                # self.log_info(identifier='err2030', msg='edit article')
+                self.log_info(identifier='info2030', msg='edit article')
                 return self.response_200(query_set=data.first(), serializer=ArticleSerializer,
                                          message='درخواست شما با موفقیت انجام شد.')
             return self.response_400(message=message, error=err)
 
         except Exception as e:
-            # self.log_error(identifier='err2034', msg=str(e), stack_info=True)
+            self.log_error(identifier='err2031', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
 
 
@@ -155,10 +155,10 @@ class ActiveArticleList(StandardApi):
                 data = data.filter(
                     Q(title__contains=search) | Q(short_text__contains=search) | Q(text__contains=search))
 
-            # self.log_info(identifier='info2040', msg='get active article list')
+            self.log_info(identifier='info2040', msg='get active article list')
             return self.response_200(query_set=data, serializer=ArticleSerializer, paginate=True, sort=True)
         except Exception as e:
-            # self.log_error(identifier='err2040', msg=str(e), stack_info=True)
+            self.log_error(identifier='err2040', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
 
 
@@ -184,8 +184,8 @@ class ArticleList(StandardApi):
             if active_param is not None:
                 data = data.filter(is_active=active_param)
 
-            # self.log_info(identifier='info2050', msg='get article list')
+            self.log_info(identifier='info2050', msg='get article list')
             return self.response_200(query_set=data, serializer=ArticleSerializer, paginate=True, sort=True)
         except Exception as e:
-            # self.log_error(identifier='err2050', msg=str(e), stack_info=True)
+            self.log_error(identifier='err2050', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')

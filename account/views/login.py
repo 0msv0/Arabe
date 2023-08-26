@@ -39,9 +39,8 @@ class Login(RateLimit):
                     if not user:
                         self._message = "خطا در ساخت کاربر به وجود آمده."
                         self._status_code = 401
-                        # self.log_error(identifier='err8303', msg='create user field')
+                        self.log_error(identifier='err1000', msg='create user field')
                         return False
-                    # send_system_notification(type='register', receiver=[user])
 
                     user.settings['otp_register'] = True
                 self.add_login_counter(user)
@@ -52,16 +51,16 @@ class Login(RateLimit):
             else:
                 self._message = "کد اعتبار سنجی اشتباه وارد شده است."
                 self._status_code = 401
-                # self.log_warning(identifier='err8304', msg='wrong otp')
+                self.log_warning(identifier='err1001', msg='wrong otp')
         else:
             self._message = "کد اعتبار سنجی منقضی شده است."
             self._status_code = 401
-            # self.log_warning(identifier='err8305', msg='expired otp')
+            self.log_warning(identifier='err1002', msg='expired otp')
         self.add_task_count()
         return False
 
-    def normal_login(self,request) -> bool:
-        user = authenticate(username=self._phone,password=self._password)
+    def normal_login(self, request) -> bool:
+        user = authenticate(username=self._phone, password=self._password)
         if user:
             login(request, user)
             self._status_code = 200
@@ -73,7 +72,7 @@ class Login(RateLimit):
         self.add_task_count()
         self._message = "کاربری با این شماره و رمز یافت نشد."
         self._status_code = 401
-        # self.log_warning(identifier='err8306', msg='user not found')
+        self.log_warning(identifier='err1003', msg='user not found')
         return False
 
     def add_login_counter(self, user):
@@ -125,7 +124,7 @@ class Login(RateLimit):
                 return self.get_custom_response()
         except Exception as e:
             print(e)
-            # self.log_error(identifier='err8308', msg=str(e), stack_info=True)
+            self.log_error(identifier='err1004', msg=str(e), stack_info=True)
             self._message = "درخواست شما با مشکلی رو به رو شده است."
             self._status_code = 401
             return self.get_custom_response()

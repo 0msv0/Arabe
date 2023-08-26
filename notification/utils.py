@@ -1,10 +1,7 @@
-import threading
-
 from django.conf import settings
 
-from notification.models import Notification
 from common.common import CoreFunctions as cf
-from kavenegar import *
+from notification.models import Notification
 
 
 def set_text_variables(service):

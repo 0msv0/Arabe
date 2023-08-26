@@ -30,7 +30,7 @@ class UserInfo(StandardApi):
         try:
             if pk:
                 user = User.objects.filter(pk=pk).order_by('-pk')
-                # self.log_info(identifier='info8930', msg=f'get user info {user.first().phone}')
+                self.log_info(identifier='info1400', msg=f'get user info {user.first().phone}')
                 return self.response_200(query_set=user, serializer=UserSerializer, paginate=True, sort=True)
             # start with group users if exist, else with all users...
             users = User.objects.all().order_by('-pk')
@@ -47,11 +47,9 @@ class UserInfo(StandardApi):
                     users = users.order_by(F(order_by).desc(nulls_last=True))
                 else:
                     users = users.order_by(F(order_by).asc(nulls_last=True))
-            # self.log_info(identifier='info8931', msg='get user list info')
-
+            self.log_info(identifier='info1401', msg='get user list info')
             return self.response_200(query_set=users, serializer=BaseUserSerializer, paginate=True, sort=True)
 
         except Exception as e:
-            print(e)
-            # self.log_error(identifier='err8930', msg=str(e), stack_info=True)
+            self.log_error(identifier='err1400', msg=str(e), stack_info=True)
             return self.response_400(message="درخواست شما با مشکلی رو به رو شده است.")
