@@ -5,7 +5,7 @@ from rest_framework import serializers
 from car.models import Car
 from common.common import CoreFunctions as cf
 from core.standard_serializer import StandardSerializer, CustomCharField, CustomIntegerField, \
-    CustomBooleanField, ListSerializer
+    CustomBooleanField, ListSerializer, CustomListField
 from service.models import Service
 from service.serializers.service_type import ServiceTypeSerializer
 
@@ -89,4 +89,4 @@ class PutServiceParam(StandardSerializer):
 
 
 class GetServiceListParam(ListSerializer):
-    pass
+    service_type = CustomListField(required=False, code='6030', type='[int]')

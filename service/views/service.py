@@ -138,14 +138,14 @@ class ServiceApi(StandardApi):
 
 class ServiceListApi(StandardApi):
     @swagger_auto_schema(
-        query_serializer=GetServiceListParam(),
+        request_body=GetServiceListParam(),
         tags=["service"],
         responses={200: ServiceSerializer,
                    400: 'درخواست شما با مشکلی رو به رو شده است.'},
     )
     @login_required
     @validate_data(GetServiceListParam)
-    def get(self, request):
+    def post(self, request):
         """
         مشاهده لیست سرویس
 
@@ -153,9 +153,10 @@ class ServiceListApi(StandardApi):
         """
         try:
             service_list = Service.objects.filter(user=self.get_user())
+            if self.get_param('service_type'):
+                service_list = service_list.filter(type__id__in=self.get_param('service_type'))
             self.log_info(identifier='info8040', msg='get service list')
             return self.response_200(query_set=service_list, serializer=ServiceSerializer, paginate=True, sort=True)
         except Exception as e:
-            print(e)
             self.log_error(identifier='err8040', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
