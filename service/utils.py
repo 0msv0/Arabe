@@ -1,7 +1,9 @@
+from django.db.models import Sum
+
 from car.models import Car
-from notification.utils import send_notification
-from service.models import Service, ServiceType
 from common.common import CoreFunctions as cf
+from service.models import Service, ServiceType
+from service.serializers.service import ServiceSerializer
 
 
 def create_service(params, user, service_type):
@@ -18,6 +20,7 @@ def create_service(params, user, service_type):
         user=user
     )
     Car.objects.get(user=user).update_mileage(params.get('last_mileage'), type='service', type_id=service.pk)
+    user.set_services_price(params.get('price'))
     return service
 
 
@@ -46,8 +49,32 @@ def edit_service(service, params):
         if not update_mileage:
             top_service = car.check_mileage_type(type='service', type_id=service.pk)
     if params.get('reminder_mileage') is not None:
-        service.last_mileage = params.get('reminder_mileage')
+        service.reminder_mileage = params.get('reminder_mileage')
     if params.get('price') is not None:
+        service.user.set_services_price(params.get('price'), service.price)
         service.price = params.get('price')
     service.save()
     return service, top_service
+
+
+def get_latest_services(user):
+    return ServiceSerializer(Service.objects.filter(user=user).order_by('reminder_date', 'reminder_mileage')[:5],
+                             many=True).data
+
+
+def get_service_price(last_month=False):
+    total_price = 0
+    s_date, f_date = cf.get_month_date(last_month)
+    registration_price = \
+        Service.objects.filter(registration_date__gte=s_date, registration_date__lte=f_date).aggregate(Sum('price'))[
+            'price__sum']
+    if registration_price is not None:
+        total_price += registration_price
+
+    if not last_month:
+        reminder_price = \
+            Service.objects.filter(reminder_date__gte=s_date, reminder_date__lte=f_date).aggregate(Sum('price'))[
+                'price__sum']
+        if reminder_price is not None:
+            total_price += reminder_price
+    return total_price

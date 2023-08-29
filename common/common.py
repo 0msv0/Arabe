@@ -97,6 +97,22 @@ class CoreFunctions:
         _date = jdatetime.datetime.fromtimestamp(time.mktime(data.timetuple()))
         return str(_date.strftime("%Y/%m/%d"))
 
+    @staticmethod
+    def get_month_date(last_month=False):
+        j_days_in_month = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 29]
+
+        year = jdatetime.datetime.now().year
+        month = jdatetime.datetime.now().month
+        if last_month:
+            if month == 1:
+                month = 13
+                year -= 1
+            month -= 1
+
+        s_date = jdatetime.date(year=year, month=month, day=1).togregorian()
+        f_date = jdatetime.date(year=year, month=month, day=j_days_in_month[month - 1]).togregorian()
+        return s_date, f_date
+
 
 class CheckType:
     @staticmethod

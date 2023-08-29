@@ -1,3 +1,5 @@
+from django.db.models import Sum
+
 from car.models import Car
 from repair.models import Repair
 from common.common import CoreFunctions as cf
@@ -13,6 +15,7 @@ def create_repair(params, user):
         user=user
     )
     Car.objects.get(user=user).update_mileage(params.get('last_mileage'), type='repair', type_id=repair.pk)
+    user.set_services_price(params.get('price'))
     return repair
 
 
@@ -31,6 +34,18 @@ def edit_repair(repair, params):
         if not update_mileage:
             top_service = car.check_mileage_type(type='repair', type_id=repair.pk)
     if params.get('price') is not None:
+        repair.user.set_services_price(params.get('price'), repair.price)
         repair.price = params.get('price')
     repair.save()
     return repair, top_service
+
+
+def get_repair_price(last_month=False):
+    total_price = 0
+    s_date, f_date = cf.get_month_date(last_month)
+    registration_price = \
+        Repair.objects.filter(registration_date__gte=s_date, registration_date__lte=f_date).aggregate(Sum('price'))[
+            'price__sum']
+    if registration_price is not None:
+        total_price += registration_price
+    return total_price

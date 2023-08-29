@@ -156,5 +156,6 @@ class ServiceListApi(StandardApi):
             self.log_info(identifier='info8040', msg='get service list')
             return self.response_200(query_set=service_list, serializer=ServiceSerializer, paginate=True, sort=True)
         except Exception as e:
+            print(e)
             self.log_error(identifier='err8040', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')

@@ -1,3 +1,5 @@
+from django.db.models import Sum
+
 from car.models import Car
 from common.common import CoreFunctions as cf
 from fuel.models import Fuel
@@ -12,6 +14,7 @@ def create_fuel(params, user):
         user=user
     )
     Car.objects.get(user=user).update_mileage(params.get('last_mileage'), type='fuel', type_id=fuel.pk)
+    user.set_services_price(params.get('price'))
     return fuel
 
 
@@ -29,6 +32,18 @@ def edit_fuel(fuel, params):
         if not update_mileage:
             top_service = car.check_mileage_type(type='fuel', type_id=fuel.pk)
     if params.get('price'):
+        fuel.user.set_services_price(params.get('price'), fuel.price)
         fuel.price = params.get('price')
     fuel.save()
     return fuel, top_service
+
+
+def get_fuel_price(last_month=False):
+    total_price = 0
+    s_date, f_date = cf.get_month_date(last_month)
+    registration_price = \
+        Fuel.objects.filter(registration_date__gte=s_date, registration_date__lte=f_date).aggregate(Sum('price'))[
+            'price__sum']
+    if registration_price is not None:
+        total_price += registration_price
+    return total_price

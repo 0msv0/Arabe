@@ -1,9 +1,12 @@
+from datetime import datetime
+
 from rest_framework import serializers
 
-from core.standard_serializer import StandardSerializer, CustomListField, CustomCharField, CustomIntegerField, \
+from car.models import Car
+from common.common import CoreFunctions as cf
+from core.standard_serializer import StandardSerializer, CustomCharField, CustomIntegerField, \
     CustomBooleanField, ListSerializer
 from service.models import Service
-from common.common import CoreFunctions as cf
 from service.serializers.service_type import ServiceTypeSerializer
 
 
@@ -13,6 +16,24 @@ class ServiceSerializer(serializers.ModelSerializer):
     registration_date = serializers.SerializerMethodField("get_registration_date")
     created_at = serializers.SerializerMethodField("get_created_at")
     updated_at = serializers.SerializerMethodField("get_updated_at")
+    remaining_days = serializers.SerializerMethodField("get_remaining_days")
+    remaining_mileage = serializers.SerializerMethodField("get_remaining_mileage")
+
+    def get_remaining_days(self, obj):
+        if obj.reminder_date:
+            now = datetime.now()
+            dt = datetime.combine(obj.reminder_date, datetime.min.time())
+            diff = dt - now
+            if diff.days > 0:
+                return diff.days
+        return None
+
+    def get_remaining_mileage(self, obj):
+        if obj.reminder_mileage:
+            mileage = Car.objects.get(user=obj.user).mileage
+            if obj.reminder_mileage - mileage > 0:
+                return obj.reminder_mileage - mileage
+        return None
 
     def get_reminder_date(self, obj):
         if obj.reminder_date:
@@ -33,7 +54,7 @@ class ServiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Service
         fields = ["uuid", "title", "type", "description", "send_sms", "registration_date", "reminder_date", "price",
-                  "last_mileage", "reminder_mileage", "created_at", "updated_at"]
+                  "last_mileage", "reminder_mileage", "created_at", "updated_at", "remaining_days", "remaining_mileage"]
 
 
 class PostServiceParam(StandardSerializer):
