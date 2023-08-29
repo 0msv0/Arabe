@@ -36,7 +36,7 @@ class RegisterGetParam(StandardSerializer):
 class LoginGetParam(StandardSerializer):
     phone = CustomCharField(required=True, help_text="phone number", code='1010')
     password = CustomCharField(required=True, help_text="password", code='1011')
-    method = CustomChoiceField(required=True, choices=["otp", "normal"], code='1012')
+    method = CustomChoiceField(required=False, choices=["otp", "normal"], code='1012')
 
 
 class OTPParam(StandardSerializer):
@@ -57,3 +57,6 @@ class PostProfileParam(StandardSerializer):
 
     tag = CustomCharField(required=False, code='1044')
     model = CustomCharField(required=False, code='1045')
+
+    previous_password = CustomCharField(required=False, code='1046')
+    new_password = CustomCharField(required=False, code='1047')

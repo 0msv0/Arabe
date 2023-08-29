@@ -123,7 +123,6 @@ class Login(RateLimit):
                 self.normal_login(request)
                 return self.get_custom_response()
         except Exception as e:
-            print(e)
             self.log_error(identifier='err1004', msg=str(e), stack_info=True)
             self._message = "درخواست شما با مشکلی رو به رو شده است."
             self._status_code = 401
