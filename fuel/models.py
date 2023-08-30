@@ -9,7 +9,7 @@ class Fuel(models.Model):
 
     description = models.TextField()
     registration_date = models.DateField()
-    price = models.BigIntegerField()
+    cost = models.BigIntegerField()
     last_mileage = models.IntegerField()
 
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='fuel_user')
