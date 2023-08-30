@@ -1,7 +1,9 @@
 import re
 from django.conf import settings
+from django.contrib.auth import authenticate, login
 
 from car.models import Car
+from django.contrib.auth.hashers import check_password as db_check_password
 
 
 def is_valid_phone(phone: str):
@@ -35,7 +37,7 @@ def check_password(password):
     return True
 
 
-def edit_profile(user, params):
+def edit_profile(user, params, request):
     if params.get('first_name'):
         user.first_name = params.get('first_name')
     if params.get('last_name'):
@@ -43,16 +45,25 @@ def edit_profile(user, params):
     if params.get('location'):
         user.location = params.get('location')
     if params.get('avatar'):
-        user.avatar =params.get('avatar')
+        user.avatar = params.get('avatar')
+
+    if params.get('new_password'):
+        if not params.get('previous_password'):
+            return False
+        matchcheck = db_check_password(params.get('previous_password'), user.password)
+        if not matchcheck:
+            return False, 'رمز وارد شده صحیح نیست.'
+        if not check_password(params.get('new_password')):
+            return False, 'رمز جدید معتبر نیست.'
+        user.set_password(params.get('new_password'))
+        login(request, user)
+
     user.save()
 
-    try:
-        car = Car.objects.get(user=user)
-    except:
-        car = Car.objects.create(user=user)
-
+    car = Car.objects.get(user=user)
     if params.get('tag'):
         car.tag = params.get('tag')
     if params.get('model'):
         car.model = params.get('model')
     car.save()
+    return True, None

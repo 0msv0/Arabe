@@ -5,8 +5,9 @@ from core.decorators import validate_data, login_required
 from core.standard_api import StandardApi
 from service.models import ServiceType, Service
 from service.serializers.service import PostServiceParam, ServiceSerializer, GetServiceParam, PutServiceParam, \
-    GetServiceListParam
-from service.utils import create_service, edit_service
+    GetServiceListParam, GetServiceReportParam
+from service.utils import create_service, edit_service, get_service_report
+from common.common import CoreFunctions as cf
 
 
 class ServiceApi(StandardApi):
@@ -138,14 +139,14 @@ class ServiceApi(StandardApi):
 
 class ServiceListApi(StandardApi):
     @swagger_auto_schema(
-        query_serializer=GetServiceListParam(),
+        request_body=GetServiceListParam(),
         tags=["service"],
         responses={200: ServiceSerializer,
                    400: 'درخواست شما با مشکلی رو به رو شده است.'},
     )
     @login_required
     @validate_data(GetServiceListParam)
-    def get(self, request):
+    def post(self, request):
         """
         مشاهده لیست سرویس
 
@@ -153,8 +154,42 @@ class ServiceListApi(StandardApi):
         """
         try:
             service_list = Service.objects.filter(user=self.get_user())
+            if self.get_param('service_type'):
+                service_list = service_list.filter(type__id__in=self.get_param('service_type'))
             self.log_info(identifier='info8040', msg='get service list')
             return self.response_200(query_set=service_list, serializer=ServiceSerializer, paginate=True, sort=True)
         except Exception as e:
             self.log_error(identifier='err8040', msg=str(e), stack_info=True)
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+
+
+class ServiceReportApi(StandardApi):
+    @swagger_auto_schema(
+        query_serializer=GetServiceReportParam(),
+        tags=["service"],
+        responses={200: 'درخواست شما با موفقیت انجام شد.',
+                   400: 'درخواست شما با مشکلی رو به رو شده است.'},
+    )
+    @login_required
+    @validate_data(GetServiceReportParam)
+    def get(self, request):
+        """
+        مشاهده گزارش سرویس
+
+        get service report
+        """
+        try:
+            start_date = self.get_param('start_date')
+            if start_date is not None:
+                start_date = cf.get_date(start_date)
+            finish_date = self.get_param('finish_date')
+            if finish_date is not None:
+                finish_date = cf.get_date(finish_date)
+
+            report = get_service_report(self.get_user(), start_date, finish_date, self.get_param('type'))
+
+            self.log_info(identifier='info8050', msg='get service report')
+            return self.response_200_custom(data=report)
+        except Exception as e:
+            self.log_error(identifier='err8050', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')

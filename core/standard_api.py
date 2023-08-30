@@ -38,19 +38,23 @@ class StandardApi(APIView):
         return self.__params.get(key, default)
 
     def response_400(self, error: dict = None, message: str = None, **kwargs) -> Response:
-        self.log_error(identifier=error.get('code'), msg=error.get('msg'), stacklevel=3)
+        if error:
+            self.log_error(identifier=error.get('code'), msg=error.get('msg'), stacklevel=3)
         return Response400(standard_api=self, error=error, message=message, **kwargs).build_response()
 
     def response_401(self, error: dict = None, message: str = None, **kwargs) -> Response:
-        self.log_error(identifier=error.get('code'), msg=error.get('msg'), stacklevel=3)
+        if error:
+            self.log_error(identifier=error.get('code'), msg=error.get('msg'), stacklevel=3)
         return Response401(standard_api=self, error=error, message=message, **kwargs).build_response()
 
     def response_403(self, error: dict = None, message: str = None, **kwargs) -> Response:
-        self.log_error(identifier=error.get('code'), msg=error.get('msg'), stacklevel=3)
+        if error:
+            self.log_error(identifier=error.get('code'), msg=error.get('msg'), stacklevel=3)
         return Response403(standard_api=self, error=error, message=message, **kwargs).build_response()
 
     def response_404(self, error: dict = None, message: str = None, **kwargs) -> Response:
-        self.log_error(identifier=error.get('code'), msg=error.get('msg'), stacklevel=3)
+        if error:
+            self.log_error(identifier=error.get('code'), msg=error.get('msg'), stacklevel=3)
         return Response404(standard_api=self, error=error, message=message, **kwargs).build_response()
 
     def response_200(self, query_set: any, serializer: any, paginate: bool = False, sort: bool = False,

@@ -53,7 +53,9 @@ class Profile(StandardApi):
         edit profile
         """
         try:
-            edit_profile(self.get_user(), self.get_params())
+            status, message = edit_profile(self.get_user(), self.get_params(), request)
+            if not status:
+                return self.response_400(message=message)
             self.log_info(identifier='info1210', msg='edit profile')
             return self.response_200_custom(message='درخواست شما با موفقیت انجام شد.')
         except Exception as e:

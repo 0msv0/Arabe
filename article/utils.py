@@ -2,6 +2,8 @@ import logging
 from article.models import Article
 from cacheops import invalidate_obj
 
+from article.serializer import ArticleSerializer
+
 logger = logging.getLogger(__name__)
 
 
@@ -45,3 +47,8 @@ def set_latest_article(user, article):
                 article.pk]
             user.settings['latest_articles'] = latest_articles
             user.save()
+
+
+def get_latest_articles(user):
+    article = Article.objects.filter(id__in=user.settings.get('latest_articles'))
+    return ArticleSerializer(article, many=True).data

@@ -1,9 +1,12 @@
+from datetime import datetime
+
 from rest_framework import serializers
 
-from core.standard_serializer import StandardSerializer, CustomListField, CustomCharField, CustomIntegerField, \
-    CustomBooleanField, ListSerializer
-from service.models import Service
+from car.models import Car
 from common.common import CoreFunctions as cf
+from core.standard_serializer import StandardSerializer, CustomCharField, CustomIntegerField, \
+    CustomBooleanField, ListSerializer, CustomListField
+from service.models import Service
 from service.serializers.service_type import ServiceTypeSerializer
 
 
@@ -13,6 +16,24 @@ class ServiceSerializer(serializers.ModelSerializer):
     registration_date = serializers.SerializerMethodField("get_registration_date")
     created_at = serializers.SerializerMethodField("get_created_at")
     updated_at = serializers.SerializerMethodField("get_updated_at")
+    remaining_days = serializers.SerializerMethodField("get_remaining_days")
+    remaining_mileage = serializers.SerializerMethodField("get_remaining_mileage")
+
+    def get_remaining_days(self, obj):
+        if obj.reminder_date:
+            now = datetime.now()
+            dt = datetime.combine(obj.reminder_date, datetime.min.time())
+            diff = dt - now
+            if diff.days > 0:
+                return diff.days
+        return None
+
+    def get_remaining_mileage(self, obj):
+        if obj.reminder_mileage:
+            mileage = Car.objects.get(user=obj.user).mileage
+            if obj.reminder_mileage - mileage > 0:
+                return obj.reminder_mileage - mileage
+        return None
 
     def get_reminder_date(self, obj):
         if obj.reminder_date:
@@ -32,8 +53,8 @@ class ServiceSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Service
-        fields = ["uuid", "title", "type", "description", "send_sms", "registration_date", "reminder_date", "price",
-                  "last_mileage", "reminder_mileage", "created_at", "updated_at"]
+        fields = ["uuid", "title", "type", "description", "send_sms", "registration_date", "reminder_date", "cost",
+                  "last_mileage", "reminder_mileage", "created_at", "updated_at", "remaining_days", "remaining_mileage"]
 
 
 class PostServiceParam(StandardSerializer):
@@ -46,7 +67,7 @@ class PostServiceParam(StandardSerializer):
     reminder_date = CustomIntegerField(required=False, code='6005')
     last_mileage = CustomIntegerField(required=False, code='6006')
     reminder_mileage = CustomIntegerField(required=False, code='6007')
-    price = CustomIntegerField(required=False, code='6008')
+    cost = CustomIntegerField(required=False, code='6008')
 
 
 class GetServiceParam(StandardSerializer):
@@ -64,8 +85,14 @@ class PutServiceParam(StandardSerializer):
     reminder_date = CustomIntegerField(required=False, code='6026')
     last_mileage = CustomIntegerField(required=False, code='6027')
     reminder_mileage = CustomIntegerField(required=False, code='6028')
-    price = CustomIntegerField(required=False, code='6029')
+    cost = CustomIntegerField(required=False, code='6029')
 
 
 class GetServiceListParam(ListSerializer):
-    pass
+    service_type = CustomListField(required=False, code='6030', type='[int]')
+
+
+class GetServiceReportParam(StandardSerializer):
+    start_date = CustomIntegerField(required=False, code='6040')
+    finish_date = CustomIntegerField(required=False, code='6041')
+    type = CustomCharField(required=False, code='6042')

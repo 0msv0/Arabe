@@ -24,14 +24,16 @@ class FuelSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Fuel
-        fields = ["uuid", "description", "registration_date", "price", "last_mileage", "created_at", "updated_at"]
+        fields = ["uuid", "description", "registration_date", "cost", "last_mileage", "fuel_liter", "created_at",
+                  "updated_at"]
 
 
 class PostFuelParam(StandardSerializer):
     description = CustomCharField(required=False, code='8000')
     registration_date = CustomIntegerField(required=True, code='8001')
-    last_mileage = CustomIntegerField(required=False, code='8002')
-    price = CustomIntegerField(required=False, code='8003')
+    last_mileage = CustomIntegerField(required=True, code='8002')
+    cost = CustomIntegerField(required=True, code='8003')
+    fuel_liter = CustomIntegerField(required=True, code='8004')
 
 
 class GetFuelParam(StandardSerializer):
@@ -44,8 +46,14 @@ class PutFuelParam(StandardSerializer):
     description = CustomCharField(required=False, code='8021')
     registration_date = CustomIntegerField(required=False, code='8022')
     last_mileage = CustomIntegerField(required=False, code='8023')
-    price = CustomIntegerField(required=False, code='8024')
+    cost = CustomIntegerField(required=False, code='8024')
+    fuel_liter = CustomIntegerField(required=False, code='8025')
 
 
 class GetFuelListParam(ListSerializer):
     pass
+
+
+class GetFuelReportParam(StandardSerializer):
+    start_date = CustomIntegerField(required=False, code='8030')
+    finish_date = CustomIntegerField(required=False, code='8031')
