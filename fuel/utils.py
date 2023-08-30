@@ -11,6 +11,7 @@ def create_fuel(params, user):
         registration_date=cf.get_date(params.get('registration_date')),
         last_mileage=params.get('last_mileage'),
         cost=params.get('cost'),
+        fuel_liter=params.get('fuel_liter'),
         user=user
     )
     Car.objects.get(user=user).update_mileage(params.get('last_mileage'), type='fuel', type_id=fuel.pk)
@@ -23,6 +24,8 @@ def edit_fuel(fuel, params):
 
     if params.get('description'):
         fuel.description = params.get('description')
+    if params.get('fuel_liter'):
+        fuel.fuel_liter = params.get('fuel_liter')
     if params.get('registration_date'):
         fuel.registration_date = cf.get_date(params.get('registration_date'))
     if params.get('last_mileage') is not None:
@@ -38,9 +41,9 @@ def edit_fuel(fuel, params):
     return fuel, top_service
 
 
-def get_fuel_cost(start_date=None, finish_date=None):
+def get_fuel_cost(user, start_date=None, finish_date=None):
     total_cost = 0
-    fuels = Fuel.objects.all()
+    fuels = Fuel.objects.filter(user=user)
     if start_date is not None:
         fuels = fuels.filter(registration_date__gte=start_date)
     if finish_date is not None:

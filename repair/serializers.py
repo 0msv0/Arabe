@@ -52,4 +52,10 @@ class PutRepairParam(StandardSerializer):
 
 
 class GetRepairListParam(ListSerializer):
-    pass
+    search = CustomCharField(required=False, code='7030')
+
+
+class GetRepairReportParam(StandardSerializer):
+    start_date = CustomIntegerField(required=False, code='7040')
+    finish_date = CustomIntegerField(required=False, code='7041')
+    type = CustomCharField(required=False, code='7042')

@@ -1,8 +1,9 @@
-from django.db.models import Sum
+from django.db.models import Sum, Avg
 
 from car.models import Car
 from repair.models import Repair
 from common.common import CoreFunctions as cf
+from service.utils import average_difference
 
 
 def create_repair(params, user):
@@ -40,15 +41,35 @@ def edit_repair(repair, params):
     return repair, top_service
 
 
-def get_repair_cost(start_date=None, finish_date=None):
+def get_repair_cost(user, start_date=None, finish_date=None, filter_name=None):
     total_cost = 0
-    repairs = Repair.objects.all()
+    repairs = Repair.objects.filter(user=user)
     if start_date is not None:
         repairs = repairs.filter(registration_date__gte=start_date)
     if finish_date is not None:
         repairs = repairs.filter(registration_date__lte=finish_date)
+    if filter_name is not None:
+        repairs = repairs.filter(title__contains=filter_name)
     registration_cost = repairs.aggregate(Sum('cost'))['cost__sum']
     if registration_cost is not None:
         total_cost += registration_cost
 
     return total_cost
+
+
+def get_repair_report(user, start_date=None, finish_date=None, filter_name=None):
+    repairs = Repair.objects.filter(user=user)
+    if start_date is not None:
+        repairs = repairs.filter(registration_date__gte=start_date)
+    if finish_date is not None:
+        repairs = repairs.filter(registration_date__lte=finish_date)
+    if filter_name is not None:
+        repairs = repairs.filter(title__contains=filter_name)
+
+    report = {
+        'count': repairs.count(),
+        'average_difference': average_difference(repairs),
+        'average_cost': round(repairs.aggregate(Avg('cost'))['cost__avg']),
+        'total_cost': repairs.aggregate(Sum('cost'))['cost__sum'],
+    }
+    return report

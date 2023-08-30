@@ -90,3 +90,9 @@ class PutServiceParam(StandardSerializer):
 
 class GetServiceListParam(ListSerializer):
     service_type = CustomListField(required=False, code='6030', type='[int]')
+
+
+class GetServiceReportParam(StandardSerializer):
+    start_date = CustomIntegerField(required=False, code='6040')
+    finish_date = CustomIntegerField(required=False, code='6041')
+    type = CustomCharField(required=False, code='6042')

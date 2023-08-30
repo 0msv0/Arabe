@@ -1,3 +1,4 @@
+from django.conf import settings
 from rest_framework import serializers
 
 from account.models import User
@@ -18,13 +19,18 @@ class BaseUserSerializer(serializers.ModelSerializer):
 
 class UserSerializer(BaseUserSerializer):
     user_services = serializers.SerializerMethodField('get_user_services')
+    sms_count = serializers.SerializerMethodField('get_sms_count')
+
+    def get_sms_count(self, obj):
+        return int(obj.wallet / settings.SMS_PRICE)
 
     def get_user_services(self, obj):
         return obj.settings.get('services')
 
     class Meta:
         model = User
-        fields = ['pk', 'phone', 'first_name', 'last_name', 'avatar', 'wallet', 'is_admin', 'location', 'user_services']
+        fields = ['pk', 'phone', 'first_name', 'last_name', 'avatar', 'wallet', 'is_admin', 'location', 'user_services',
+                  'sms_count']
 
 
 class RegisterGetParam(StandardSerializer):

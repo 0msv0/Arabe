@@ -1,4 +1,4 @@
-from django.db.models import Sum
+from django.db.models import Sum, Avg
 
 from car.models import Car
 from common.common import CoreFunctions as cf
@@ -62,25 +62,58 @@ def get_latest_services(user):
                              many=True).data
 
 
-def get_service_cost(start_date=None, finish_date=None, reminder_cost=False):
+def get_service_cost(user, start_date=None, finish_date=None, filter_name=None, reminder_cost=False):
     total_cost = 0
-    services = Service.objects.all()
+    services = Service.objects.filter(user=user)
     if start_date is not None:
         services = services.filter(registration_date__gte=start_date)
     if finish_date is not None:
         services = services.filter(registration_date__lte=finish_date)
+    if filter_name is not None:
+        services = services.filter(type=ServiceType.objects.get(name=filter_name))
     registration_cost = services.aggregate(Sum('cost'))['cost__sum']
     if registration_cost is not None:
         total_cost += registration_cost
 
     if reminder_cost is True:
-        services = Service.objects.all()
+        services = Service.objects.filter(user=user)
         if start_date is not None:
             services = services.filter(reminder_date__gte=start_date)
         if finish_date is not None:
             services = services.filter(reminder_date__lte=finish_date)
+        if filter_name is not None:
+            services = services.filter(type=ServiceType.objects.get(name=filter_name))
         reminder_cost = services.aggregate(Sum('cost'))['cost__sum']
         if reminder_cost is not None:
             total_cost += reminder_cost
 
     return total_cost
+
+
+def get_service_report(user, start_date=None, finish_date=None, filter_name=None):
+    services = Service.objects.filter(user=user)
+    if start_date is not None:
+        services = services.filter(registration_date__gte=start_date)
+    if finish_date is not None:
+        services = services.filter(registration_date__lte=finish_date)
+    if filter_name is not None:
+        services = services.filter(type=ServiceType.objects.get(name=filter_name))
+
+    report = {
+        'count': services.count(),
+        'average_difference': average_difference(services),
+        'average_cost': round(services.aggregate(Avg('cost'))['cost__avg']),
+        'total_cost': services.aggregate(Sum('cost'))['cost__sum'],
+        'total_remaining_services': services.filter(sent_notif=False).count(),
+    }
+    return report
+
+
+def average_difference(obj):
+    obj = obj.order_by('registration_date')
+    difference_list = []
+
+    for i in range(1, len(obj)):
+        difference = obj[i].registration_date - obj[i - 1].registration_date
+        difference_list.append(difference.days)
+    return round(sum(difference_list) / len(difference_list))

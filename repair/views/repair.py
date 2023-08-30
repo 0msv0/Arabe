@@ -4,8 +4,10 @@ from car.models import Car
 from core.decorators import validate_data, login_required
 from core.standard_api import StandardApi
 from repair.models import Repair
-from repair.serializers import PostRepairParam, RepairSerializer, GetRepairParam, PutRepairParam, GetRepairListParam
-from repair.utils import create_repair, edit_repair
+from repair.serializers import PostRepairParam, RepairSerializer, GetRepairParam, PutRepairParam, GetRepairListParam, \
+    GetRepairReportParam
+from repair.utils import create_repair, edit_repair, get_repair_report
+from common.common import CoreFunctions as cf
 
 
 class RepairApi(StandardApi):
@@ -140,9 +142,43 @@ class RepairListApi(StandardApi):
         get repairs list
         """
         try:
-            service_list = Repair.objects.filter(user=self.get_user())
+            repair_list = Repair.objects.filter(user=self.get_user())
+            if self.get_param('search'):
+                repair_list = repair_list.filter(title__contains=self.get_param('search'))
             self.log_info(identifier='info7040', msg='get repairs list')
-            return self.response_200(query_set=service_list, serializer=RepairSerializer, paginate=True, sort=True)
+            return self.response_200(query_set=repair_list, serializer=RepairSerializer, paginate=True, sort=True)
         except Exception as e:
             self.log_error(identifier='err7040', msg=str(e), stack_info=True)
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+
+
+class RepairReportApi(StandardApi):
+    @swagger_auto_schema(
+        query_serializer=GetRepairReportParam(),
+        tags=["repair"],
+        responses={200: 'درخواست شما با موفقیت انجام شد.',
+                   400: 'درخواست شما با مشکلی رو به رو شده است.'},
+    )
+    @login_required
+    @validate_data(GetRepairReportParam)
+    def get(self, request):
+        """
+        مشاهده گزارش تعمیرات
+
+        get repair report
+        """
+        try:
+            start_date = self.get_param('start_date')
+            if start_date is not None:
+                start_date = cf.get_date(start_date)
+            finish_date = self.get_param('finish_date')
+            if finish_date is not None:
+                finish_date = cf.get_date(finish_date)
+
+            report = get_repair_report(self.get_user(), start_date, finish_date, self.get_param('type'))
+
+            self.log_info(identifier='info7050', msg='get repair report')
+            return self.response_200_custom(data=report)
+        except Exception as e:
+            self.log_error(identifier='err7050', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
