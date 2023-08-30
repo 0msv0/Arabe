@@ -112,11 +112,11 @@ class User(AbstractBaseUser):
         except Exception as e:
             return None
 
-    def set_services_price(self, price, pre_price=0):
-        services_price = self.settings.get('services_price')
-        if services_price is None:
-            services_price = 0
-        services_price += price
-        services_price -= pre_price
-        self.settings['services_price'] = services_price
+    def set_services_cost(self, cost, pre_cost=0):
+        services_cost = self.settings.get('services_cost')
+        if services_cost is None:
+            services_cost = 0
+        services_cost += cost
+        services_cost -= pre_cost
+        self.settings['services_cost'] = services_cost
         self.save()

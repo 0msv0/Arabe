@@ -24,7 +24,7 @@ class RepairSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Repair
-        fields = ["uuid", "title", "description", "registration_date", "price",
+        fields = ["uuid", "title", "description", "registration_date", "cost",
                   "last_mileage", "created_at", "updated_at"]
 
 
@@ -34,7 +34,7 @@ class PostRepairParam(StandardSerializer):
     description = CustomCharField(required=False, code='7001')
     registration_date = CustomIntegerField(required=True, code='7002')
     last_mileage = CustomIntegerField(required=False, code='7003')
-    price = CustomIntegerField(required=False, code='7004')
+    cost = CustomIntegerField(required=False, code='7004')
 
 
 class GetRepairParam(StandardSerializer):
@@ -48,7 +48,7 @@ class PutRepairParam(StandardSerializer):
     description = CustomCharField(required=False, code='7022')
     registration_date = CustomIntegerField(required=False, code='7023')
     last_mileage = CustomIntegerField(required=False, code='7024')
-    price = CustomIntegerField(required=False, code='7025')
+    cost = CustomIntegerField(required=False, code='7025')
 
 
 class GetRepairListParam(ListSerializer):

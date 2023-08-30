@@ -11,11 +11,11 @@ def create_repair(params, user):
         description=params.get('description'),
         registration_date=cf.get_date(params.get('registration_date')),
         last_mileage=params.get('last_mileage'),
-        price=params.get('price'),
+        cost=params.get('cost'),
         user=user
     )
     Car.objects.get(user=user).update_mileage(params.get('last_mileage'), type='repair', type_id=repair.pk)
-    user.set_services_price(params.get('price'))
+    user.set_services_cost(params.get('cost'))
     return repair
 
 
@@ -33,22 +33,22 @@ def edit_repair(repair, params):
         update_mileage = car.update_mileage(params.get('last_mileage'), 'repair', repair.pk)
         if not update_mileage:
             top_service = car.check_mileage_type(type='repair', type_id=repair.pk)
-    if params.get('price') is not None:
-        repair.user.set_services_price(params.get('price'), repair.price)
-        repair.price = params.get('price')
+    if params.get('cost') is not None:
+        repair.user.set_services_cost(params.get('cost'), repair.cost)
+        repair.cost = params.get('cost')
     repair.save()
     return repair, top_service
 
 
-def get_repair_price(start_date=None, finish_date=None):
-    total_price = 0
+def get_repair_cost(start_date=None, finish_date=None):
+    total_cost = 0
     repairs = Repair.objects.all()
     if start_date is not None:
         repairs = repairs.filter(registration_date__gte=start_date)
     if finish_date is not None:
         repairs = repairs.filter(registration_date__lte=finish_date)
-    registration_price = repairs.aggregate(Sum('price'))['price__sum']
-    if registration_price is not None:
-        total_price += registration_price
+    registration_cost = repairs.aggregate(Sum('cost'))['cost__sum']
+    if registration_cost is not None:
+        total_cost += registration_cost
 
-    return total_price
+    return total_cost

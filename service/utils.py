@@ -16,11 +16,11 @@ def create_service(params, user, service_type):
         reminder_date=cf.get_date(params.get('reminder_date')),
         last_mileage=params.get('last_mileage'),
         reminder_mileage=params.get('reminder_mileage'),
-        price=params.get('price'),
+        cost=params.get('cost'),
         user=user
     )
     Car.objects.get(user=user).update_mileage(params.get('last_mileage'), type='service', type_id=service.pk)
-    user.set_services_price(params.get('price'))
+    user.set_services_cost(params.get('cost'))
     return service
 
 
@@ -50,9 +50,9 @@ def edit_service(service, params):
             top_service = car.check_mileage_type(type='service', type_id=service.pk)
     if params.get('reminder_mileage') is not None:
         service.reminder_mileage = params.get('reminder_mileage')
-    if params.get('price') is not None:
-        service.user.set_services_price(params.get('price'), service.price)
-        service.price = params.get('price')
+    if params.get('cost') is not None:
+        service.user.set_services_cost(params.get('cost'), service.cost)
+        service.cost = params.get('cost')
     service.save()
     return service, top_service
 
@@ -62,27 +62,25 @@ def get_latest_services(user):
                              many=True).data
 
 
-def get_service_price(start_date=None, finish_date=None, reminder_price=False):
-    total_price = 0
+def get_service_cost(start_date=None, finish_date=None, reminder_cost=False):
+    total_cost = 0
     services = Service.objects.all()
     if start_date is not None:
         services = services.filter(registration_date__gte=start_date)
     if finish_date is not None:
         services = services.filter(registration_date__lte=finish_date)
-    registration_price = services.aggregate(Sum('price'))['price__sum']
-    if registration_price is not None:
-        total_price += registration_price
+    registration_cost = services.aggregate(Sum('cost'))['cost__sum']
+    if registration_cost is not None:
+        total_cost += registration_cost
 
-    if reminder_price is True:
+    if reminder_cost is True:
         services = Service.objects.all()
         if start_date is not None:
             services = services.filter(reminder_date__gte=start_date)
         if finish_date is not None:
             services = services.filter(reminder_date__lte=finish_date)
-        reminder_price = services.aggregate(Sum('price'))['price__sum']
-        if reminder_price is not None:
-            total_price += reminder_price
+        reminder_cost = services.aggregate(Sum('cost'))['cost__sum']
+        if reminder_cost is not None:
+            total_cost += reminder_cost
 
-    return total_price
-
-
+    return total_cost

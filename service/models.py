@@ -14,7 +14,7 @@ class Service(models.Model):
     sent_notif = models.BooleanField(default=False, db_index=True)
     registration_date = models.DateField()
     reminder_date = models.DateField(null=True, blank=True)
-    price = models.BigIntegerField()
+    cost = models.BigIntegerField()
 
     last_mileage = models.IntegerField()
     reminder_mileage = models.IntegerField(null=True, blank=True)
