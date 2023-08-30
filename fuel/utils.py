@@ -38,12 +38,15 @@ def edit_fuel(fuel, params):
     return fuel, top_service
 
 
-def get_fuel_price(last_month=False):
+def get_fuel_price(start_date=None, finish_date=None):
     total_price = 0
-    s_date, f_date = cf.get_month_date(last_month)
-    registration_price = \
-        Fuel.objects.filter(registration_date__gte=s_date, registration_date__lte=f_date).aggregate(Sum('price'))[
-            'price__sum']
+    fuels = Fuel.objects.all()
+    if start_date is not None:
+        fuels = fuels.filter(registration_date__gte=start_date)
+    if finish_date is not None:
+        fuels = fuels.filter(registration_date__lte=finish_date)
+    registration_price = fuels.aggregate(Sum('price'))['price__sum']
     if registration_price is not None:
         total_price += registration_price
+
     return total_price

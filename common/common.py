@@ -93,9 +93,11 @@ class CoreFunctions:
             return default
 
     @staticmethod
-    def get_persian_date(data):
+    def get_persian_date(data, string=False):
         _date = jdatetime.datetime.fromtimestamp(time.mktime(data.timetuple()))
-        return str(_date.strftime("%Y/%m/%d"))
+        if string:
+            return str(_date.strftime("%Y/%m/%d"))
+        return _date
 
     @staticmethod
     def get_month_date(last_month=False):

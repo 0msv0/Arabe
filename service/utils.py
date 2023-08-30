@@ -62,19 +62,27 @@ def get_latest_services(user):
                              many=True).data
 
 
-def get_service_price(last_month=False):
+def get_service_price(start_date=None, finish_date=None, reminder_price=False):
     total_price = 0
-    s_date, f_date = cf.get_month_date(last_month)
-    registration_price = \
-        Service.objects.filter(registration_date__gte=s_date, registration_date__lte=f_date).aggregate(Sum('price'))[
-            'price__sum']
+    services = Service.objects.all()
+    if start_date is not None:
+        services = services.filter(registration_date__gte=start_date)
+    if finish_date is not None:
+        services = services.filter(registration_date__lte=finish_date)
+    registration_price = services.aggregate(Sum('price'))['price__sum']
     if registration_price is not None:
         total_price += registration_price
 
-    if not last_month:
-        reminder_price = \
-            Service.objects.filter(reminder_date__gte=s_date, reminder_date__lte=f_date).aggregate(Sum('price'))[
-                'price__sum']
+    if reminder_price is True:
+        services = Service.objects.all()
+        if start_date is not None:
+            services = services.filter(reminder_date__gte=start_date)
+        if finish_date is not None:
+            services = services.filter(reminder_date__lte=finish_date)
+        reminder_price = services.aggregate(Sum('price'))['price__sum']
         if reminder_price is not None:
             total_price += reminder_price
+
     return total_price
+
+

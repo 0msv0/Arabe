@@ -22,9 +22,13 @@ class Dashboard(StandardApi):
 
         get user dashboard
         """
-        last_month_price = get_fuel_price(last_month=True) + get_repair_price(last_month=True) + get_service_price(
-            last_month=True)
-        this_month_price = get_fuel_price() + get_repair_price() + get_service_price()
+        s_date, f_date = cf.get_month_date(last_month=True)
+        last_month_price = (get_fuel_price(s_date, f_date) + get_repair_price(s_date, f_date) +
+                            get_service_price(s_date, f_date))
+
+        s_date, f_date = cf.get_month_date()
+        this_month_price = (get_fuel_price(s_date, f_date) + get_repair_price(s_date, f_date) +
+                            get_service_price(s_date, f_date, reminder_price=True))
 
         data = {'services': get_latest_services(self.get_user()),
                 'articles': get_latest_articles(self.get_user()),
