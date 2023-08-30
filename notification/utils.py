@@ -18,11 +18,11 @@ def set_text_variables(service):
              f"{service.type.translate}\n")
 
     text += (f"تاریخ سرویس: "
-             f"{cf.get_persian_date(service.registration_date)}\n")
+             f"{cf.get_persian_date(service.registration_date, string=True)}\n")
 
     if service.reminder_date:
         text += (f"تاریخ بادآوری سرویس: "
-                 f"{cf.get_persian_date(service.reminder_date)}\n")
+                 f"{cf.get_persian_date(service.reminder_date, string=True)}\n")
 
     if service.reminder_mileage:
         text += (f"کیلومتر یادآوری سرویس: "
@@ -52,12 +52,12 @@ def set_html_text_variables(service):
 
     text += ("<p>"
              "تاریخ سرویس: "
-             f"{cf.get_persian_date(service.registration_date)}</p>")
+             f"{cf.get_persian_date(service.registration_date, string=True)}</p>")
 
     if service.reminder_date:
         text += ("<p>"
                  "تاریخ بادآوری سرویس: "
-                 f"{cf.get_persian_date(service.reminder_date)}</p>")
+                 f"{cf.get_persian_date(service.reminder_date,string=True)}</p>")
 
     if service.reminder_mileage:
         text += ("<p>"
