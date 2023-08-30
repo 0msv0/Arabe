@@ -12,5 +12,6 @@ urlpatterns = [
     path('user-info/', user_manegment.UserInfo.as_view(), name="user_info"),
     path('profile/', profile.Profile.as_view(), name="profile"),
     path('dashboard/', dashboard.Dashboard.as_view(), name="dashboard"),
+    path('admin-dashboard/', dashboard.AdminDashboard.as_view(), name="admin_dashboard"),
 
 ]

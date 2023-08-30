@@ -1,11 +1,13 @@
 from drf_yasg.utils import swagger_auto_schema
 
 from car.models import Car
+from common.common import CoreFunctions as cf
 from core.decorators import validate_data, login_required
 from core.standard_api import StandardApi
 from fuel.models import Fuel
-from fuel.serializers import PostFuelParam, FuelSerializer, GetFuelParam, PutFuelParam, GetFuelListParam
-from fuel.utils import create_fuel, edit_fuel
+from fuel.serializers import PostFuelParam, FuelSerializer, GetFuelParam, PutFuelParam, GetFuelListParam, \
+    GetFuelReportParam
+from fuel.utils import create_fuel, edit_fuel, get_fuel_report
 
 
 class FuelApi(StandardApi):
@@ -145,4 +147,36 @@ class FuelListApi(StandardApi):
             return self.response_200(query_set=fuel_list, serializer=FuelSerializer, paginate=True, sort=True)
         except Exception as e:
             self.log_error(identifier='err4040', msg=str(e), stack_info=True)
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+
+
+class FuelReportApi(StandardApi):
+    @swagger_auto_schema(
+        query_serializer=GetFuelReportParam(),
+        tags=["fuel"],
+        responses={200: 'درخواست شما با موفقیت انجام شد.',
+                   400: 'درخواست شما با مشکلی رو به رو شده است.'},
+    )
+    @login_required
+    @validate_data(GetFuelReportParam)
+    def get(self, request):
+        """
+        مشاهده گزارش سوخت
+
+        get fuel report
+        """
+        try:
+            start_date = self.get_param('start_date')
+            if start_date is not None:
+                start_date = cf.get_date(start_date)
+            finish_date = self.get_param('finish_date')
+            if finish_date is not None:
+                finish_date = cf.get_date(finish_date)
+
+            report = get_fuel_report(self.get_user(), start_date, finish_date)
+
+            self.log_info(identifier='info4050', msg='get fuel report')
+            return self.response_200_custom(data=report)
+        except Exception as e:
+            self.log_error(identifier='err4050', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')

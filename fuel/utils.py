@@ -1,8 +1,9 @@
-from django.db.models import Sum
+from django.db.models import Sum, Avg
 
 from car.models import Car
 from common.common import CoreFunctions as cf
 from fuel.models import Fuel
+from service.utils import average_difference
 
 
 def create_fuel(params, user):
@@ -53,3 +54,24 @@ def get_fuel_cost(user, start_date=None, finish_date=None):
         total_cost += registration_cost
 
     return total_cost
+
+
+def get_fuel_report(user, start_date=None, finish_date=None):
+    fuels = Fuel.objects.filter(user=user).order_by('registration_date')
+    if start_date is not None:
+        fuels = fuels.filter(registration_date__gte=start_date)
+    if finish_date is not None:
+        fuels = fuels.filter(registration_date__lte=finish_date)
+    last_mileage = fuels[1:][0].last_mileage
+    first_mileage = fuels[0].last_mileage
+    sum_fuel = fuels.aggregate(Sum('fuel_liter'))['fuel_liter__sum']
+    summ = sum_fuel / (last_mileage - first_mileage)
+    report = {
+        'count': fuels.count(),
+        'average_difference': average_difference(fuels),
+        'average_cost': round(fuels.aggregate(Avg('cost'))['cost__avg']),
+        'total_cost': fuels.aggregate(Sum('cost'))['cost__sum'],
+        'total_mileage': last_mileage,
+        'avg_liter': ("%.2f" % summ)
+    }
+    return report

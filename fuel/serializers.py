@@ -52,3 +52,8 @@ class PutFuelParam(StandardSerializer):
 
 class GetFuelListParam(ListSerializer):
     pass
+
+
+class GetFuelReportParam(StandardSerializer):
+    start_date = CustomIntegerField(required=False, code='8030')
+    finish_date = CustomIntegerField(required=False, code='8031')
