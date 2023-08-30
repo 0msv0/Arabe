@@ -1,6 +1,7 @@
 import hashlib
 
 from django.conf import settings
+from django.contrib.auth import login
 from django.core.cache import cache
 from drf_yasg.utils import swagger_auto_schema
 
@@ -63,6 +64,7 @@ class Register(RateLimit):
             self._status_code = 400
             self.log_warning(identifier='err1304', msg='create user field')
             return False
+        login(self.request, self._user)
         return True
 
     @swagger_auto_schema(

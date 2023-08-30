@@ -2,7 +2,7 @@ from rest_framework import serializers
 
 from account.models import User
 from core.standard_serializer import StandardSerializer, CustomCharField, CustomChoiceField, CustomIntegerField, \
-    ListSerializer
+    ListSerializer, CustomBooleanField
 
 
 class BaseUserSerializer(serializers.ModelSerializer):
@@ -41,6 +41,7 @@ class LoginGetParam(StandardSerializer):
 
 class OTPParam(StandardSerializer):
     phone = CustomCharField(required=True, code='1020')
+    is_unique_phone = CustomBooleanField(required=False, code='1021')
 
 
 class GetUserListParam(ListSerializer):
