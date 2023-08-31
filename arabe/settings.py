@@ -27,7 +27,20 @@ SECRET_KEY = 'django-insecure-mxlw%ewpv1wsy^f5bvn88c0t&%=^yp*ssqoc*@4-enaa#2rmfq
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*', '127.0.0.1']
+INTERNAL_IPS = [
+    '127.0.0.1'
+]
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+]
+CONN_MAX_AGE = None
+
+CORS_ALLOW_HEADERS = ['*']
+
+CORS_ALLOW_ALL_ORIGINS = True
+
+ALLOWED_HOSTS = ['*']
 SERVER_MODE = 'local'
 FAKE_SMS = True
 PASSWORD_LENGTH = 5
@@ -49,8 +62,8 @@ INSTALLED_APPS = [
 
     'rest_framework',
     'drf_yasg',
-    'rest_framework_swagger',
     'corsheaders',
+    'rest_framework_swagger',
 
     'log.apps.LogConfig',
     'account.apps.AccountConfig',
@@ -68,10 +81,11 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
     # 'django.middleware.csrf.CsrfViewMiddleware',
+    'django.middleware.common.CommonMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
@@ -223,14 +237,6 @@ AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
-]
-
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-]
-
-CORS_ALLOW_HEADERS = list(default_headers) + [
-    "content-type",
 ]
 
 # Internationalization
