@@ -239,10 +239,6 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-# CORS_ALLOW_HEADERS = list(default_headers) + [
-#     "content-type",
-# ]
-
 # Internationalization
 # https://docs.djangoproject.com/en/4.0/topics/i18n/
 
