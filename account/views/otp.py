@@ -53,10 +53,11 @@ class OTP(RateLimit):
 
         if settings.FAKE_SMS:
             self.log_info(identifier='info1101', msg=f'send fake otp for {self._phone}')
-            self._data = otp
+            self._data = {'phone': self._phone, 'otp': otp}
             self._message = "رمز عبور یکبار مصرف برای شما ارسال شد."
             self._status_code = 200
         else:
+            self._data = {'phone': self._phone}
             self._message = "رمز عبور یکبار مصرف برای شما ارسال شد."
             # send_panel_sms(method="otp", receiver={self._phone: "-1"}, tokens={"token": otp})
             self.log_info(identifier='info1102', msg=f'send otp for {self._phone}')

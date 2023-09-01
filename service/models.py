@@ -9,7 +9,7 @@ class Service(models.Model):
     title = models.CharField(max_length=255)
     type = models.ForeignKey('ServiceType', on_delete=models.PROTECT, related_name='service_type')
 
-    description = models.TextField()
+    description = models.TextField(null=True, blank=True)
     send_sms = models.BooleanField(default=False)
     sent_notif = models.BooleanField(default=False, db_index=True)
     registration_date = models.DateField()

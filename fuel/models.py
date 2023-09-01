@@ -7,7 +7,7 @@ from account.models import User
 class Fuel(models.Model):
     uuid = models.UUIDField(unique=True, default=uuid.uuid4, editable=False, db_index=True)
 
-    description = models.TextField()
+    description = models.TextField(null=True, blank=True)
     registration_date = models.DateField()
     cost = models.BigIntegerField()
     last_mileage = models.IntegerField()

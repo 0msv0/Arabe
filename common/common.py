@@ -94,7 +94,11 @@ class CoreFunctions:
 
     @staticmethod
     def get_persian_date(data, string=False):
-        _date = jdatetime.datetime.fromtimestamp(time.mktime(data.timetuple()))
+        try:
+            _date = jdatetime.datetime.fromtimestamp(time.mktime(data.timetuple()))
+        except:
+            _date = jdatetime.datetime.fromtimestamp(data)
+
         if string:
             return str(_date.strftime("%Y/%m/%d"))
         return _date

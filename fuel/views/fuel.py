@@ -8,6 +8,7 @@ from fuel.models import Fuel
 from fuel.serializers import PostFuelParam, FuelSerializer, GetFuelParam, PutFuelParam, GetFuelListParam, \
     GetFuelReportParam
 from fuel.utils import create_fuel, edit_fuel, get_fuel_report
+from report.utils import get_queries
 
 
 class FuelApi(StandardApi):
@@ -172,7 +173,7 @@ class FuelReportApi(StandardApi):
             finish_date = self.get_param('finish_date')
             if finish_date is not None:
                 finish_date = cf.get_date(finish_date)
-
+            get_queries(self.get_user())
             report = get_fuel_report(self.get_user(), start_date, finish_date)
 
             self.log_info(identifier='info4050', msg='get fuel report')
