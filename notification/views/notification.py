@@ -11,7 +11,7 @@ class NotificationListApi(StandardApi):
         query_serializer=GetNotificationListParam(),
         tags=["notification"],
         responses={200: NotificationSerializer,
-                   400: 'درخواست شما با مشکلی رو به رو شده است.'},
+                   400: 'درخواست شما با مشکلی رو به رو شده است'},
     )
     @login_required
     @validate_data(GetNotificationListParam)
@@ -28,7 +28,7 @@ class NotificationListApi(StandardApi):
                                      paginate=True)
         except Exception as e:
             self.log_error(identifier='err5000', msg=str(e), stack_info=True)
-            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')
 
 
 class NotificationApi(StandardApi):
@@ -36,8 +36,8 @@ class NotificationApi(StandardApi):
         query_serializer=GetNotificationParam(),
         tags=["notification"],
         responses={200: NotificationSerializer,
-                   403: 'شما دسترسی مشاهده این نوتیفیکیشن را ندارید.',
-                   404: 'نوتیفیکیشن مورد نظر یافت نشد.'},
+                   403: 'شما دسترسی مشاهده این نوتیفیکیشن را ندارید',
+                   404: 'نوتیفیکیشن مورد نظر یافت نشد'},
     )
     @login_required
     @validate_data(GetNotificationParam)
@@ -50,10 +50,10 @@ class NotificationApi(StandardApi):
         try:
             notification = Notification.objects.get(uuid=self.get_param('uuid'))
             if notification.receiver != self.get_user():
-                return self.response_403(message='شما دسترسی مشاهده این نوتیفیکیشن را ندارید.',
+                return self.response_403(message='شما دسترسی مشاهده این نوتیفیکیشن را ندارید',
                                          error={'code': 'err5010', 'msg': 'permission denied'})
             self.log_info(identifier='info5010', msg='get notification')
             return self.response_200(query_set=notification, serializer=NotificationSerializer)
         except Exception as e:
             self.log_error(identifier='err5011', msg=str(e), stack_info=True)
-            return self.response_404(message='نوتیفیکیشن مورد نظر یافت نشد.')
+            return self.response_404(message='نوتیفیکیشن مورد نظر یافت نشد')

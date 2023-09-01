@@ -55,7 +55,7 @@ class Gateway(StandardApi):
 
             if bank_record.status == '4':
                 transaction.settings[
-                    'message'] = 'پرداخت شما لغو شد.'
+                    'message'] = 'پرداخت شما لغو شد'
                 transaction.save()
                 self.log_info(identifier='info6001', msg='user cancel payment',
                               additional_data={'transaction_uuid': str(transaction.uuid)})
@@ -69,4 +69,4 @@ class Gateway(StandardApi):
 
         except Exception as e:
             self.log_error(identifier='err6005', msg=str(e), stack_info=True)
-            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')

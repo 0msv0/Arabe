@@ -36,13 +36,13 @@ class Profile(StandardApi):
         except Exception as e:
             print(e)
             self.log_error(identifier='err1200', msg=str(e), stack_info=True)
-            return self.response_400(message="درخواست شما با مشکلی رو به رو شده است.")
+            return self.response_400(message="درخواست شما با مشکلی رو به رو شده است")
 
     @swagger_auto_schema(
         request_body=PostProfileParam(),
         tags=['profile'],
-        responses={200: 'درخواست شما با موفقیت انجام شد.',
-                   400: 'درخواست شما با مشکلی رو به رو شده است.'}
+        responses={200: 'درخواست شما با موفقیت انجام شد',
+                   400: 'درخواست شما با مشکلی رو به رو شده است'}
     )
     @login_required
     @validate_data(PostProfileParam)
@@ -57,7 +57,7 @@ class Profile(StandardApi):
             if not status:
                 return self.response_400(message=message)
             self.log_info(identifier='info1210', msg='edit profile')
-            return self.response_200_custom(message='درخواست شما با موفقیت انجام شد.')
+            return self.response_200_custom(message='درخواست شما با موفقیت انجام شد')
         except Exception as e:
             self.log_error(identifier='err1210', msg=str(e), stack_info=True)
-            return self.response_400(message="درخواست شما با مشکلی رو به رو شده است.")
+            return self.response_400(message="درخواست شما با مشکلی رو به رو شده است")

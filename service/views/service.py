@@ -15,8 +15,8 @@ class ServiceApi(StandardApi):
         request_body=PostServiceParam(),
         tags=["service"],
         responses={200: ServiceSerializer,
-                   400: 'درخواست شما با مشکلی رو به رو شده است.',
-                   404: 'نوع سرویس موردنظر یافت نشد.'},
+                   400: 'درخواست شما با مشکلی رو به رو شده است',
+                   404: 'نوع سرویس موردنظر یافت نشد'},
     )
     @login_required
     @validate_data(PostServiceParam)
@@ -30,7 +30,7 @@ class ServiceApi(StandardApi):
             try:
                 service_type = ServiceType.objects.get(id=self.get_param('type_id'))
             except:
-                return self.response_404(message='نوع سرویس موردنظر یافت نشد.',
+                return self.response_404(message='نوع سرویس موردنظر یافت نشد',
                                          error={'code': 'err8000', 'msg': 'service type not found'})
 
             service = create_service(self.get_params(), self.get_user(), service_type)
@@ -38,14 +38,14 @@ class ServiceApi(StandardApi):
             return self.response_200(query_set=service, serializer=ServiceSerializer)
         except Exception as e:
             self.log_error(identifier='err8001', msg=str(e), stack_info=True)
-            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')
 
     @swagger_auto_schema(
         query_serializer=GetServiceParam(),
         tags=["service"],
         responses={200: ServiceSerializer,
-                   403: 'شما دسترسی مشاهده این سرویس را ندارید.',
-                   404: 'سرویس موردنظر یاقت نشد.'},
+                   403: 'شما دسترسی مشاهده این سرویس را ندارید',
+                   404: 'سرویس موردنظر یاقت نشد'},
     )
     @login_required
     @validate_data(GetServiceParam)
@@ -58,21 +58,21 @@ class ServiceApi(StandardApi):
         try:
             service = Service.objects.get(uuid=self.get_param('uuid'))
             if service.user != self.get_user():
-                return self.response_403(message='شما دسترسی مشاهده این سرویس را ندارید.',
+                return self.response_403(message='شما دسترسی مشاهده این سرویس را ندارید',
                                          error={'code': 'err8010', 'msg': 'permission denied'})
             self.log_info(identifier='info8010', msg='get service')
             return self.response_200(query_set=service, serializer=ServiceSerializer)
         except Exception as e:
             self.log_error(identifier='err8011', msg=str(e), stack_info=True)
-            return self.response_404(message='سرویس موردنظر یاقت نشد.')
+            return self.response_404(message='سرویس موردنظر یاقت نشد')
 
     @swagger_auto_schema(
         request_body=PutServiceParam(),
         tags=["service"],
         responses={200: ServiceSerializer,
-                   400: 'درخواست شما با مشکلی رو به رو شده است.',
-                   403: 'شما دسترسی ویرایش این سرویس را ندارید.',
-                   404: 'سرویس موردنظر یاقت نشد.'},
+                   400: 'درخواست شما با مشکلی رو به رو شده است',
+                   403: 'شما دسترسی ویرایش این سرویس را ندارید',
+                   404: 'سرویس موردنظر یاقت نشد'},
     )
     @login_required
     @validate_data(PutServiceParam)
@@ -85,12 +85,12 @@ class ServiceApi(StandardApi):
         try:
             service = Service.objects.get(uuid=self.get_param('uuid'))
             if service.user != self.get_user():
-                return self.response_403(message='شما دسترسی ویرایش این سرویس را ندارید.',
+                return self.response_403(message='شما دسترسی ویرایش این سرویس را ندارید',
                                          error={'code': 'err8020', 'msg': 'permission denied'})
 
             service, top_service = edit_service(service, self.get_params())
             if not service:
-                return self.response_404(message='نوع سرویس موردنظر یافت نشد.',
+                return self.response_404(message='نوع سرویس موردنظر یافت نشد',
                                          error={'code': 'err8021', 'msg': 'service type not found'})
 
             data = ServiceSerializer(service).data
@@ -100,14 +100,14 @@ class ServiceApi(StandardApi):
             return self.response_200_custom(data=data)
         except Exception as e:
             self.log_error(identifier='err8022', msg=str(e), stack_info=True)
-            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')
 
     @swagger_auto_schema(
         query_serializer=GetServiceParam(),
         tags=["service"],
         responses={200: ServiceSerializer,
-                   403: 'شما دسترسی حذف این سرویس را ندارید.',
-                   404: 'سرویس موردنظر یاقت نشد.'},
+                   403: 'شما دسترسی حذف این سرویس را ندارید',
+                   404: 'سرویس موردنظر یاقت نشد'},
     )
     @login_required
     @validate_data(GetServiceParam)
@@ -120,7 +120,7 @@ class ServiceApi(StandardApi):
         try:
             service = Service.objects.get(uuid=self.get_param('uuid'))
             if service.user != self.get_user():
-                return self.response_403(message='شما دسترسی حذف این سرویس را ندارید.',
+                return self.response_403(message='شما دسترسی حذف این سرویس را ندارید',
                                          error={'code': 'err8030', 'msg': 'permission denied'})
 
             car = Car.objects.get(user=service.user)
@@ -134,7 +134,7 @@ class ServiceApi(StandardApi):
             return self.response_200_custom(data=data)
         except Exception as e:
             self.log_error(identifier='err8031', msg=str(e), stack_info=True)
-            return self.response_404(message='سرویس موردنظر یاقت نشد.')
+            return self.response_404(message='سرویس موردنظر یاقت نشد')
 
 
 class ServiceListApi(StandardApi):
@@ -142,7 +142,7 @@ class ServiceListApi(StandardApi):
         request_body=GetServiceListParam(),
         tags=["service"],
         responses={200: ServiceSerializer,
-                   400: 'درخواست شما با مشکلی رو به رو شده است.'},
+                   400: 'درخواست شما با مشکلی رو به رو شده است'},
     )
     @login_required
     @validate_data(GetServiceListParam)
@@ -160,15 +160,15 @@ class ServiceListApi(StandardApi):
             return self.response_200(query_set=service_list, serializer=ServiceSerializer, paginate=True, sort=True)
         except Exception as e:
             self.log_error(identifier='err8040', msg=str(e), stack_info=True)
-            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')
 
 
 class ServiceReportApi(StandardApi):
     @swagger_auto_schema(
         query_serializer=GetServiceReportParam(),
         tags=["service"],
-        responses={200: 'درخواست شما با موفقیت انجام شد.',
-                   400: 'درخواست شما با مشکلی رو به رو شده است.'},
+        responses={200: 'درخواست شما با موفقیت انجام شد',
+                   400: 'درخواست شما با مشکلی رو به رو شده است'},
     )
     @login_required
     @validate_data(GetServiceReportParam)
@@ -192,4 +192,4 @@ class ServiceReportApi(StandardApi):
             return self.response_200_custom(data=report)
         except Exception as e:
             self.log_error(identifier='err8050', msg=str(e), stack_info=True)
-            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')

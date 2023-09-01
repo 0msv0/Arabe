@@ -20,7 +20,7 @@ def create_article(user, params):
         return True, article, None
     except Exception as e:
         logger.error(msg=str(e), stack_info=True)
-        return False, 'در ساختن خبر مشکلی به وجود آمده است.', {'err': 'err2012', 'msg': 'unknown error'}
+        return False, 'در ساختن خبر مشکلی به وجود آمده است', {'err': 'err2012', 'msg': 'unknown error'}
 
 
 def update_article(data, user, params):
@@ -36,7 +36,7 @@ def update_article(data, user, params):
         return True, None, None
     except Exception as e:
         logger.error(msg=str(e), stack_info=True)
-        return False, 'درخواست شما با مشکلی رو به رو شده است.', {'err': 'err2033', 'msg': 'unknown error'}
+        return False, 'درخواست شما با مشکلی رو به رو شده است', {'err': 'err2033', 'msg': 'unknown error'}
 
 
 def set_latest_article(user, article):

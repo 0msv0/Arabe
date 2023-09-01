@@ -26,11 +26,11 @@ class Register(RateLimit):
                 cache.delete(RedisKeys.REGISTER_COUNT(self._ip))
                 return True
             else:
-                self._data = "کد اعتبار سنجی اشتباه وارد شده است."
+                self._data = "کد اعتبار سنجی اشتباه وارد شده است"
                 self._status_code = 400
                 self.log_warning(identifier='err1300', msg='wrong otp')
         else:
-            self._data = "کد اعتبار سنجی منقضی شده است."
+            self._data = "کد اعتبار سنجی منقضی شده است"
             self._status_code = 400
             self.log_warning(identifier='err1301', msg='expired otp')
         self.add_task_count()
@@ -38,19 +38,19 @@ class Register(RateLimit):
 
     def get_custom_response(self):
         if self._status_code == 200:
-            return self.response_200_custom(message="ثبت نام با موفقیت انجام شد.")
+            return self.response_200_custom(message="ثبت نام با موفقیت انجام شد")
         if self._status_code == 400:
             return self.response_400(message=self._data)
 
     def phone_validate(self) -> bool:
         if not is_valid_phone(self._phone):
-            self._data = "شماره وارد شده معتبر نیست."
+            self._data = "شماره وارد شده معتبر نیست"
             self._status_code = 400
             self.log_warning(identifier='err1302', msg='invalid number')
             self.add_task_count()
             return False
         if User.objects.filter(phone=self._phone).exists():
-            self._data = "شماره وارد شده تکراری است."
+            self._data = "شماره وارد شده تکراری است"
             self._status_code = 400
             self.log_warning(identifier='err1303', msg='number exists')
             self.add_task_count()
@@ -60,7 +60,7 @@ class Register(RateLimit):
     def create_user(self) -> bool:
         self._user = User.objects.create_user(phone=self._phone, password=self.get_param('password'))
         if not self._user:
-            self._data = "مشکلی در ساخت کاربر به وجود آمده است."
+            self._data = "مشکلی در ساخت کاربر به وجود آمده است"
             self._status_code = 400
             self.log_warning(identifier='err1304', msg='create user field')
             return False
@@ -70,12 +70,12 @@ class Register(RateLimit):
     @swagger_auto_schema(
         request_body=RegisterGetParam(),
         tags=["authentication"],
-        responses={200: 'ثبت نام با موفقیت انجام شد.',
-                   400: 'نام کاربری معتبر نیست.,\n'
-                        'کد معرف وارد شده اشتباه است.\n'
-                        'شماره وارد شده تکراری است.,\n'
-                        'مشکلی در ساخت کاربر به وجود آمده است.,\n'
-                        'درخواست شما با مشکلی رو به رو شده است.'}
+        responses={200: 'ثبت نام با موفقیت انجام شد',
+                   400: 'نام کاربری معتبر نیست,\n'
+                        'کد معرف وارد شده اشتباه است\n'
+                        'شماره وارد شده تکراری است,\n'
+                        'مشکلی در ساخت کاربر به وجود آمده است,\n'
+                        'درخواست شما با مشکلی رو به رو شده است'}
     )
     @validate_data(RegisterGetParam)
     def post(self, request):
@@ -99,7 +99,7 @@ class Register(RateLimit):
                 return self.get_custom_response()
 
             if not check_password(self.get_param('password')):
-                self._data = "رمز وارد شده معتبر نیست."
+                self._data = "رمز وارد شده معتبر نیست"
                 self._status_code = 400
                 return self.get_custom_response()
 
@@ -114,6 +114,6 @@ class Register(RateLimit):
             return self.get_custom_response()
         except Exception as e:
             self.log_error(identifier='err1306', msg=str(e), stack_info=True)
-            self._data = "درخواست شما با مشکلی رو به رو شده است."
+            self._data = "درخواست شما با مشکلی رو به رو شده است"
             self._status_code = 400
             return self.get_custom_response()

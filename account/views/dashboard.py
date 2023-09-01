@@ -16,8 +16,8 @@ from common.common import CoreFunctions as cf
 class Dashboard(StandardApi):
     @swagger_auto_schema(
         tags=['profile'],
-        responses={200: 'درخواست شما با موفقیت انجام شد.',
-                   400: 'درخواست شما با مشکلی رو به رو شده است.'}
+        responses={200: 'درخواست شما با موفقیت انجام شد',
+                   400: 'درخواست شما با مشکلی رو به رو شده است'}
     )
     @login_required
     def get(self, request, **kwargs):
@@ -47,8 +47,8 @@ class Dashboard(StandardApi):
 class AdminDashboard(StandardApi):
     @swagger_auto_schema(
         tags=['profile'],
-        responses={200: 'درخواست شما با موفقیت انجام شد.',
-                   400: 'درخواست شما با مشکلی رو به رو شده است.'}
+        responses={200: 'درخواست شما با موفقیت انجام شد',
+                   400: 'درخواست شما با مشکلی رو به رو شده است'}
     )
     @is_admin
     def get(self, request, **kwargs):

@@ -16,7 +16,7 @@ class FuelApi(StandardApi):
         request_body=PostFuelParam(),
         tags=["fuel"],
         responses={200: FuelSerializer,
-                   400: 'درخواست شما با مشکلی رو به رو شده است.'},
+                   400: 'درخواست شما با مشکلی رو به رو شده است'},
     )
     @login_required
     @validate_data(PostFuelParam)
@@ -32,14 +32,14 @@ class FuelApi(StandardApi):
             return self.response_200(query_set=fuel, serializer=FuelSerializer)
         except Exception as e:
             self.log_error(identifier='err4000', msg=str(e), stack_info=True)
-            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')
 
     @swagger_auto_schema(
         query_serializer=GetFuelParam(),
         tags=["fuel"],
         responses={200: FuelSerializer,
-                   403: 'شما دسترسی مشاهده این اظلاعات سوخت را ندارید.',
-                   404: 'اظلاعات سوخت موردنظر یاقت نشد.'},
+                   403: 'شما دسترسی مشاهده این اظلاعات سوخت را ندارید',
+                   404: 'اظلاعات سوخت موردنظر یاقت نشد'},
     )
     @login_required
     @validate_data(GetFuelParam)
@@ -52,20 +52,20 @@ class FuelApi(StandardApi):
         try:
             fuel = Fuel.objects.get(uuid=self.get_param('uuid'))
             if fuel.user != self.get_user():
-                return self.response_403(message='شما دسترسی مشاهده این اظلاعات سوخت را ندارید.',
+                return self.response_403(message='شما دسترسی مشاهده این اظلاعات سوخت را ندارید',
                                          error={'code': 'err4010', 'msg': 'permission denied'})
             self.log_info(identifier='info4010', msg='get fuel')
             return self.response_200(query_set=fuel, serializer=FuelSerializer)
         except Exception as e:
             self.log_error(identifier='err4011', msg=str(e), stack_info=True)
-            return self.response_404(message='اظلاعات سوخت موردنظر یاقت نشد.')
+            return self.response_404(message='اظلاعات سوخت موردنظر یاقت نشد')
 
     @swagger_auto_schema(
         request_body=PutFuelParam(),
         tags=["fuel"],
         responses={200: FuelSerializer,
-                   400: 'درخواست شما با مشکلی رو به رو شده است.',
-                   403: 'شما دسترسی ویرایش این اظلاعات سوخت را ندارید.'}
+                   400: 'درخواست شما با مشکلی رو به رو شده است',
+                   403: 'شما دسترسی ویرایش این اظلاعات سوخت را ندارید'}
     )
     @login_required
     @validate_data(PutFuelParam)
@@ -78,7 +78,7 @@ class FuelApi(StandardApi):
         try:
             fuel = Fuel.objects.get(uuid=self.get_param('uuid'))
             if fuel.user != self.get_user():
-                return self.response_403(message='شما دسترسی ویرایش این اظلاعات سوخت را ندارید.',
+                return self.response_403(message='شما دسترسی ویرایش این اظلاعات سوخت را ندارید',
                                          error={'code': 'err4020', 'msg': 'permission denied'})
 
             fuel, top_service = edit_fuel(fuel, self.get_params())
@@ -90,14 +90,14 @@ class FuelApi(StandardApi):
             return self.response_200_custom(data=data)
         except Exception as e:
             self.log_error(identifier='err4021', msg=str(e), stack_info=True)
-            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')
 
     @swagger_auto_schema(
         query_serializer=GetFuelParam(),
         tags=["fuel"],
         responses={200: FuelSerializer,
-                   403: 'شما دسترسی حذف این اظلاعات سوخت را ندارید.',
-                   404: 'اظلاعات سوخت موردنظر یاقت نشد.'},
+                   403: 'شما دسترسی حذف این اظلاعات سوخت را ندارید',
+                   404: 'اظلاعات سوخت موردنظر یاقت نشد'},
     )
     @login_required
     @validate_data(GetFuelParam)
@@ -110,7 +110,7 @@ class FuelApi(StandardApi):
         try:
             fuel = Fuel.objects.get(uuid=self.get_param('uuid'))
             if fuel.user != self.get_user():
-                return self.response_403(message='شما دسترسی حذف این اظلاعات سوخت را ندارید.',
+                return self.response_403(message='شما دسترسی حذف این اظلاعات سوخت را ندارید',
                                          error={'code': 'err4030', 'msg': 'permission denied'})
 
             car = Car.objects.get(user=fuel.user)
@@ -124,7 +124,7 @@ class FuelApi(StandardApi):
             return self.response_200_custom(data=data)
         except Exception as e:
             self.log_error(identifier='err4031', msg=str(e), stack_info=True)
-            return self.response_404(message='اظلاعات سوخت موردنظر یاقت نشد.')
+            return self.response_404(message='اظلاعات سوخت موردنظر یاقت نشد')
 
 
 class FuelListApi(StandardApi):
@@ -132,7 +132,7 @@ class FuelListApi(StandardApi):
         query_serializer=GetFuelListParam(),
         tags=["fuel"],
         responses={200: FuelSerializer,
-                   400: 'درخواست شما با مشکلی رو به رو شده است.'},
+                   400: 'درخواست شما با مشکلی رو به رو شده است'},
     )
     @login_required
     @validate_data(GetFuelListParam)
@@ -148,15 +148,15 @@ class FuelListApi(StandardApi):
             return self.response_200(query_set=fuel_list, serializer=FuelSerializer, paginate=True, sort=True)
         except Exception as e:
             self.log_error(identifier='err4040', msg=str(e), stack_info=True)
-            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')
 
 
 class FuelReportApi(StandardApi):
     @swagger_auto_schema(
         query_serializer=GetFuelReportParam(),
         tags=["fuel"],
-        responses={200: 'درخواست شما با موفقیت انجام شد.',
-                   400: 'درخواست شما با مشکلی رو به رو شده است.'},
+        responses={200: 'درخواست شما با موفقیت انجام شد',
+                   400: 'درخواست شما با مشکلی رو به رو شده است'},
     )
     @login_required
     @validate_data(GetFuelReportParam)
@@ -180,4 +180,4 @@ class FuelReportApi(StandardApi):
             return self.response_200_custom(data=report)
         except Exception as e:
             self.log_error(identifier='err4050', msg=str(e), stack_info=True)
-            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')
