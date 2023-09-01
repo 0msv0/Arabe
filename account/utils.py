@@ -22,18 +22,18 @@ def check_password(password):
     if len(password) < int(settings.PASSWORD_LENGTH):
         return False
 
-    password_strength = 0
-    if any(i.islower() for i in password):
-        password_strength += 25
-    if any(i.isupper() for i in password):
-        password_strength += 25
-    if any(i.isdigit() for i in password):
-        password_strength += 25
-    if any([x in password for x in ['@', '$', '#', '&', '!']]):
-        password_strength += 25
-
-    if password_strength < 70:
-        return False
+    # password_strength = 0
+    # if any(i.islower() for i in password):
+    #     password_strength += 25
+    # if any(i.isupper() for i in password):
+    #     password_strength += 25
+    # if any(i.isdigit() for i in password):
+    #     password_strength += 25
+    # if any([x in password for x in ['@', '$', '#', '&', '!']]):
+    #     password_strength += 25
+    #
+    # if password_strength < 70:
+    #     return False
     return True
 
 
