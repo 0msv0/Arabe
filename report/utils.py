@@ -51,7 +51,6 @@ def get_queries(user, start_date=None, finish_date=None, type=None):
              .values_list('registration_date', 'cost', 'last_mileage', 'created_at', '_type', 'title'))
 
     queries = None
-    print(type)
     if type is None or type == []:
         queries = services.union(fuels).union(repairs)
     else:
