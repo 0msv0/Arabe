@@ -52,4 +52,4 @@ class UserInfo(StandardApi):
 
         except Exception as e:
             self.log_error(identifier='err1400', msg=str(e), stack_info=True)
-            return self.response_400(message="درخواست شما با مشکلی رو به رو شده است.")
+            return self.response_400(message="درخواست شما با مشکلی رو به رو شده است")

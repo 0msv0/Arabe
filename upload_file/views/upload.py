@@ -22,15 +22,15 @@ class FileUpload(StandardApi):
             path = self.request.path
             constraints = get_config_value(namespace='upload_file', key=path)
             if not constraints:
-                return self.response_400(message='مشکلی پیش آمده است با ادمین تماس بگیرید.',
+                return self.response_400(message='مشکلی پیش آمده است با ادمین تماس بگیرید',
                                          error={'code': 'err16000', 'msg': 'bad path'})
             files = request.FILES.getlist('file')
 
             if len(files) > constraints.get("count"):
-                return self.response_400(message="تعداد فایل ها از تعداد مجاز بیشتر است.",
+                return self.response_400(message="تعداد فایل ها از تعداد مجاز بیشتر است",
                                          error={'code': 'err16001', 'msg': 'max count'})
             if len(files) == 0:
-                return self.response_400(message='ارسال فایل الزامی است.', error={'code': 'err16002', 'msg': 'no file'})
+                return self.response_400(message='ارسال فایل الزامی است', error={'code': 'err16002', 'msg': 'no file'})
 
             uploaded_files_pks = []
             for file in files:
@@ -40,22 +40,22 @@ class FileUpload(StandardApi):
                 upload_file = file_uploader(self.request.user, file, constraints.get("type"), constraints.get("model"))
                 # =>get id of uploaded file
                 if not upload_file:
-                    return self.response_400(message='فایل مورد نظر آپلود نشده است.',
+                    return self.response_400(message='فایل مورد نظر آپلود نشده است',
                                              error={'code': 'err16004', 'msg': 'err in upload file'})
                 uploaded_files_pks.append(upload_file.pk)
             self.log_info(identifier='info16000', msg='upload file')
             return self.response_200_custom(data={'uploaded_files_pks': uploaded_files_pks})
         except Exception as e:
             self.log_error(identifier='err16005', msg=str(e), stack_info=True)
-            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')
 
 
 class GetFile(StandardApi):
     @swagger_auto_schema(
         query_serializer=UploadFileGetParam(),
         tags=["upload file"],
-        responses={200: 'درخواست شما با موفقیت انجام شد.',
-                   404: 'فایل موردنظر یافت نشد.'},
+        responses={200: 'درخواست شما با موفقیت انجام شد',
+                   404: 'فایل موردنظر یافت نشد'},
     )
     @is_admin
     def get(self, request):
@@ -73,4 +73,4 @@ class GetFile(StandardApi):
 
         except Exception as e:
             self.log_error(identifier='err16010', msg=str(e), stack_info=True)
-            return self.response_404(message='فایل موردنظر یافت نشد.')
+            return self.response_404(message='فایل موردنظر یافت نشد')

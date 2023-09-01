@@ -14,8 +14,8 @@ class ArticleApi(StandardApi):
         query_serializer=GetArticleParam(),
         tags=["article"],
         responses={200: ArticleSerializer,
-                   400: 'درخواست شما با مشکلی رو به رو شده است.',
-                   404: 'آموزش مورد نظر یافت نشد.'},
+                   400: 'درخواست شما با مشکلی رو به رو شده است',
+                   404: 'آموزش مورد نظر یافت نشد'},
     )
     @validate_data(GetArticleParam)
     def get(self, request):
@@ -28,7 +28,7 @@ class ArticleApi(StandardApi):
             try:
                 article = Article.objects.get(uuid=self.get_param('uuid'))
             except Exception as e:
-                return self.response_404(message='آموزش مورد نظر یافت نشد.',
+                return self.response_404(message='آموزش مورد نظر یافت نشد',
                                          error={'code': 'err2000', 'msg': 'article not found'})
             article.visits += 1
             article.save()
@@ -38,15 +38,15 @@ class ArticleApi(StandardApi):
             return self.response_200(query_set=article, serializer=ArticleSerializer)
         except Exception as e:
             self.log_error(identifier='err2001', msg=str(e), stack_info=True)
-            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')
 
     @swagger_auto_schema(
         request_body=PostArticleSerializer(),
         tags=["article"],
-        responses={200: 'درخواست شما با موفقیت انجام شد.',
-                   400: 'آدرس آموزش تکراری است.,\n'
-                        'کلمات کلیدی باید به صورت لیست باشد.,\n'
-                        'در ساختن آموزش مشکلی به وجود آمده است.'}
+        responses={200: 'درخواست شما با موفقیت انجام شد',
+                   400: 'آدرس آموزش تکراری است,\n'
+                        'کلمات کلیدی باید به صورت لیست باشد,\n'
+                        'در ساختن آموزش مشکلی به وجود آمده است'}
     )
     @is_admin
     @validate_data(PostArticleSerializer)
@@ -61,7 +61,7 @@ class ArticleApi(StandardApi):
             if status:
                 self.log_info(identifier='info2010', msg='create article')
                 return self.response_200(query_set=data, serializer=ArticleSerializer,
-                                         message='درخواست شما با موفقیت انجام شد.')
+                                         message='درخواست شما با موفقیت انجام شد')
             return self.response_400(message=data, error=err)
 
         except Exception as e:

@@ -10,7 +10,7 @@ class CarApi(StandardApi):
     @swagger_auto_schema(
         query_serializer=PostCarSerializer(),
         tags=["car"],
-        responses={200: 'درخواست شما با موفقیت انجام شد.'}
+        responses={200: 'درخواست شما با موفقیت انجام شد'}
     )
     @login_required
     @validate_data(PostCarSerializer)
@@ -27,7 +27,7 @@ class CarApi(StandardApi):
             car.update_mileage(self.get_param('mileage'), 'manual')
 
             self.log_info(identifier='info3000', msg='set car mileage')
-            return self.response_200_custom(message='درخواست شما با موفقیت انجام شد.')
+            return self.response_200_custom(message='درخواست شما با موفقیت انجام شد')
         except Exception as e:
             self.log_error(identifier='err3000', msg=str(e), stack_info=True)
-            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')

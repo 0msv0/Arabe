@@ -12,9 +12,9 @@ class ChargeWalletGateway(StandardApi):
         request_body=PaymentPostParam(),
         tags=["payment"],
         responses={
-            200: 'پرداخت با موفقیت انجام شد.',
-            400: 'درخواست شما با مشکلی رو به رو شده است.,\n'
-                 'پرداخت با شکست مواجه شده است. اگر پول کم شده است ظرف مدت ۴۸ ساعت پول به حساب شما بازخواهد گشت.'},
+            200: 'پرداخت با موفقیت انجام شد',
+            400: 'درخواست شما با مشکلی رو به رو شده است,\n'
+                 'پرداخت با شکست مواجه شده است. اگر پول کم شده است ظرف مدت ۴۸ ساعت پول به حساب شما بازخواهد گشت'},
     )
     @login_required
     def post(self, request):
@@ -36,14 +36,14 @@ class ChargeWalletGateway(StandardApi):
             return go_to_gateway_view(request, amount)
         except Exception as e:
             self.log_error(identifier='err6200', msg=str(e), stack_info=True)
-            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')
 
 
 class WalletApi(StandardApi):
     @swagger_auto_schema(
         tags=["payment"],
-        responses={200: 'درخواست شما با موفقیت انجام شد.',
-                   400: 'درخواست شما با مشکلی رو به رو شده است.'},
+        responses={200: 'درخواست شما با موفقیت انجام شد',
+                   400: 'درخواست شما با مشکلی رو به رو شده است'},
     )
     @login_required
     def get(self, request):
@@ -57,4 +57,4 @@ class WalletApi(StandardApi):
             return self.response_200_custom(data=self.get_user().wallet)
         except Exception as e:
             self.log_error(identifier='err6210', msg=str(e), stack_info=True)
-            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است.')
+            return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')
