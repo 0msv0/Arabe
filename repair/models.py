@@ -8,7 +8,7 @@ class Repair(models.Model):
     uuid = models.UUIDField(unique=True, default=uuid.uuid4, editable=False, db_index=True)
     title = models.CharField(max_length=255)
 
-    description = models.TextField()
+    description = models.TextField(null=True, blank=True)
     registration_date = models.DateField()
     cost = models.BigIntegerField()
     last_mileage = models.IntegerField()
