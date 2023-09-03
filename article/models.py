@@ -25,7 +25,7 @@ class Article(models.Model):
             if banner:
                 return cf.get_absolute_url(banner.first().file.url)
 
-        url = f'{settings.STATIC_URL}base/img/default-news.gif'
+        url = f'{settings.STATIC_URL}base/img/default-article.gif'
         return cf.get_absolute_url(url)
 
     def get_visits(self):
