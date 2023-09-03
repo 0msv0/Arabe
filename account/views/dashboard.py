@@ -3,6 +3,7 @@ from drf_yasg.utils import swagger_auto_schema
 
 from account.models import User
 from article.utils import get_latest_articles
+from common.common import CoreFunctions as cf
 from core.decorators import login_required, is_admin
 from core.standard_api import StandardApi
 from fuel.utils import get_fuel_cost
@@ -10,7 +11,6 @@ from payment.models import Transaction
 from repair.utils import get_repair_cost
 from service.models import Service
 from service.utils import get_latest_services, get_service_cost
-from common.common import CoreFunctions as cf
 
 
 class Dashboard(StandardApi):
@@ -27,19 +27,28 @@ class Dashboard(StandardApi):
         get user dashboard
         """
         user = self.get_user()
-        s_date, f_date = cf.get_month_date(last_month=True)
+        graph_data = []
+        month, s_date, f_date = cf.get_month_date(dif_month=-2)
+        two_last_month_cost = (get_fuel_cost(user, s_date, f_date) + get_repair_cost(user, s_date, f_date) +
+                               get_service_cost(user, s_date, f_date))
+        graph_data.append({'category': cf.j_months_fa[month - 1], 'value': two_last_month_cost})
+
+        month, s_date, f_date = cf.get_month_date(dif_month=-1)
         last_month_cost = (get_fuel_cost(user, s_date, f_date) + get_repair_cost(user, s_date, f_date) +
                            get_service_cost(user, s_date, f_date))
+        graph_data.append({'category': cf.j_months_fa[month - 1], 'value': last_month_cost})
 
-        s_date, f_date = cf.get_month_date()
+        month, s_date, f_date = cf.get_month_date()
         this_month_cost = (get_fuel_cost(user, s_date, f_date) + get_repair_cost(user, s_date, f_date) +
                            get_service_cost(user, s_date, f_date, reminder_cost=True))
+        graph_data.append({'category': cf.j_months_fa[month - 1], 'value': this_month_cost})
 
         data = {'services': get_latest_services(self.get_user()),
                 'articles': get_latest_articles(self.get_user()),
                 'total_cost': self.get_user().settings.get('services_cost', 0),
                 'last_month_cost': last_month_cost,
-                'this_month_cost': this_month_cost}
+                'this_month_cost': this_month_cost,
+                'graph_data': graph_data}
 
         return self.response_200_custom(data=data)
 

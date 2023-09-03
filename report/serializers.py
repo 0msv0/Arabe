@@ -14,3 +14,7 @@ class PostExcelReportParam(StandardSerializer):
     start_date = CustomIntegerField(required=False, code='9010')
     finish_date = CustomIntegerField(required=False, code='9011')
     type = CustomListField(required=False, code='9012')
+
+
+class PostGraphReportParam(StandardSerializer):
+    start_date = CustomIntegerField(required=False, code='9020')
