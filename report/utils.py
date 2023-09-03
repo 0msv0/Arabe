@@ -134,3 +134,20 @@ def create_report_excel(user, start_date, finish_date, type):
 
     wb.save(response)
     return response
+
+
+def get_graph_data(user, start_data=None):
+    graph_data = []
+    if start_data is None:
+        for i in range(-6, 6):
+            month, s_date, f_date = cf.get_month_date(dif_month=i, start_date=start_data)
+            costs = (get_fuel_cost(user, s_date, f_date) + get_repair_cost(user, s_date, f_date) +
+                     get_service_cost(user, s_date, f_date))
+            graph_data.append({'category': cf.j_months_fa[month - 1], 'value': costs})
+    else:
+        for i in range(0, 12):
+            month, s_date, f_date = cf.get_month_date(dif_month=i, start_date=start_data)
+            costs = (get_fuel_cost(user, s_date, f_date) + get_repair_cost(user, s_date, f_date) +
+                     get_service_cost(user, s_date, f_date))
+            graph_data.append({'category': cf.j_months_fa[month - 1], 'value': costs})
+    return graph_data

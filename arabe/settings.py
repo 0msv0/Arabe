@@ -50,6 +50,14 @@ MILEAGE_REMINDER = 5000
 DATE_REMINDER = 2
 SMS_PRICE = 500
 
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'static'),
+]
+
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.StaticFilesStorage'
+
+
 # Application definition
 
 INSTALLED_APPS = [

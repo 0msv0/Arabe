@@ -50,5 +50,5 @@ def set_latest_article(user, article):
 
 
 def get_latest_articles(user):
-    article = Article.objects.filter(id__in=user.settings.get('latest_articles'))
+    article = Article.objects.filter(id__in=user.settings.get('latest_articles', []))
     return ArticleSerializer(article, many=True).data

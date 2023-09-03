@@ -8,6 +8,21 @@ from django.utils import timezone
 
 
 class CoreFunctions:
+    j_months_fa = [
+        'فروردین',
+        'اردیبهشت',
+        'خرداد',
+        'تیر',
+        'مرداد',
+        'شهریور',
+        'مهر',
+        'آبان',
+        'آذر',
+        'دی',
+        'بهمن',
+        'اسفند',
+    ]
+
     @staticmethod
     def get_absolute_url(url: str) -> str:
         if url.startswith('http'):
@@ -104,20 +119,25 @@ class CoreFunctions:
         return _date
 
     @staticmethod
-    def get_month_date(last_month=False):
+    def get_month_date(dif_month=0, start_date=None):
         j_days_in_month = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 29]
+        if start_date is None:
+            start_date = jdatetime.datetime.now()
 
-        year = jdatetime.datetime.now().year
-        month = jdatetime.datetime.now().month
-        if last_month:
-            if month == 1:
-                month = 13
-                year -= 1
-            month -= 1
+        year = start_date.year
+        month = start_date.month
+
+        month += dif_month
+        if month <= 0:
+            month += 12
+            year -= 1
+        if month >= 13:
+            month -= 12
+            year += 1
 
         s_date = jdatetime.date(year=year, month=month, day=1).togregorian()
         f_date = jdatetime.date(year=year, month=month, day=j_days_in_month[month - 1]).togregorian()
-        return s_date, f_date
+        return month, s_date, f_date
 
 
 class CheckType:
