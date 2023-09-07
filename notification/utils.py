@@ -2,6 +2,7 @@ from django.conf import settings
 
 from common.common import CoreFunctions as cf
 from notification.models import Notification
+from payment.models import Transaction
 
 
 def set_text_variables(service):
@@ -57,7 +58,7 @@ def set_html_text_variables(service):
     if service.reminder_date:
         text += ("<p>"
                  "تاریخ بادآوری سرویس: "
-                 f"{cf.get_persian_date(service.reminder_date,string=True)}</p>")
+                 f"{cf.get_persian_date(service.reminder_date, string=True)}</p>")
 
     if service.reminder_mileage:
         text += ("<p>"
@@ -83,9 +84,13 @@ def send_notification(service):
     if service.send_sms is True:
         if service.user.wallet > settings.SMS_PRICE:
             # TODO: Send SMS
-            pass
             service.user.deduction(settings.SMS_PRICE)
-
+            Transaction.objects.create(
+                type='send_sms',
+                price=settings.SMS_PRICE,
+                user=service.user,
+                settings={'status': '7'}
+            )
 #
 # def call_panel_sms_api(receiver: dict, message: str = None):
 #     api = KavenegarAPI("4E6F484F5A63747455576C612F4667665843634E70556E7630683336514B2F4465594B6864514D6D4843453D")
