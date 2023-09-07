@@ -6,7 +6,11 @@ from dgbankgateways.models import Bank
 
 
 class Transaction(models.Model):
+    TYPES = [('charge_wallet', 'charge_wallet'),
+             ('send_sms', 'send_sms')]
+
     uuid = models.UUIDField(unique=True, default=uuid.uuid4, editable=False, db_index=True)
+    type = models.CharField(max_length=50, choices=TYPES)
     price = models.BigIntegerField()
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

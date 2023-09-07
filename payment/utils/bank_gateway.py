@@ -24,6 +24,7 @@ def go_to_gateway_view(request, price):
         bank_record = bank.ready()
 
         Transaction.objects.create(
+            type='charge_wallet',
             price=price,
             user=request.user,
             payment_history=bank_record,
@@ -49,6 +50,7 @@ def callback_redirect(status: str = 'NOK', transaction_uuid: str = None):
 
 def fake_charge_wallet(request, price):
     tr = Transaction.objects.create(
+        type='charge_wallet',
         price=price,
         user=request.user,
         settings={'status': '1'}
