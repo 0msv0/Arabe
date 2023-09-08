@@ -2,7 +2,7 @@ from rest_framework import status
 
 test_get_successful_profile = [
     {
-        'title': 'successful',
+        'title': 'data',
         'data': {
             'phone': '09129998877',
             'password': 'pass'
@@ -25,27 +25,12 @@ test_get_successful_profile = [
         }
     }
 ]
-# test_post_unsuccessful_with_wrong_inputs = [
-# {
-#     'title': 'unsuccessful with wrong pass',
-#     'data': {
-#         'phone': '09129998877',
-#         'password': 'passwo23423rd'
-#     },
-#     'response': {
-#         '_status_code': status.HTTP_401_UNAUTHORIZED,
-#         '_message': 'کاربری با این شماره و رمز یافت نشد'
-#     }
-# },
-# {
-#     'title': 'unsuccessful with wrong number',
-#     'data': {
-#         'phone': '09129934877',
-#         'password': 'password'
-#     },
-#     'response': {
-#         '_status_code': status.HTTP_401_UNAUTHORIZED,
-#         '_message': 'کاربری با این شماره و رمز یافت نشد'
-#     }
-# }
-# ]
+test_get_unsuccessful_profile = [
+    {
+        'title': 'status & message',
+        'response': {
+            '_status_code': status.HTTP_401_UNAUTHORIZED,
+            '_message': 'unauthorized'
+        }
+    }
+]

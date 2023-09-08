@@ -2,7 +2,7 @@ from rest_framework import status
 
 test_post_successful_login = [
     {
-        'title': 'successful',
+        'title': 'status',
         'data': {
             'phone': '09129998877',
             'password': 'pass'
@@ -14,7 +14,7 @@ test_post_successful_login = [
 ]
 test_post_unsuccessful_with_wrong_inputs = [
     {
-        'title': 'unsuccessful with wrong pass',
+        'title': 'status & message',
         'data': {
             'phone': '09129998877',
             'password': 'passwo23423rd'
@@ -25,7 +25,7 @@ test_post_unsuccessful_with_wrong_inputs = [
         }
     },
     {
-        'title': 'unsuccessful with wrong number',
+        'title': 'status & message',
         'data': {
             'phone': '09129934877',
             'password': 'password'
