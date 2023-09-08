@@ -26,7 +26,7 @@ class Profile(StandardApi):
             user_data = UserSerializer(user).data
 
             try:
-                car = Car.objects.get(user=user)
+                car = Car.objects.filter(user=user).last()
                 car_data = CarSerializer(car).data
             except:
                 car_data = None

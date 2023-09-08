@@ -6,6 +6,7 @@ import sys
 import traceback
 from importlib import import_module
 
+from django.contrib.auth import login, authenticate
 from django.urls import reverse
 from faker import Faker
 from rest_framework.response import Response
@@ -16,21 +17,35 @@ from account.models import User
 
 class StandardTest(APITestCase):
     @staticmethod
-    def create_user(phone: str = '09132223344') -> User:
+    def create_user(phone: str = '09132223344', password: str = 'pass', first_name=None, last_name=None,
+                    random_phone=False) -> User:
         try:
             return User.objects.get(phone=phone)
         except:
             faker_obj = StandardFaker()
-            return User.objects.create(phone=phone,
-                                       password='pass',
-                                       first_name=faker_obj.get_first_name(),
-                                       last_name=faker_obj.get_last_name())
+            if random_phone:
+                phone = faker_obj.get_phone()
+            if not first_name:
+                first_name = faker_obj.get_first_name()
+            if not last_name:
+                last_name = faker_obj.get_last_name()
+
+            user = User.objects.create_user(phone=phone,
+                                            password=password,
+                                            first_name=first_name,
+                                            last_name=last_name)
+            return user
 
     @staticmethod
     def create_admin_user(phone: str = '09132223344') -> User:
         user = StandardTest.create_user(phone)
         user.is_admin = True
         return user
+
+    def login_with_user(self, phone='09132223344', password='pass'):
+        self.create_request_with_response('account:login', method='POST', data={
+            'phone': phone, 'password': password
+        })
 
     @staticmethod
     def create_model_object(object_type, data: dict = {}, num: int = 1) -> any:
@@ -86,7 +101,7 @@ class StandardTest(APITestCase):
         traceback.print_exc()
         print('\n')
 
-    def create_request(self, reverse_url: str, title=None) -> None:
+    def create_request(self, reverse_url: str, title='') -> None:
         # get file name
         calling_frame = inspect.currentframe().f_back
         filename = calling_frame.f_code.co_filename
@@ -112,10 +127,8 @@ class StandardTest(APITestCase):
             print("\033[34mCheck\033[0m", test_case.get('title'), end=' ')
             self.assert_response(response, test_case.get('response'))
 
-    def create_request_with_response(self, reverse_url: str, method: str, data: dict = None,
-                                     print_title: bool = True, title=None) -> Response:
-
-        if print_title:
+    def create_request_with_response(self, reverse_url: str, method: str, data: dict = None, title=None) -> Response:
+        if title is not None:
             print(f"\n\x1b[33mTesting {title}\033[0m", reverse(reverse_url), method)
 
         # create casual request and return response

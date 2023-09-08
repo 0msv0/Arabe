@@ -7,13 +7,12 @@ from core.standard_test import StandardTest, StandardFaker
 class RegisterTest(StandardTest):
     @classmethod
     def setUpTestData(cls):
-        cls.create_admin_user()
-        cls.user = cls.create_user()
+        cls.user = cls.create_user(random_phone=True)
 
     def test_successful_register(self):
         sf = StandardFaker()
         phone = sf.get_phone()
-        otp_res = self.create_request_with_response('account:OTP', 'POST', print_title=False, data={
+        otp_res = self.create_request_with_response('account:OTP', 'POST', data={
             'phone': phone,
             'is_unique_phone': True
         })
@@ -36,7 +35,7 @@ class RegisterTest(StandardTest):
         self.custom_assert_equal(res, res.status_code, status.HTTP_400_BAD_REQUEST, 'status')
 
     def test_unsuccessful_register_with_existing_number_r(self):
-        otp_res = self.create_request_with_response('account:OTP', 'POST', print_title=False, data={
+        otp_res = self.create_request_with_response('account:OTP', 'POST', data={
             'phone': self.user.phone,
         })
         res = self.create_request_with_response('account:register', 'POST', data={
@@ -51,7 +50,7 @@ class RegisterTest(StandardTest):
     def test_unsuccessful_register_with_wrong_otp(self):
         sf = StandardFaker()
         phone = sf.get_phone()
-        otp_res = self.create_request_with_response('account:OTP', 'POST', print_title=False, data={
+        otp_res = self.create_request_with_response('account:OTP', 'POST', data={
             'phone': phone,
             'is_unique_phone': True
         })
@@ -67,7 +66,7 @@ class RegisterTest(StandardTest):
     def test_unsuccessful_register_with_weak_password(self):
         sf = StandardFaker()
         phone = sf.get_phone()
-        otp_res = self.create_request_with_response('account:OTP', 'POST', print_title=False, data={
+        otp_res = self.create_request_with_response('account:OTP', 'POST', data={
             'phone': phone,
             'is_unique_phone': True
         })
