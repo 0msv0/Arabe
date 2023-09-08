@@ -18,7 +18,7 @@ class PaymentHistorySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Bank
-        fields = ['status', 'tracking_code', 'amount', 'created_at', 'type']
+        fields = ['status', 'tracking_code', 'amount', 'created_at']
 
 
 class TransactionSerializer(serializers.ModelSerializer):
@@ -48,7 +48,7 @@ class TransactionSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Transaction
-        fields = ['uuid', 'price', 'created_at', 'user', 'payment_history', 'status', 'message']
+        fields = ['uuid', 'price', 'created_at', 'user', 'payment_history', 'status', 'message', 'type']
 
 
 class PaymentPostParam(StandardSerializer):

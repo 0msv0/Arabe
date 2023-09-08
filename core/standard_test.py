@@ -1,36 +1,35 @@
 import inspect
 import os
 import random
+import string
+import sys
 import traceback
 from importlib import import_module
 
-from django.contrib.auth.models import User
 from django.urls import reverse
 from faker import Faker
 from rest_framework.response import Response
 from rest_framework.test import APITestCase
 
+from account.models import User
+
 
 class StandardTest(APITestCase):
     @staticmethod
-    def create_user(phone: str = '09012223344') -> User:
-        # TODO: FIX THIS WITH REAL USER MODEL
-        # get user with phone. if user not exist, create it with fake data
+    def create_user(phone: str = '09132223344') -> User:
         try:
-            return User.objects.get(username=phone)
+            return User.objects.get(phone=phone)
         except:
             faker_obj = StandardFaker()
-            return User.objects.create(username=phone,
+            return User.objects.create(phone=phone,
                                        password='pass',
                                        first_name=faker_obj.get_first_name(),
-                                       last_name=faker_obj.get_last_name(),
-                                       email=faker_obj.get_email())
+                                       last_name=faker_obj.get_last_name())
 
     @staticmethod
-    def create_admin_user(phone: str = '09023334455') -> User:
-        # TODO: FIX THIS WITH REAL USER MODEL
+    def create_admin_user(phone: str = '09132223344') -> User:
         user = StandardTest.create_user(phone)
-        user.is_superuser = True
+        user.is_admin = True
         return user
 
     @staticmethod
@@ -114,10 +113,11 @@ class StandardTest(APITestCase):
             self.assert_response(response, test_case.get('response'))
 
     def create_request_with_response(self, reverse_url: str, method: str, data: dict = None,
-                                     print_title: bool = True) -> Response:
+                                     print_title: bool = True, title=None) -> Response:
 
         if print_title:
-            print("\n\x1b[33mTesting\033[0m", reverse(reverse_url), method)
+            print(f"\n\x1b[33mTesting {title}\033[0m", reverse(reverse_url), method)
+
         # create casual request and return response
         METHOD = {
             'GET': self.client.get,
@@ -151,7 +151,10 @@ class StandardFaker:
         return self.faker.name().split()[1]
 
     def get_phone(self) -> str:
-        return "09" + str(random.randint(8 ** 9, 8 ** 10 - 1))
+        phone = '09'
+        for _ in range(9):
+            phone += random.choice(string.digits)
+        return phone
 
     def get_text(self) -> str:
         return self.faker.text()
