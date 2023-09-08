@@ -86,7 +86,7 @@ class StandardTest(APITestCase):
         traceback.print_exc()
         print('\n')
 
-    def create_request(self, reverse_url: str) -> None:
+    def create_request(self, reverse_url: str, title=None) -> None:
         # get file name
         calling_frame = inspect.currentframe().f_back
         filename = calling_frame.f_code.co_filename
@@ -105,7 +105,7 @@ class StandardTest(APITestCase):
         }
 
         # send request for each test case and assert response
-        print("\n\x1b[33mTesting\033[0m", reverse(reverse_url), method)
+        print(f"\n\x1b[33mTesting {title}\033[0m", reverse(reverse_url), method)
         for test_case in self.get_test_cases(filename, function_name):
             response = METHOD.get(method.upper())(
                 reverse(reverse_url), test_case.get('data'))
