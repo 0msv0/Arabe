@@ -26,6 +26,12 @@ SECRET_KEY = 'django-insecure-mxlw%ewpv1wsy^f5bvn88c0t&%=^yp*ssqoc*@4-enaa#2rmfq
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
+MILEAGE_REMINDER = 1000
+DATE_REMINDER = 2
+SMS_PRICE = 500
+SERVER_MODE = 'local'
+FAKE_SMS = True
+PASSWORD_LENGTH = 6
 
 INTERNAL_IPS = [
     '127.0.0.1'
@@ -41,14 +47,8 @@ CORS_ALLOW_HEADERS = ['*']
 CORS_ALLOW_ALL_ORIGINS = True
 
 ALLOWED_HOSTS = ['*']
-SERVER_MODE = 'local'
-FAKE_SMS = True
-PASSWORD_LENGTH = 6
 HOST_NAME = '127.0.0.1:8000'
 SSL_ENABLED = False
-MILEAGE_REMINDER = 5000
-DATE_REMINDER = 2
-SMS_PRICE = 500
 
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static'),
@@ -56,7 +56,6 @@ STATICFILES_DIRS = [
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.StaticFilesStorage'
-
 
 # Application definition
 
@@ -92,13 +91,12 @@ MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
-    # 'django.middleware.csrf.CsrfViewMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'log.middleware.django_log.LogRequestMiddleware',
-    'log.middleware.enable_db_access_log.EnableDBAccessLogMiddleware',  # try to keep this as last middleware...
+    'log.middleware.enable_db_access_log.EnableDBAccessLogMiddleware',
 
 ]
 
