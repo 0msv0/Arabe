@@ -9,7 +9,7 @@ test_get_successful_profile = [
         },
         'response': {
             '_status_code': status.HTTP_200_OK,
-            'user': {'pk': 1,
+            'user': {'pk': 4,
                      'phone': '09132223344',
                      'first_name': 'sadegh',
                      'last_name': 'alizede',

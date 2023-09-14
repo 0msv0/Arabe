@@ -11,8 +11,6 @@ def create_article(user, params):
     try:
         article = Article.objects.create(
             title=params.get('title'),
-            created_by=user.pk,
-            updated_by=user.pk,
             text=params.get('text'),
             banner=params.get('banner'),
             is_active=params.get('is_active', False),

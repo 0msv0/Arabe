@@ -37,9 +37,10 @@ class StandardTest(APITestCase):
             return user
 
     @staticmethod
-    def create_admin_user(phone: str = '09132223344') -> User:
-        user = StandardTest.create_user(phone)
+    def create_admin_user(phone: str = '09132223344', first_name=None, last_name=None) -> User:
+        user = StandardTest.create_user(phone, first_name=first_name, last_name=last_name)
         user.is_admin = True
+        user.save()
         return user
 
     def login_with_user(self, phone='09132223344', password='pass'):

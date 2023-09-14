@@ -9,7 +9,6 @@ class ProfileTest(StandardTest):
     @classmethod
     def setUpTestData(cls):
         cls.user = cls.create_user(first_name='sadegh', last_name='alizede')
-        cls.car = cls.create_model_object('car:Car', data={'user': cls.user})
 
     def test_get_successful_profile(self):
         self.login_with_user(self.user.phone, password='pass')
@@ -36,7 +35,7 @@ class ProfileTest(StandardTest):
         self.custom_assert_equal(res, user.last_name, 'azizi', 'last_name')
         self.custom_assert_equal(res, user.location, 'yazd', 'location')
 
-        car = Car.objects.filter(user=user).last()
+        car = Car.objects.gte(user=user)
         self.custom_assert_equal(res, car.model, 'L90', 'model')
         self.custom_assert_equal(res, car.tag, 'iran 2', 'tag')
 
