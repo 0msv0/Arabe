@@ -23,7 +23,7 @@ class FuelTest(StandardTest):
         }, title='successful create fuel')
 
         self.custom_assert_equal(res, res.status_code, status.HTTP_200_OK, 'status')
-        fuel = Fuel.objects.get(pk=self.fuel[0].pk)
+        fuel = Fuel.objects.get(pk=6)
         self.custom_assert_equal(res, fuel.user, self.user, 'user')
         self.custom_assert_equal(res, fuel.cost, 50000, 'cost')
         self.custom_assert_equal(res, fuel.last_mileage, 50000, 'last mileage')
@@ -88,7 +88,7 @@ class FuelTest(StandardTest):
             'cost': 1000,
             'last_mileage': 60000,
             'fuel_liter': 20
-        }, title='successful put fuel')
+        }, title='unsuccessful put fuel without login')
         self.custom_assert_equal(res, res.status_code, status.HTTP_401_UNAUTHORIZED, 'status')
 
     # delete

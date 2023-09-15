@@ -2,11 +2,9 @@ import inspect
 import os
 import random
 import string
-import sys
 import traceback
 from importlib import import_module
 
-from django.contrib.auth import login, authenticate
 from django.urls import reverse
 from faker import Faker
 from rest_framework.response import Response
@@ -17,7 +15,7 @@ from account.models import User
 
 class StandardTest(APITestCase):
     @staticmethod
-    def create_user(phone: str = '09132223344', password: str = 'pass', first_name=None, last_name=None,
+    def create_user(phone: str = '09132225544', password: str = 'pass', first_name=None, last_name=None,
                     random_phone=False) -> User:
         try:
             return User.objects.get(phone=phone)

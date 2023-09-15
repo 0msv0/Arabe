@@ -2,7 +2,6 @@ from rest_framework import status
 
 from car.models import Car
 from core.standard_test import StandardTest
-from fuel.models import Fuel
 from repair.models import Repair
 
 
@@ -24,7 +23,7 @@ class RepairTest(StandardTest):
         }, title='successful create repair')
 
         self.custom_assert_equal(res, res.status_code, status.HTTP_200_OK, 'status')
-        repair = Repair.objects.get(pk=self.repair[0].pk)
+        repair = Repair.objects.get(pk=6)
         self.custom_assert_equal(res, repair.title, 'test title', 'title')
         self.custom_assert_equal(res, repair.user, self.user, 'user')
         self.custom_assert_equal(res, repair.cost, 50000, 'cost')
@@ -88,7 +87,7 @@ class RepairTest(StandardTest):
             'uuid': self.repair[0].uuid,
             'cost': 1000,
             'last_mileage': 60000,
-        }, title='successful put fuel')
+        }, title='unsuccessful put repair without login')
         self.custom_assert_equal(res, res.status_code, status.HTTP_401_UNAUTHORIZED, 'status')
 
     # delete
@@ -113,7 +112,7 @@ class RepairTest(StandardTest):
         self.custom_assert_equal(res, len(res.data.get('data')), 1, 'data')
 
     def test_get_unsuccessful_repair_list_without_login(self):
-        res = self.create_request_with_response('repair:repair_list', method='GET', title='successful get repair list')
+        res = self.create_request_with_response('repair:repair_list', method='GET', title='unsuccessful get repair list without login')
         self.custom_assert_equal(res, res.status_code, status.HTTP_401_UNAUTHORIZED, 'status')
 
     # report
