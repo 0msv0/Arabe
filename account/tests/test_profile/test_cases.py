@@ -9,8 +9,8 @@ test_get_successful_profile = [
         },
         'response': {
             '_status_code': status.HTTP_200_OK,
-            'user': {'pk': 4,
-                     'phone': '09132223344',
+            'user': {'pk': 5,
+                     'phone': '09132225544',
                      'first_name': 'sadegh',
                      'last_name': 'alizede',
                      'avatar': 'http://127.0.0.1:8000/static/base/img/default-user-avatar.png',
@@ -19,9 +19,7 @@ test_get_successful_profile = [
                      'location': None,
                      'user_services': None,
                      'sms_count': 0},
-            'car': {'tag': 'iran 0',
-                    'model': 'bla bla bla bla',
-                    'mileage': 10000}
+            'car': {'tag': None, 'model': None, 'mileage': 0}
         }
     }
 ]

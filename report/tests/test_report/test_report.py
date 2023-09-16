@@ -76,7 +76,7 @@ class ReportTest(StandardTest):
     def test_get_successful_cost_report_with_type_and_name(self):
         self.login_with_user(self.user.phone)
         res = self.create_request_with_response('report:cost_report', method='GET',
-                                                data={'filter_type': 'service', 'filter_name': 'title 0'},
+                                                data={'filter_type': 'service', 'filter_name': 'title 3'},
                                                 title='successful get cost reports with type and name filter')
         self.custom_assert_equal(res, res.status_code, status.HTTP_200_OK, 'status')
         self.custom_assert_equal(res, res.data.get('data'), {'service_cost': 100000}, 'data')

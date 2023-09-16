@@ -20,7 +20,7 @@ class ServiceTypeTest(StandardTest):
         }, title='successful create service type')
 
         self.custom_assert_equal(res, res.status_code, status.HTTP_200_OK, 'status')
-        service = ServiceType.objects.get(pk=7)
+        service = ServiceType.objects.get(pk=12)
         self.custom_assert_equal(res, service.name, 'test name', 'name')
         self.custom_assert_equal(res, service.translate, 'تست', 'translate')
 
@@ -50,8 +50,7 @@ class ServiceTypeTest(StandardTest):
             'translate': 'ادیت تست',
         }, title='successful put service type')
         self.custom_assert_equal(res, res.status_code, status.HTTP_200_OK, 'status')
-
-        service_type = ServiceType.objects.get(pk=2)
+        service_type = ServiceType.objects.get(pk=7)
         self.custom_assert_equal(res, service_type.name, 'test edited name', 'name')
         self.custom_assert_equal(res, service_type.translate, 'ادیت تست', 'translate')
 
@@ -111,12 +110,13 @@ class ServiceTypeTest(StandardTest):
     def test_post_successful_user_service_type(self):
         self.login_with_user(self.user.phone)
         res = self.create_request_with_response('service:user_service_types', method='POST',
-                                                title='successful post user service type', data={'services': [2, 3, 4]})
+                                                title='successful post user service type',
+                                                data={'services': [9, 10, 11]})
         self.custom_assert_equal(res, res.status_code, status.HTTP_200_OK, 'status')
 
         res = self.create_request_with_response('account:profile', method='GET')
         self.custom_assert_equal(res, res.status_code, status.HTTP_200_OK, 'profile status')
-        self.custom_assert_equal(res, res.data.get('data').get('user').get('user_services'), [2, 3, 4], 'services')
+        self.custom_assert_equal(res, res.data.get('data').get('user').get('user_services'), [9, 10, 11], 'services')
 
     def test_post_unsuccessful_user_service_type_with_wrong_id(self):
         self.login_with_user(self.admin.phone)

@@ -92,6 +92,7 @@ class StandardTest(APITestCase):
             print("\033[32mDone\033[0m")
         except:
             self.print_traceback(res)
+            raise
 
     @staticmethod
     def print_traceback(res: Response) -> None:

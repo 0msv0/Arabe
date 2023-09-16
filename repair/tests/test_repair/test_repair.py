@@ -23,10 +23,10 @@ class RepairTest(StandardTest):
         }, title='successful create repair')
 
         self.custom_assert_equal(res, res.status_code, status.HTTP_200_OK, 'status')
-        repair = Repair.objects.get(pk=6)
+        repair = Repair.objects.get(pk=8)
         self.custom_assert_equal(res, repair.title, 'test title', 'title')
         self.custom_assert_equal(res, repair.user, self.user, 'user')
-        self.custom_assert_equal(res, repair.cost, 50000, 'cost')
+        self.custom_assert_equal(res, repair.cost, 5000, 'cost')
         self.custom_assert_equal(res, repair.last_mileage, 50000, 'last mileage')
 
         car = Car.objects.get(user=self.user)
@@ -73,7 +73,7 @@ class RepairTest(StandardTest):
         }, title='successful put repair')
         self.custom_assert_equal(res, res.status_code, status.HTTP_200_OK, 'status')
 
-        repair = Repair.objects.get(pk=1)
+        repair = Repair.objects.get(pk=3)
         self.custom_assert_equal(res, repair.title, 'test edited title', 'title')
         self.custom_assert_equal(res, repair.user, self.user, 'user')
         self.custom_assert_equal(res, repair.cost, 1000, 'cost')

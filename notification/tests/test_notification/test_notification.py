@@ -41,7 +41,7 @@ class NotificationTest(StandardTest):
         self.custom_assert_equal(res, res.status_code, status.HTTP_200_OK, 'status')
         data = res.data.get('data')
         self.custom_assert_equal(res, data.get('uuid'), uuid, 'uuid')
-        self.custom_assert_equal(res, data.get('receiver'), 1, 'receiver')
+        self.custom_assert_equal(res, data.get('receiver'), 15, 'receiver')
         self.custom_assert_equal(res, data.get('send_sms'), True, 'send_sms')
         self.custom_assert_equal(res, data.get('service').get('cost'), 50000, 'cost')
         self.custom_assert_equal(res, data.get('service').get('last_mileage'), 50000, 'last_mileage')

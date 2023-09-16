@@ -26,11 +26,11 @@ class ServiceTest(StandardTest):
             'reminder_date': 1694532215000,
             'reminder_mileage': 60000,
             'send_sms': True,
-            'type_id': 1
+            'type_id': 6
         }, title='successful create service')
 
         self.custom_assert_equal(res, res.status_code, status.HTTP_200_OK, 'status')
-        service = Service.objects.get(pk=6)
+        service = Service.objects.get(pk=15)
         self.custom_assert_equal(res, service.title, 'test title', 'title')
         self.custom_assert_equal(res, service.send_sms, True, 'send sms')
         self.custom_assert_equal(res, service.sent_notif, False, 'sent notif')
@@ -66,7 +66,7 @@ class ServiceTest(StandardTest):
         self.custom_assert_equal(res, res.status_code, status.HTTP_200_OK, 'status')
         excepted = {'uuid': str(self.service[0].uuid),
                     'title': 'test title',
-                    'type': OrderedDict([('id', 1), ('name', 'title 0'), ('translate', 'تعویض روغن موتور')]),
+                    'type': OrderedDict([('id', 6), ('name', 'title 5'), ('translate', 'تعویض روغن موتور')]),
                     'send_sms': True,
                     'cost': 50000,
                     'last_mileage': 50000,
@@ -93,7 +93,7 @@ class ServiceTest(StandardTest):
         }, title='successful put service')
         self.custom_assert_equal(res, res.status_code, status.HTTP_200_OK, 'status')
 
-        service = Service.objects.get(pk=1)
+        service = Service.objects.get(pk=10)
         self.custom_assert_equal(res, service.title, 'test edited title', 'title')
         self.custom_assert_equal(res, service.user, self.user, 'user')
         self.custom_assert_equal(res, service.cost, 1000, 'cost')

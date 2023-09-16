@@ -35,7 +35,7 @@ class ProfileTest(StandardTest):
         self.custom_assert_equal(res, user.last_name, 'azizi', 'last_name')
         self.custom_assert_equal(res, user.location, 'yazd', 'location')
 
-        car = Car.objects.gte(user=user)
+        car = Car.objects.get(user=user)
         self.custom_assert_equal(res, car.model, 'L90', 'model')
         self.custom_assert_equal(res, car.tag, 'iran 2', 'tag')
 
