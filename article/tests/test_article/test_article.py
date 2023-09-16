@@ -19,7 +19,7 @@ class ArticleTest(StandardTest):
                                                 title='successful post article')
         self.custom_assert_equal(res, res.status_code, status.HTTP_200_OK, 'status')
 
-        article = Article.objects.get(id=2)
+        article = Article.objects.get(id=3)
         self.custom_assert_equal(res, article.title, 'test title', 'title')
         self.custom_assert_equal(res, article.text, 'test text', 'text')
         self.custom_assert_equal(res, article.is_active, True, 'is_active')
@@ -43,7 +43,7 @@ class ArticleTest(StandardTest):
                                                 title='successful get article')
         self.custom_assert_equal(res, res.status_code, status.HTTP_200_OK, 'status')
         excepted = {'uuid': str(self.article[0].uuid),
-                    'title': 'title 0',
+                    'title': 'title 1',
                     'text': 'bla bla bla bla',
                     'banner': 'http://127.0.0.1:8000/static/base/img/default-article.gif',
                     'is_active': True,

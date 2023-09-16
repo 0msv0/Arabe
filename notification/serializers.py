@@ -14,7 +14,7 @@ class NotificationSerializer(serializers.ModelSerializer):
         return cf.get_timestamp(obj.created_at)
 
     def get_html_text(self, obj):
-        return obj.setting.get('html_text')
+        return obj.settings.get('html_text')
 
     class Meta:
         model = Notification

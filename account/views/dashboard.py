@@ -69,6 +69,5 @@ class AdminDashboard(StandardApi):
         transactions = Transaction.objects.filter(settings__status='7')
         data = {'services_count': Service.objects.all().count(),
                 'user_count': User.objects.all().count(),
-                'total_transaction': transactions.aggregate(Sum('price'))['price__sum']},
-
+                'total_transaction': transactions.aggregate(Sum('price'))['price__sum']}
         return self.response_200_custom(data=data)

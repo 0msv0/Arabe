@@ -8,11 +8,11 @@ test_get_successful_user_list = [
         'response': {
             '_status_code': status.HTTP_200_OK,
             '_data': [
-                OrderedDict([('pk', 3), ('phone', '09133334455'), ('first_name', 'ali'), ('last_name', 'mohammadi'),
+                OrderedDict([('pk', 10), ('phone', '09133334455'), ('first_name', 'ali'), ('last_name', 'mohammadi'),
                              ('avatar', 'http://127.0.0.1:8000/static/base/img/default-user-avatar.png')]),
-                OrderedDict([('pk', 2), ('phone', '09132223344'), ('first_name', 'sadegh'), ('last_name', 'alizede'),
+                OrderedDict([('pk', 9), ('phone', '09132223344'), ('first_name', 'sadegh'), ('last_name', 'alizede'),
                              ('avatar', 'http://127.0.0.1:8000/static/base/img/default-user-avatar.png')]),
-                OrderedDict([('pk', 1), ('phone', '09131112233'), ('first_name', 'hasan'), ('last_name', 'naghibi'),
+                OrderedDict([('pk', 8), ('phone', '09131112233'), ('first_name', 'hasan'), ('last_name', 'naghibi'),
                              ('avatar', 'http://127.0.0.1:8000/static/base/img/default-user-avatar.png')])]
         }
     }
@@ -22,12 +22,12 @@ test_get_successful_user_info = [
     {
         'title': 'status & data',
         'data': {
-            'pk': 2
+            'pk': 9
         },
         'response': {
             '_status_code': status.HTTP_200_OK,
             '_data': [OrderedDict(
-                [('pk', 2), ('phone', '09132223344'), ('first_name', 'sadegh'), ('last_name', 'alizede'),
+                [('pk', 9), ('phone', '09132223344'), ('first_name', 'sadegh'), ('last_name', 'alizede'),
                  ('avatar', 'http://127.0.0.1:8000/static/base/img/default-user-avatar.png'), ('wallet', 0),
                  ('is_admin', False), ('location', None), ('user_services', None), ('sms_count', 0)])]
         }
@@ -41,7 +41,7 @@ test_get_successful_search_user_list = [
         'response': {
             '_status_code': status.HTTP_200_OK,
             '_data': [
-                OrderedDict([('pk', 1), ('phone', '09131112233'), ('first_name', 'hasan'), ('last_name', 'naghibi'),
+                OrderedDict([('pk', 8), ('phone', '09131112233'), ('first_name', 'hasan'), ('last_name', 'naghibi'),
                              ('avatar', 'http://127.0.0.1:8000/static/base/img/default-user-avatar.png')])]
         }
     }
