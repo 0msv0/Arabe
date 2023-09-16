@@ -1,8 +1,13 @@
-from django.conf import settings
+import datetime
 
+from django.conf import settings
+from django.utils import timezone
+
+from car.models import Car
 from common.common import CoreFunctions as cf
 from notification.models import Notification
 from payment.models import Transaction
+from service.models import Service
 
 
 def set_text_variables(service):
@@ -91,6 +96,8 @@ def send_notification(service):
                 user=service.user,
                 settings={'status': '7'}
             )
+
+
 #
 # def call_panel_sms_api(receiver: dict, message: str = None):
 #     api = KavenegarAPI("4E6F484F5A63747455576C612F4667665843634E70556E7630683336514B2F4465594B6864514D6D4843453D")
@@ -105,3 +112,20 @@ def send_notification(service):
 #         # log_info(msg=response)
 #     except Exception as e:
 #         pass
+
+
+def test_only_check_notifications():
+    target_date = timezone.now() + datetime.timedelta(days=settings.DATE_REMINDER)
+
+    date_services = Service.objects.filter(sent_notif=False, reminder_date__lte=target_date)
+    mileage_services = Service.objects.filter(sent_notif=False, reminder_mileage__isnull=False)
+
+    reminder = set()
+    for mileage_service in mileage_services:
+        last_mileage = Car.objects.get(user=mileage_service.user).mileage
+        if mileage_service.reminder_mileage < last_mileage + settings.MILEAGE_REMINDER:
+            reminder.add(mileage_service)
+    reminder.update(date_services)
+
+    for rem in reminder:
+        send_notification(rem)
