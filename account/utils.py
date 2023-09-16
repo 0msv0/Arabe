@@ -49,7 +49,7 @@ def edit_profile(user, params, request):
 
     if params.get('new_password'):
         if not params.get('previous_password'):
-            return False
+            return False, 'رمز وارد شده صحیح نیست'
         matchcheck = db_check_password(params.get('previous_password'), user.password)
         if not matchcheck:
             return False, 'رمز وارد شده صحیح نیست'

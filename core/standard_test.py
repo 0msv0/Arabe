@@ -1,37 +1,52 @@
 import inspect
 import os
 import random
+import string
+import sys
 import traceback
 from importlib import import_module
 
-from django.contrib.auth.models import User
+from django.contrib.auth import login, authenticate
 from django.urls import reverse
 from faker import Faker
 from rest_framework.response import Response
 from rest_framework.test import APITestCase
 
+from account.models import User
+
 
 class StandardTest(APITestCase):
     @staticmethod
-    def create_user(phone: str = '09012223344') -> User:
-        # TODO: FIX THIS WITH REAL USER MODEL
-        # get user with phone. if user not exist, create it with fake data
+    def create_user(phone: str = '09132223344', password: str = 'pass', first_name=None, last_name=None,
+                    random_phone=False) -> User:
         try:
-            return User.objects.get(username=phone)
+            return User.objects.get(phone=phone)
         except:
             faker_obj = StandardFaker()
-            return User.objects.create(username=phone,
-                                       password='pass',
-                                       first_name=faker_obj.get_first_name(),
-                                       last_name=faker_obj.get_last_name(),
-                                       email=faker_obj.get_email())
+            if random_phone:
+                phone = faker_obj.get_phone()
+            if not first_name:
+                first_name = faker_obj.get_first_name()
+            if not last_name:
+                last_name = faker_obj.get_last_name()
+
+            user = User.objects.create_user(phone=phone,
+                                            password=password,
+                                            first_name=first_name,
+                                            last_name=last_name)
+            return user
 
     @staticmethod
-    def create_admin_user(phone: str = '09023334455') -> User:
-        # TODO: FIX THIS WITH REAL USER MODEL
-        user = StandardTest.create_user(phone)
-        user.is_superuser = True
+    def create_admin_user(phone: str = '09132223344', first_name=None, last_name=None) -> User:
+        user = StandardTest.create_user(phone, first_name=first_name, last_name=last_name)
+        user.is_admin = True
+        user.save()
         return user
+
+    def login_with_user(self, phone='09132223344', password='pass'):
+        self.create_request_with_response('account:login', method='POST', data={
+            'phone': phone, 'password': password
+        })
 
     @staticmethod
     def create_model_object(object_type, data: dict = {}, num: int = 1) -> any:
@@ -87,7 +102,7 @@ class StandardTest(APITestCase):
         traceback.print_exc()
         print('\n')
 
-    def create_request(self, reverse_url: str) -> None:
+    def create_request(self, reverse_url: str, title='') -> None:
         # get file name
         calling_frame = inspect.currentframe().f_back
         filename = calling_frame.f_code.co_filename
@@ -106,18 +121,17 @@ class StandardTest(APITestCase):
         }
 
         # send request for each test case and assert response
-        print("\n\x1b[33mTesting\033[0m", reverse(reverse_url), method)
+        print(f"\n\x1b[33mTesting {title}\033[0m", reverse(reverse_url), method)
         for test_case in self.get_test_cases(filename, function_name):
             response = METHOD.get(method.upper())(
                 reverse(reverse_url), test_case.get('data'))
             print("\033[34mCheck\033[0m", test_case.get('title'), end=' ')
             self.assert_response(response, test_case.get('response'))
 
-    def create_request_with_response(self, reverse_url: str, method: str, data: dict = None,
-                                     print_title: bool = True) -> Response:
+    def create_request_with_response(self, reverse_url: str, method: str, data: dict = None, title=None) -> Response:
+        if title is not None:
+            print(f"\n\x1b[33mTesting {title}\033[0m", reverse(reverse_url), method)
 
-        if print_title:
-            print("\n\x1b[33mTesting\033[0m", reverse(reverse_url), method)
         # create casual request and return response
         METHOD = {
             'GET': self.client.get,
@@ -151,7 +165,10 @@ class StandardFaker:
         return self.faker.name().split()[1]
 
     def get_phone(self) -> str:
-        return "09" + str(random.randint(8 ** 9, 8 ** 10 - 1))
+        phone = '09'
+        for _ in range(9):
+            phone += random.choice(string.digits)
+        return phone
 
     def get_text(self) -> str:
         return self.faker.text()

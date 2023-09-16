@@ -34,7 +34,6 @@ class Profile(StandardApi):
             return self.response_200_custom(data={'user': user_data, 'car': car_data})
 
         except Exception as e:
-            print(e)
             self.log_error(identifier='err1200', msg=str(e), stack_info=True)
             return self.response_400(message="درخواست شما با مشکلی رو به رو شده است")
 

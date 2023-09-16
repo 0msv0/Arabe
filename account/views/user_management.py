@@ -37,8 +37,7 @@ class UserInfo(StandardApi):
 
             if search_text:
                 users = users.annotate(full_name=Concat('first_name', V(' '), 'last_name')). \
-                    filter(Q(full_name__icontains=search_text) | Q(email__icontains=search_text) | Q(
-                    phone__icontains=search_text))
+                    filter(Q(full_name__icontains=search_text) | Q(phone__icontains=search_text))
 
             # sort users
             if order_by:
