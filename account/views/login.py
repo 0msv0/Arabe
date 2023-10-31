@@ -85,7 +85,7 @@ class Login(RateLimit):
             self._status_code = 401
 
         if self._status_code == 200:
-            return self.response_200_custom(data=self._data, message="خوش آمدید")
+            return self.response_200_custom(data=self.request.session._get_or_create_session_key() ,message="خوش آمدید")
         elif self._status_code == 401:
             return self.response_401(data=self._data, message=self._message)
         else:
@@ -118,9 +118,12 @@ class Login(RateLimit):
 
             if self._method == 'otp':
                 self.otp_login()
+                self.data = request.session.session_key
+
                 return self.get_custom_response()
             elif self._method == 'normal':
                 self.normal_login(request)
+                self.data = request.session.session_key
                 return self.get_custom_response()
         except Exception as e:
             self.log_error(identifier='err1004', msg=str(e), stack_info=True)
