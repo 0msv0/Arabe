@@ -40,12 +40,25 @@ INTERNAL_IPS = [
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
 ]
-CONN_MAX_AGE = None
+# CONN_MAX_AGE = None
+# Allow specific methods in the CORS request.
+CORS_ALLOW_METHODS = [
+    'DELETE',
+    'GET',
+    'OPTIONS',
+    'PATCH',
+    'POST',
+    'PUT',
+]
 
+# Set the maximum age of the CORS options request cache.
+CORS_PREFLIGHT_MAX_AGE = 86400  # 24 hours
 # CORS_ALLOW_HEADERS = ['*']
 CORS_ALLOW_HEADERS = list(default_headers) + [
     "content-type",
 ]
+CORS_ALLOW_CREDENTIALS = True
+
 # CORS_ALLOW_ALL_ORIGINS = True
 
 ALLOWED_HOSTS = ['*']
