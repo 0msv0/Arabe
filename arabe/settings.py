@@ -42,9 +42,11 @@ CORS_ALLOWED_ORIGINS = [
 ]
 CONN_MAX_AGE = None
 
-CORS_ALLOW_HEADERS = ['*']
-
-CORS_ALLOW_ALL_ORIGINS = True
+# CORS_ALLOW_HEADERS = ['*']
+CORS_ALLOW_HEADERS = list(default_headers) + [
+    "content-type",
+]
+# CORS_ALLOW_ALL_ORIGINS = True
 
 ALLOWED_HOSTS = ['*']
 HOST_NAME = '127.0.0.1:8000'
