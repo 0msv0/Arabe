@@ -5,6 +5,7 @@ from django.core.cache import cache
 from django.utils.crypto import get_random_string
 from drf_yasg.utils import swagger_auto_schema
 from django.contrib.auth import authenticate, login, logout
+from rest_framework_simplejwt.tokens import RefreshToken
 
 from account.models import User
 from account.serializers import LoginGetParam
@@ -23,6 +24,15 @@ class Login(RateLimit):
         self._phone = None
         self._password = None
         self._method = None
+
+    def set_token(self, user):
+        token = RefreshToken.for_user(user)
+        self._data = {
+            "refresh": str(token),
+            "access": str(token.access_token),
+        }
+        self.log_info(identifier='info1009', msg='create jwt token')
+        self._status_code = 200
 
     def otp_login(self) -> bool:
         otp = cache.get(RedisKeys.OTP(self._phone))
@@ -45,7 +55,8 @@ class Login(RateLimit):
                     user.settings['otp_register'] = True
                 self.add_login_counter(user)
                 user.save()
-                login(self._request, user)
+                # login(self._request, user)
+                self.set_token(user)
                 self._status_code = 200
                 return True
             else:
@@ -62,7 +73,8 @@ class Login(RateLimit):
     def normal_login(self, request) -> bool:
         user = authenticate(username=self._phone, password=self._password)
         if user:
-            login(request, user)
+            # login(request, user)
+            self.set_token(user)
             self._status_code = 200
             self.add_login_counter(user)
             user.save()
@@ -85,7 +97,7 @@ class Login(RateLimit):
             self._status_code = 401
 
         if self._status_code == 200:
-            return self.response_200_custom(data=self.request.session._get_or_create_session_key() ,message="خوش آمدید")
+            return self.response_200_custom(data=self._data, message="خوش آمدید")
         elif self._status_code == 401:
             return self.response_401(data=self._data, message=self._message)
         else:
@@ -118,12 +130,9 @@ class Login(RateLimit):
 
             if self._method == 'otp':
                 self.otp_login()
-                self.data = request.session.session_key
-
                 return self.get_custom_response()
             elif self._method == 'normal':
                 self.normal_login(request)
-                self.data = request.session.session_key
                 return self.get_custom_response()
         except Exception as e:
             self.log_error(identifier='err1004', msg=str(e), stack_info=True)

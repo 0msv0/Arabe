@@ -38,8 +38,7 @@ class Register(RateLimit):
 
     def get_custom_response(self):
         if self._status_code == 200:
-            return self.response_200_custom(data=self.request.session._get_or_create_session_key(),
-                                            message="ثبت نام با موفقیت انجام شد")
+            return self.response_200_custom(message="ثبت نام با موفقیت انجام شد")
         if self._status_code == 400:
             return self.response_400(message=self._data)
 
@@ -65,7 +64,8 @@ class Register(RateLimit):
             self._status_code = 400
             self.log_warning(identifier='err1304', msg='create user field')
             return False
-        login(self.request, self._user)
+        # self.set_token(user)
+        # login(self.request, self._user)
         return True
 
     @swagger_auto_schema(
