@@ -4,6 +4,7 @@ from django.conf import settings
 from django.contrib.auth import login
 from django.core.cache import cache
 from drf_yasg.utils import swagger_auto_schema
+from rest_framework_simplejwt.tokens import RefreshToken
 
 from account.serializers import RegisterGetParam, User
 from account.utils import is_valid_phone, check_password
@@ -16,6 +17,15 @@ class Register(RateLimit):
     def __init__(self, **kwargs: any):
         super().__init__(**kwargs)
         self._user = None
+
+    def set_token(self, user):
+        token = RefreshToken.for_user(user)
+        self._data = {
+            "refresh": str(token),
+            "access": str(token.access_token),
+        }
+        self.log_info(identifier='info1009', msg='create jwt token')
+        self._status_code = 200
 
     def check_otp(self) -> bool:
         otp = cache.get(RedisKeys.OTP(self._phone))
@@ -38,7 +48,7 @@ class Register(RateLimit):
 
     def get_custom_response(self):
         if self._status_code == 200:
-            return self.response_200_custom(message="ثبت نام با موفقیت انجام شد")
+            return self.response_200_custom(data=self._data, message="ثبت نام با موفقیت انجام شد")
         if self._status_code == 400:
             return self.response_400(message=self._data)
 
@@ -64,7 +74,7 @@ class Register(RateLimit):
             self._status_code = 400
             self.log_warning(identifier='err1304', msg='create user field')
             return False
-        # self.set_token(user)
+        self.set_token(self._user)
         # login(self.request, self._user)
         return True
 
