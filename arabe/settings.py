@@ -116,6 +116,9 @@ MIDDLEWARE = [
 
 ]
 
+MEDIA_URL = '/'
+MEDIA_ROOT = BASE_DIR
+
 ROOT_URLCONF = 'arabe.urls'
 
 TEMPLATES = [

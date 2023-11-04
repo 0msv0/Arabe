@@ -2,7 +2,7 @@ from drf_yasg.utils import swagger_auto_schema
 
 from common.common import CoreFunctions
 from config.utils import get_config_value
-from core.decorators import login_required, is_admin
+from core.decorators import login_required, is_admin, validate_data
 from core.standard_api import StandardApi
 from upload_file.models import UploadFile
 from upload_file.serializers.upload_file import UploadFileGetParam
@@ -58,6 +58,7 @@ class GetFile(StandardApi):
                    404: 'فایل موردنظر یافت نشد'},
     )
     @is_admin
+    @validate_data(UploadFileGetParam)
     def get(self, request):
         """
         دریافت لینک فایل
@@ -65,7 +66,6 @@ class GetFile(StandardApi):
         get file url with pk
         """
         pk = self.get_param('pk')
-
         try:
             file = UploadFile.objects.get(pk=pk)
             self.log_info(identifier='info16010', msg='get file url')
