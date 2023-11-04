@@ -21,7 +21,10 @@ class CarApi(StandardApi):
         set car mileage
         """
         try:
-            car = Car.objects.get(user=self.get_user())
+            try:
+                car = Car.objects.get(user=self.get_user())
+            except:
+                car = Car.objects.create(user=self.get_user())
             car.mileage = self.get_param('mileage')
             car.save()
             car.update_mileage(self.get_param('mileage'), 'manual')

@@ -55,7 +55,8 @@ class User(AbstractBaseUser):
     def get_avatar(self):
         if self.avatar:
             return cf.get_absolute_url(self.avatar.file.url)
-        return cf.get_absolute_url(f'{settings.STATIC_URL}base/img/default-user-avatar.png')
+        # return cf.get_absolute_url(f'{settings.STATIC_URL}base/img/default-user-avatar.png')
+        return None
 
     def set_avatar(self, pk: str):
         upload_file = UploadFile.objects.filter(pk=pk)

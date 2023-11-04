@@ -60,7 +60,11 @@ def edit_profile(user, params, request):
 
     user.save()
 
-    car = Car.objects.get(user=user)
+    try:
+        car = Car.objects.get(user=user)
+    except:
+        car = Car.objects.create(user=user)
+
     if params.get('tag'):
         car.tag = params.get('tag')
     if params.get('model'):
