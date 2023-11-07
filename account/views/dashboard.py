@@ -68,8 +68,12 @@ class AdminDashboard(StandardApi):
         get admin dashboard
         """
         transactions = Transaction.objects.filter(settings__status='7')
+        total = transactions.aggregate(Sum('price'))['price__sum']
+        if total is None:
+            total = 0
         data = {'services_count': Service.objects.all().count(),
                 'user_count': User.objects.all().count(),
                 'article_count': Article.objects.all().count(),
-                'total_transaction': transactions.aggregate(Sum('price'))['price__sum']}
+                'total_transaction':  total
+                }
         return self.response_200_custom(data=data)
