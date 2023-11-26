@@ -5,6 +5,8 @@ from django.contrib.auth import authenticate, login
 from car.models import Car
 from django.contrib.auth.hashers import check_password as db_check_password
 
+from upload_file.models import UploadFile
+
 
 def is_valid_phone(phone: str):
     return re.match(r'^09[0-9]{9}$', phone)
@@ -45,7 +47,7 @@ def edit_profile(user, params, request):
     if params.get('location'):
         user.location = params.get('location')
     if params.get('avatar'):
-        user.avatar = params.get('avatar')
+        user.avatar = UploadFile.objects.get(id=int(params.get('avatar')))
 
     if params.get('new_password'):
         if not params.get('previous_password'):
