@@ -47,6 +47,8 @@ def edit_profile(user, params, request):
     if params.get('location'):
         user.location = params.get('location')
     if params.get('avatar'):
+        if str(params.get('avatar')) == '0':
+            user.avatar = None
         user.avatar = UploadFile.objects.get(id=int(params.get('avatar')))
 
     if params.get('new_password'):
