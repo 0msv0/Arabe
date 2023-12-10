@@ -99,6 +99,14 @@ def get_service_report(user, start_date=None, finish_date=None, filter_name=None
     if filter_name is not None:
         services = services.filter(type=ServiceType.objects.get(name=filter_name))
 
+    if services.count() == 0:
+        return {'count': 0,
+                'average_difference': 0,
+                'average_cost': 0,
+                'total_cost': 0,
+                'total_remaining_services': 0
+                }
+
     report = {
         'count': services.count(),
         'average_difference': average_difference(services),

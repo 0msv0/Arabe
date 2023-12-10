@@ -63,6 +63,16 @@ def get_fuel_report(user, start_date=None, finish_date=None):
     if finish_date is not None:
         fuels = fuels.filter(registration_date__lte=finish_date)
 
+    if fuels.count() == 0:
+        return {
+            'count': 0,
+            'average_difference': 0,
+            'average_cost': 0,
+            'total_cost': 0,
+            'total_mileage': 0,
+            'avg_liter': 0
+        }
+
     last_mileage = fuels.last().last_mileage
     sum = None
     try:
@@ -76,6 +86,7 @@ def get_fuel_report(user, start_date=None, finish_date=None):
             sum = (last_fuel.last_mileage - first_mileage) / sum_fuel
     except:
         pass
+
     report = {
         'count': fuels.count(),
         'average_difference': average_difference(fuels),

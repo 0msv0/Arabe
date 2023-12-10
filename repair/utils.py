@@ -66,6 +66,14 @@ def get_repair_report(user, start_date=None, finish_date=None, filter_name=None)
     if filter_name is not None:
         repairs = repairs.filter(title__contains=filter_name)
 
+    if repairs.count() == 0:
+        return {
+            'count': 0,
+            'average_difference': 0,
+            'average_cost': 0,
+            'total_cost': 0,
+        }
+
     report = {
         'count': repairs.count(),
         'average_difference': average_difference(repairs),
