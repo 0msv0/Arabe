@@ -28,7 +28,6 @@ def update_article(data, user, params):
         for key in params.keys():
             if key in fields and params[key] != "":
                 update_fields[key] = params.get(key)
-        update_fields['updated_by'] = user.pk
         data.update(**update_fields)
         invalidate_obj(data.first())
         return True, None, None
