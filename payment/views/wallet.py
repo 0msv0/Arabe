@@ -30,11 +30,13 @@ class ChargeWalletGateway(StandardApi):
             if settings.SERVER_MODE == 'local':
                 self.log_info(identifier='info6200', msg='fake charge',
                               additional_data={'user_phone': self.get_user().phone})
-                return fake_charge_wallet(request, amount)
+                fake_charge_wallet(request, amount)
+                return self.response_200_custom(message='درخواست شما با موفقیت انجام شد')
             self.log_info(identifier='info6201', msg='go to gateway',
                           additional_data={'user_phone': self.get_user().phone})
             return go_to_gateway_view(request, amount)
         except Exception as e:
+            raise
             self.log_error(identifier='err6200', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')
 

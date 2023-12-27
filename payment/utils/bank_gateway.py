@@ -60,4 +60,4 @@ def fake_charge_wallet(request, price):
     tr.user.addition(tr.price)
     tr.settings['status'] = '7'
     tr.save()
-    return callback_redirect(status='OK', transaction_uuid=str(tr.uuid))
+    # return callback_redirect(status='OK', transaction_uuid=str(tr.uuid))
