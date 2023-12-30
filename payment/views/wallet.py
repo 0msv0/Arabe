@@ -36,7 +36,6 @@ class ChargeWalletGateway(StandardApi):
                           additional_data={'user_phone': self.get_user().phone})
             return go_to_gateway_view(request, amount)
         except Exception as e:
-            raise
             self.log_error(identifier='err6200', msg=str(e), stack_info=True)
             return self.response_400(message='درخواست شما با مشکلی رو به رو شده است')
 

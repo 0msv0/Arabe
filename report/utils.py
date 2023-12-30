@@ -33,14 +33,14 @@ def get_queries(user, start_date=None, finish_date=None, type=None):
     fuels = Fuel.objects.filter(user=user)
 
     if start_date is not None:
-        services = services.filter(registration_date__gte=cf.get_date(start_date))
-        repairs = repairs.filter(registration_date__gte=cf.get_date(start_date))
-        fuels = fuels.filter(registration_date__gte=cf.get_date(start_date))
+        services = services.filter(registration_date__gte=start_date)
+        repairs = repairs.filter(registration_date__gte=start_date)
+        fuels = fuels.filter(registration_date__gte=start_date)
 
     if finish_date is not None:
-        services = services.filter(registration_date__lte=cf.get_date(finish_date))
-        repairs = repairs.filter(registration_date__lte=cf.get_date(finish_date))
-        fuels = fuels.filter(registration_date__lte=cf.get_date(finish_date))
+        services = services.filter(registration_date__lte=finish_date)
+        repairs = repairs.filter(registration_date__lte=finish_date)
+        fuels = fuels.filter(registration_date__lte=finish_date)
 
     services = (services.annotate(_type=Value('service', output_field=CharField()))
                 .values_list('registration_date', 'cost', 'last_mileage', 'created_at', '_type', 'title'))
