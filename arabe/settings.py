@@ -54,9 +54,7 @@ CORS_ALLOW_METHODS = [
 # Set the maximum age of the CORS options request cache.
 CORS_PREFLIGHT_MAX_AGE = 86400  # 24 hours
 # CORS_ALLOW_HEADERS = ['*']
-CORS_ALLOW_HEADERS = list(default_headers) + [
-    "content-type",
-]
+CORS_ALLOW_HEADERS = ['*']
 CORS_ALLOW_CREDENTIALS = True
 
 # CORS_ALLOW_ALL_ORIGINS = True
