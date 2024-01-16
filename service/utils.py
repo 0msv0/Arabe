@@ -70,7 +70,7 @@ def get_service_cost(user, start_date=None, finish_date=None, filter_name=None, 
     if finish_date is not None:
         services = services.filter(registration_date__lte=finish_date)
     if filter_name is not None:
-        services = services.filter(type=ServiceType.objects.get(name=filter_name))
+        services = services.filter(type=ServiceType.objects.get(id=filter_name))
     registration_cost = services.aggregate(Sum('cost'))['cost__sum']
     if registration_cost is not None:
         total_cost += registration_cost
@@ -97,7 +97,7 @@ def get_service_report(user, start_date=None, finish_date=None, filter_name=None
     if finish_date is not None:
         services = services.filter(registration_date__lte=finish_date)
     if filter_name is not None:
-        services = services.filter(type=ServiceType.objects.get(name=filter_name))
+        services = services.filter(type=ServiceType.objects.get(id=filter_name))
 
     if services.count() == 0:
         return {'count': 0,
@@ -124,4 +124,6 @@ def average_difference(obj):
     for i in range(1, len(obj)):
         difference = obj[i].registration_date - obj[i - 1].registration_date
         difference_list.append(difference.days)
+    if len(difference_list) == 0:
+        return 0
     return round(sum(difference_list) / len(difference_list))
