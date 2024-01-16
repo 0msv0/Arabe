@@ -65,7 +65,7 @@ class PostServiceParam(StandardSerializer):
     send_sms = CustomBooleanField(required=False, code='6003', default=False)
     registration_date = CustomIntegerField(required=True, code='6004')
     reminder_date = CustomIntegerField(required=False, code='6005')
-    last_mileage = CustomIntegerField(required=False, code='6006')
+    last_mileage = CustomIntegerField(required=True, code='6006')
     reminder_mileage = CustomIntegerField(required=False, code='6007')
     cost = CustomIntegerField(required=False, code='6008')
 

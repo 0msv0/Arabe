@@ -153,8 +153,8 @@ class ServiceListApi(StandardApi):
         get service list
         """
         try:
-            service_list = Service.objects.filter(user=self.get_user())
-            if self.get_param('service_type'):
+            service_list = Service.objects.filter(user=self.get_user()).order_by('-created_at')
+            if self.get_param('service_type') and self.get_param('service_type') != [0]:
                 service_list = service_list.filter(type__id__in=self.get_param('service_type'))
             self.log_info(identifier='info8040', msg='get service list')
             return self.response_200(query_set=service_list, serializer=ServiceSerializer, paginate=True, sort=True)

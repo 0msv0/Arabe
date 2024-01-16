@@ -19,6 +19,9 @@ def get_costs(user, start_date=None, finish_date=None, filter_type=None, filter_
     elif filter_type == 'service':
         service_cost = get_service_cost(user, start_date, finish_date, filter_name)
         return {'service_cost': service_cost}
+    elif filter_type == 'fuel':
+        fuel_cost = get_fuel_cost(user, start_date, finish_date)
+        return {'fuel_cost': fuel_cost}
     else:
         service_cost = get_service_cost(user, start_date, finish_date)
         repair_cost = get_repair_cost(user, start_date, finish_date)
